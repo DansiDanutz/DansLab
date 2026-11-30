@@ -7,9 +7,11 @@ import { TradingTipsHistoryView } from "../../src/components/history/TradingTips
 import {
   emptyTradingHistoryPayload,
   fetchTradingTipsHistory,
+  filterBriefsWithMatchingSetups,
   filterTradingTips,
   formatOutcomeBadge,
   formatTipPrice,
+  mergeRefreshedHistory,
   parseTradingHistoryPayload,
   type TradingHistoryPayload,
 } from "../../src/lib/trading-tips-history";
@@ -234,4 +236,36 @@ test("format helpers and SSR History view render all tips, scorecard, and Samant
   assert.match(html, /Samantha → Dan/);
   assert.match(html, /AI Model Leaderboard/);
   assert.match(html, /Print \/ Save PDF/);
+});
+
+test("filterBriefsWithMatchingSetups narrows nested brief setups and mergeRefreshedHistory preserves snapshot on upstream error", () => {
+  const longOnly = filterTradingTips(samplePayload.tips, {
+    direction: "LONG",
+    outcome: "ALL",
+    provider: "ALL",
+    query: "",
+  });
+  const narrowed = filterBriefsWithMatchingSetups(samplePayload.briefs, longOnly, true);
+  assert.equal(narrowed.length, 1);
+  assert.deepEqual(
+    narrowed[0].setups.map((s) => s.symbol),
+    ["BTC"],
+  );
+
+  const loaded = {
+    payload: samplePayload,
+    feedSource: "github-api" as const,
+    fetchedAt: "2026-11-30T19:00:00.000Z",
+    error: null,
+  };
+  const failedRefresh = {
+    payload: emptyTradingHistoryPayload(),
+    feedSource: "empty-fallback" as const,
+    fetchedAt: "2026-11-30T19:05:00.000Z",
+    error: "GitHub API HTTP 503",
+  };
+  const merged = mergeRefreshedHistory(loaded, failedRefresh);
+  assert.equal(merged.payload.briefs.length, 1);
+  assert.equal(merged.error, "GitHub API HTTP 503");
+  assert.equal(merged.fetchedAt, "2026-11-30T19:05:00.000Z");
 });

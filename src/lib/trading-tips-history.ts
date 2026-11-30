@@ -340,3 +340,36 @@ export function formatOutcomeBadge(outcome: TradingTipOutcome | null): { label: 
 export function formatRegimeLabel(regime: MarketRegime): string {
   return regime.replace(/_/g, " ");
 }
+
+/** Preserve previously loaded history if a background/manual refresh hits a transient upstream error. */
+export function mergeRefreshedHistory(
+  prev: TradingHistoryLoadResult,
+  next: TradingHistoryLoadResult,
+): TradingHistoryLoadResult {
+  if (next.feedSource === "empty-fallback" && next.error && prev.payload.briefs.length > 0) {
+    return {
+      ...prev,
+      fetchedAt: next.fetchedAt,
+      error: next.error,
+    };
+  }
+  return next;
+}
+
+/** Return only briefs that have matching tips, with each brief's setups narrowed to the active filter set. */
+export function filterBriefsWithMatchingSetups(
+  briefs: readonly TradingBriefItem[],
+  filteredTips: readonly TradingTipItem[],
+  hasActiveFilter: boolean,
+): TradingBriefItem[] {
+  if (!hasActiveFilter) return [...briefs];
+  const allowedIds = new Set(filteredTips.map((tip) => tip.id));
+  const out: TradingBriefItem[] = [];
+  for (const brief of briefs) {
+    const setups = brief.setups.filter((tip) => allowedIds.has(tip.id));
+    if (setups.length > 0) {
+      out.push({ ...brief, setups });
+    }
+  }
+  return out;
+}

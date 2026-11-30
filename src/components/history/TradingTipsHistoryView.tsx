@@ -19,10 +19,12 @@ import {
   Trophy,
 } from "lucide-react";
 import {
+  filterBriefsWithMatchingSetups,
   filterTradingTips,
   formatOutcomeBadge,
   formatRegimeLabel,
   formatTipPrice,
+  mergeRefreshedHistory,
   type DirectionFilter,
   type OutcomeFilter,
   type TradingBriefItem,
@@ -201,7 +203,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
       const res = await fetch("/api/trading-tips", { cache: "no-store" });
       if (res.ok) {
         const next = (await res.json()) as TradingHistoryLoadResult;
-        setData(next);
+        setData((prev) => mergeRefreshedHistory(prev, next));
       }
     } catch {
       // Keep last known good snapshot on transient network hiccup
@@ -235,13 +237,13 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
     [payload.tips, direction, outcome, provider, query],
   );
 
-  const filteredBriefs = useMemo(() => {
-    if (direction === "ALL" && outcome === "ALL" && provider === "ALL" && !query.trim()) {
-      return payload.briefs;
-    }
-    const matchingBriefIds = new Set(filteredTips.map((t) => t.briefId));
-    return payload.briefs.filter((b) => matchingBriefIds.has(b.id));
-  }, [payload.briefs, filteredTips, direction, outcome, provider, query]);
+  const hasActiveFilter =
+    direction !== "ALL" || outcome !== "ALL" || provider !== "ALL" || Boolean(query.trim());
+
+  const filteredBriefs = useMemo(
+    () => filterBriefsWithMatchingSetups(payload.briefs, filteredTips, hasActiveFilter),
+    [payload.briefs, filteredTips, hasActiveFilter],
+  );
 
   const summary = payload.summary;
   const scorecard = payload.scorecard;
