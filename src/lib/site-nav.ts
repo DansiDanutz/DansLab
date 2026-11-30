@@ -9,5 +9,6 @@ export const SITE_PAGES = [
   { label: "Ghid DanGG", href: "/GGPokerAdmin" },
   { label: "Story", href: "/story" },
   { label: "Tasks", href: "/tasks" },
+  { label: "History", href: "/history" },
   { label: "Contact", href: "/contact" },
 ] as const;

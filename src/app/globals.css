@@ -168,9 +168,9 @@ html, body {
   font-family: var(--sans);
 }
 .dl-logo-sub { font-family: var(--mono); color: var(--ink-mute); font-weight: 400; font-size: 11px; }
-.dl-nav-links { display: flex; gap: 6px; align-items: center; }
+.dl-nav-links { display: flex; gap: 4px; align-items: center; }
 .dl-nav-link {
-  padding: 7px 14px;
+  padding: 6px 10px;
   font-size: 12px; color: var(--ink-dim);
   border-radius: 999px;
   border: 1px solid transparent;
@@ -178,6 +178,7 @@ html, body {
   font-family: var(--sans);
   background: transparent;
   text-decoration: none;
+  white-space: nowrap;
   transition: all .15s;
 }
 .dl-nav-link:hover { color: var(--dl-accent-hot); border-color: var(--dl-accent-line); }
