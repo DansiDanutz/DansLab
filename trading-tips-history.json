@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-30T20:25:27.453Z",
+  "source": "SemeOS Trading Commander (Mac Studio)",
+  "scheduleHours": 12,
+  "siteUrl": "https://danslab.vercel.app/history",
+  "summary": {
+    "totalBriefs": 1,
+    "totalTips": 1,
+    "actionableTips": 1,
+    "samanthaSpokenCount": 1,
+    "winRatePct": null,
+    "avgR": null,
+    "totalR": 0,
+    "resolvedCount": 0,
+    "openCount": 0,
+    "bestProvider": "Venice Uncensored (OpenRouter)"
+  },
+  "scorecard": null,
+  "briefs": [
+    {
+      "id": "brief-0348b7be",
+      "generatedAt": "2026-11-30T20:23:49.943Z",
+      "expiresAt": "2026-12-01T08:23:49.943Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "fallbackUsed": false,
+      "marketRegime": "RISK_OFF",
+      "headline": "Bearish sentiment dominates with BTC leading the downtrend.",
+      "macroSummary": "Extreme fear grips the market with BTC dominance at 57.33% and a 4.36% drop in market cap. Ethereum leads TVL with $35.8B, followed by Solana and Base. Funding rates are slightly positive, with BTC's OI up 1.47%.",
+      "zmartySynthesis": "Zmarty signals are absent, indicating a lack of clear directional bias.",
+      "avoidList": [
+        {
+          "symbol": "DOGE",
+          "reason": "Crowded funding and choppy structure with a bullish confluence score of 66."
+        }
+      ],
+      "next12hChecklist": [
+        "Monitor BTC's 4H close for invalidation.",
+        "Watch for any sudden shifts in funding rates.",
+        "Observe changes in OI and taker ratio for confirmation."
+      ],
+      "sourcesUsed": [
+        "Alternative.me Fear & Greed",
+        "CoinGecko Global",
+        "DefiLlama TVL",
+        "mempool.space BTC Fees",
+        "Hyperliquid Perps"
+      ],
+      "samanthaBriefing": {
+        "status": "spoken",
+        "announcedAt": "2026-11-30T20:23:55.650Z",
+        "en": "Dan, new 12-hour Trading Commander tips from Venice Uncensored (OpenRouter). Regime is risk off. Top setup: BTC short around 57,900 to 58,100, stop loss 58,800, first target 56,500, max 3x leverage. All tips are live on your DansLab History page, and you can ask me for details anytime.",
+        "ro": "Dan, am ponturi noi Trading Commander pe 12 ore de la Venice Uncensored (OpenRouter). Piața este defensiv, risk-off. Setup principal: BTC short în zona 57,900 până la 58,100, stop loss 58,800, primul target 56,500, levier maxim 3x. Toate ponturile sunt deja pe pagina History din DansLab și mă poți întreba oricând detalii."
+      },
+      "setups": [
+        {
+          "id": "brief-0348b7be:BTC:SHORT",
+          "briefId": "brief-0348b7be",
+          "generatedAt": "2026-11-30T20:23:49.943Z",
+          "expiresAt": "2026-12-01T08:23:49.943Z",
+          "intervalHours": 12,
+          "providerUsed": "Venice Uncensored (OpenRouter)",
+          "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+          "marketRegime": "RISK_OFF",
+          "symbol": "BTC",
+          "direction": "SHORT",
+          "conviction": 75,
+          "timeframe": "12h",
+          "entryLow": 57900,
+          "entryHigh": 58100,
+          "stopLoss": 58800,
+          "tp1": 56500,
+          "tp2": 55000,
+          "riskReward": 2.3,
+          "maxLeverage": 3,
+          "invalidation": "4H close above 58800",
+          "thesis": "BTC's bearish confluence score of 31 and negative 24h change suggest further downside. RSI at 34.7 and 25.2 indicates oversold conditions.",
+          "risks": "Potential for a sudden reversal if market sentiment shifts.",
+          "zmartyConfirm": "No Zmarty signals to confirm, but the bearish confluence aligns with the technical setup.",
+          "snapshotPrice": 58020.1,
+          "outcome": null
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "id": "brief-0348b7be:BTC:SHORT",
+      "briefId": "brief-0348b7be",
+      "generatedAt": "2026-11-30T20:23:49.943Z",
+      "expiresAt": "2026-12-01T08:23:49.943Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "marketRegime": "RISK_OFF",
+      "symbol": "BTC",
+      "direction": "SHORT",
+      "conviction": 75,
+      "timeframe": "12h",
+      "entryLow": 57900,
+      "entryHigh": 58100,
+      "stopLoss": 58800,
+      "tp1": 56500,
+      "tp2": 55000,
+      "riskReward": 2.3,
+      "maxLeverage": 3,
+      "invalidation": "4H close above 58800",
+      "thesis": "BTC's bearish confluence score of 31 and negative 24h change suggest further downside. RSI at 34.7 and 25.2 indicates oversold conditions.",
+      "risks": "Potential for a sudden reversal if market sentiment shifts.",
+      "zmartyConfirm": "No Zmarty signals to confirm, but the bearish confluence aligns with the technical setup.",
+      "snapshotPrice": 58020.1,
+      "outcome": null
+    }
+  ]
+}
