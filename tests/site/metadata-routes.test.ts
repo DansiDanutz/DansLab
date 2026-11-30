@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import sitemap from "../../src/app/sitemap";
 import robots from "../../src/app/robots";
 
-const ROUTES = ["/", "/ecosystem", "/lab", "/semeclaw", "/GGPokerAdmin", "/story", "/contact"];
+const ROUTES = ["/", "/ecosystem", "/lab", "/semeclaw", "/GGPokerAdmin", "/story", "/history", "/contact"];
 
 test("sitemap lists every public route exactly once", () => {
   const entries = sitemap();
