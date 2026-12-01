@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T20:30:09.730Z",
+  "updatedAt": "2026-12-01T20:30:09.723Z",
   "source": "SemeOS Trading Commander (Mac Studio)",
   "scheduleHours": 12,
   "siteUrl": "https://danslab.vercel.app/history",
@@ -8,7 +8,7 @@
     "totalBriefs": 3,
     "totalTips": 4,
     "actionableTips": 4,
-    "samanthaSpokenCount": 3,
+    "samanthaSpokenCount": 2,
     "winRatePct": null,
     "avgR": null,
     "totalR": 0,
@@ -57,8 +57,8 @@
         "Hyperliquid Perps"
       ],
       "samanthaBriefing": {
-        "status": "spoken",
-        "announcedAt": "2026-12-01T20:30:09.726Z",
+        "status": "queued",
+        "announcedAt": null,
         "en": "Dan, new 12-hour Trading Commander tips from Venice Uncensored (OpenRouter). Regime is risk off. Top setup: BTC long around 60,000 to 60,500, stop loss 59,500, first target 61,500, max 3x leverage. All tips are live on your DansLab History page, and you can ask me for details anytime.",
         "ro": "Dan, am ponturi noi Trading Commander pe 12 ore de la Venice Uncensored (OpenRouter). Piața este defensiv, risk-off. Setup principal: BTC long în zona 60,000 până la 60,500, stop loss 59,500, primul target 61,500, levier maxim 3x. Toate ponturile sunt deja pe pagina History din DansLab și mă poți întreba oricând detalii."
       },
