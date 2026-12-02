@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T08:39:25.222Z",
+  "updatedAt": "2026-12-02T08:39:25.228Z",
   "source": "SemeOS Trading Commander (Mac Studio)",
   "scheduleHours": 12,
   "siteUrl": "https://danslab.vercel.app/history",
@@ -8,7 +8,7 @@
     "totalBriefs": 4,
     "totalTips": 7,
     "actionableTips": 4,
-    "samanthaSpokenCount": 3,
+    "samanthaSpokenCount": 4,
     "winRatePct": null,
     "avgR": null,
     "totalR": 0,
@@ -58,8 +58,8 @@
         "Hyperliquid Perps"
       ],
       "samanthaBriefing": {
-        "status": "queued",
-        "announcedAt": null,
+        "status": "spoken",
+        "announcedAt": "2026-12-02T08:39:25.223Z",
         "en": "Dan, new 12-hour Trading Commander brief from Venice Uncensored (OpenRouter). Market regime is risk off, and the desk recommends waiting for cleaner setups right now. I saved the full brief and published it to your DansLab History page.",
         "ro": "Dan, am primit un nou brief Trading Commander pe 12 ore de la Venice Uncensored (OpenRouter). Regimul pieței este defensiv, risk-off, iar recomandarea acum este să așteptăm intrări mai clare. Am salvat brieful complet și l-am publicat pe pagina History din DansLab."
       },
