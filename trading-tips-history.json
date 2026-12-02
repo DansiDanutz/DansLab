@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T20:44:19.834Z",
+  "updatedAt": "2026-12-02T20:44:19.808Z",
   "source": "SemeOS Trading Commander (Mac Studio)",
   "scheduleHours": 12,
   "siteUrl": "https://danslab.vercel.app/history",
@@ -8,7 +8,7 @@
     "totalBriefs": 5,
     "totalTips": 9,
     "actionableTips": 6,
-    "samanthaSpokenCount": 5,
+    "samanthaSpokenCount": 4,
     "winRatePct": null,
     "avgR": null,
     "totalR": 0,
@@ -50,8 +50,8 @@
         "Hyperliquid Perps"
       ],
       "samanthaBriefing": {
-        "status": "spoken",
-        "announcedAt": "2026-12-02T20:44:19.833Z",
+        "status": "queued",
+        "announcedAt": null,
         "en": "Dan, new 12-hour Trading Commander tips from Venice Uncensored (OpenRouter). Regime is trending down. Top setup: BTC short around 59,500 to 59,700, stop loss 60,300, first target 58,500, max 3x leverage. Second idea: XRP short around 0.94 to 0.945, stop loss 0.96, first target 0.92, max 3x leverage. All tips are live on your DansLab History page, and you can ask me for details anytime.",
         "ro": "Dan, am ponturi noi Trading Commander pe 12 ore de la Venice Uncensored (OpenRouter). Piața este pe trend descendent. Setup principal: BTC short în zona 59,500 până la 59,700, stop loss 60,300, primul target 58,500, levier maxim 3x. A doua idee: XRP short în zona 0.94 până la 0.945, stop loss 0.96, primul target 0.92, levier maxim 3x. Toate ponturile sunt deja pe pagina History din DansLab și mă poți întreba oricând detalii."
       },
