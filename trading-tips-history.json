@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T08:49:32.619Z",
+  "updatedAt": "2026-12-03T08:49:32.630Z",
   "source": "SemeOS Trading Commander (Mac Studio)",
   "scheduleHours": 12,
   "siteUrl": "https://danslab.vercel.app/history",
@@ -8,7 +8,7 @@
     "totalBriefs": 6,
     "totalTips": 10,
     "actionableTips": 7,
-    "samanthaSpokenCount": 5,
+    "samanthaSpokenCount": 6,
     "winRatePct": null,
     "avgR": null,
     "totalR": 0,
@@ -50,8 +50,8 @@
         "Hyperliquid Perps"
       ],
       "samanthaBriefing": {
-        "status": "queued",
-        "announcedAt": null,
+        "status": "spoken",
+        "announcedAt": "2026-12-03T08:49:32.627Z",
         "en": "Dan, new 12-hour Trading Commander tips from Venice Uncensored (OpenRouter). Regime is risk off. Top setup: SOL short around 67.03 to 67.5, stop loss 69.29, first target 64.5, max 3x leverage. All tips are live on your DansLab History page, and you can ask me for details anytime.",
         "ro": "Dan, am ponturi noi Trading Commander pe 12 ore de la Venice Uncensored (OpenRouter). Piața este defensiv, risk-off. Setup principal: SOL short în zona 67.03 până la 67.5, stop loss 69.29, primul target 64.5, levier maxim 3x. Toate ponturile sunt deja pe pagina History din DansLab și mă poți întreba oricând detalii."
       },
