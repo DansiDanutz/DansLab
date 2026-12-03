@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T20:44:19.808Z",
+  "updatedAt": "2026-12-03T08:49:32.619Z",
   "source": "SemeOS Trading Commander (Mac Studio)",
   "scheduleHours": 12,
   "siteUrl": "https://danslab.vercel.app/history",
   "summary": {
-    "totalBriefs": 5,
-    "totalTips": 9,
-    "actionableTips": 6,
-    "samanthaSpokenCount": 4,
+    "totalBriefs": 6,
+    "totalTips": 10,
+    "actionableTips": 7,
+    "samanthaSpokenCount": 5,
     "winRatePct": null,
     "avgR": null,
     "totalR": 0,
@@ -18,6 +18,73 @@
   },
   "scorecard": null,
   "briefs": [
+    {
+      "id": "brief-13583e42",
+      "generatedAt": "2026-12-03T08:49:32.599Z",
+      "expiresAt": "2026-12-03T20:49:32.599Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "fallbackUsed": false,
+      "marketRegime": "RISK_OFF",
+      "headline": "Bearish momentum across major coins with Zmarty signals aligning for short-term downside.",
+      "macroSummary": "Extreme fear grips the market with BTC dominance at 56.97%. BTC fast fee is 6 sats/vB. Ethereum leads TVL with $35.25B, followed by Solana and Base. Funding is negative across most venues, indicating bearish sentiment. Open interest is mixed, with some coins seeing increases and others decreases.",
+      "zmartySynthesis": "Zmarty signals are predominantly bearish, with BTC and SOL showing strong short-term downside potential. Historical pattern matches also suggest short-term bearishness for ETH and XRP.",
+      "avoidList": [
+        {
+          "symbol": "DOGE",
+          "reason": "crowded funding / choppy structure"
+        }
+      ],
+      "next12hChecklist": [
+        "Monitor 4H close for SOL to confirm or invalidate the short setup.",
+        "Watch for any significant changes in funding rates across venues.",
+        "Keep an eye on BTC dominance for any shifts in market sentiment."
+      ],
+      "sourcesUsed": [
+        "Alternative.me Fear & Greed",
+        "CoinGecko Global",
+        "DefiLlama TVL",
+        "mempool.space BTC Fees",
+        "Zmarty Smart Signals",
+        "Hyperliquid Perps"
+      ],
+      "samanthaBriefing": {
+        "status": "queued",
+        "announcedAt": null,
+        "en": "Dan, new 12-hour Trading Commander tips from Venice Uncensored (OpenRouter). Regime is risk off. Top setup: SOL short around 67.03 to 67.5, stop loss 69.29, first target 64.5, max 3x leverage. All tips are live on your DansLab History page, and you can ask me for details anytime.",
+        "ro": "Dan, am ponturi noi Trading Commander pe 12 ore de la Venice Uncensored (OpenRouter). Piața este defensiv, risk-off. Setup principal: SOL short în zona 67.03 până la 67.5, stop loss 69.29, primul target 64.5, levier maxim 3x. Toate ponturile sunt deja pe pagina History din DansLab și mă poți întreba oricând detalii."
+      },
+      "setups": [
+        {
+          "id": "brief-13583e42:SOL:SHORT",
+          "briefId": "brief-13583e42",
+          "generatedAt": "2026-12-03T08:49:32.599Z",
+          "expiresAt": "2026-12-03T20:49:32.599Z",
+          "intervalHours": 12,
+          "providerUsed": "Venice Uncensored (OpenRouter)",
+          "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+          "marketRegime": "RISK_OFF",
+          "symbol": "SOL",
+          "direction": "SHORT",
+          "conviction": 75,
+          "timeframe": "12h",
+          "entryLow": 67.03,
+          "entryHigh": 67.5,
+          "stopLoss": 69.29,
+          "tp1": 64.5,
+          "tp2": 62,
+          "riskReward": 2.2,
+          "maxLeverage": 3,
+          "invalidation": "4H close above 69.29",
+          "thesis": "SOL is showing strong bearish signals with Zmarty and confluence scores indicating downside. Historical patterns also support short-term bearishness.",
+          "risks": "Potential for a short squeeze if funding rates turn positive.",
+          "zmartyConfirm": "Zmarty signals and confluence scores are aligned with the bearish thesis.",
+          "snapshotPrice": 67.03,
+          "outcome": null
+        }
+      ]
+    },
     {
       "id": "brief-9cc2ff79",
       "generatedAt": "2026-12-02T20:44:19.772Z",
@@ -50,8 +117,8 @@
         "Hyperliquid Perps"
       ],
       "samanthaBriefing": {
-        "status": "queued",
-        "announcedAt": null,
+        "status": "spoken",
+        "announcedAt": "2026-12-02T20:44:19.833Z",
         "en": "Dan, new 12-hour Trading Commander tips from Venice Uncensored (OpenRouter). Regime is trending down. Top setup: BTC short around 59,500 to 59,700, stop loss 60,300, first target 58,500, max 3x leverage. Second idea: XRP short around 0.94 to 0.945, stop loss 0.96, first target 0.92, max 3x leverage. All tips are live on your DansLab History page, and you can ask me for details anytime.",
         "ro": "Dan, am ponturi noi Trading Commander pe 12 ore de la Venice Uncensored (OpenRouter). Piața este pe trend descendent. Setup principal: BTC short în zona 59,500 până la 59,700, stop loss 60,300, primul target 58,500, levier maxim 3x. A doua idee: XRP short în zona 0.94 până la 0.945, stop loss 0.96, primul target 0.92, levier maxim 3x. Toate ponturile sunt deja pe pagina History din DansLab și mă poți întreba oricând detalii."
       },
@@ -480,6 +547,33 @@
     }
   ],
   "tips": [
+    {
+      "id": "brief-13583e42:SOL:SHORT",
+      "briefId": "brief-13583e42",
+      "generatedAt": "2026-12-03T08:49:32.599Z",
+      "expiresAt": "2026-12-03T20:49:32.599Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "marketRegime": "RISK_OFF",
+      "symbol": "SOL",
+      "direction": "SHORT",
+      "conviction": 75,
+      "timeframe": "12h",
+      "entryLow": 67.03,
+      "entryHigh": 67.5,
+      "stopLoss": 69.29,
+      "tp1": 64.5,
+      "tp2": 62,
+      "riskReward": 2.2,
+      "maxLeverage": 3,
+      "invalidation": "4H close above 69.29",
+      "thesis": "SOL is showing strong bearish signals with Zmarty and confluence scores indicating downside. Historical patterns also support short-term bearishness.",
+      "risks": "Potential for a short squeeze if funding rates turn positive.",
+      "zmartyConfirm": "Zmarty signals and confluence scores are aligned with the bearish thesis.",
+      "snapshotPrice": 67.03,
+      "outcome": null
+    },
     {
       "id": "brief-9cc2ff79:BTC:SHORT",
       "briefId": "brief-9cc2ff79",
