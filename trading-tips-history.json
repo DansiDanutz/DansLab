@@ -1,23 +1,791 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T23:31:25.521Z",
+  "updatedAt": "2026-12-07T11:36:53.943Z",
   "source": "SemeOS Trading Commander (Mac Studio)",
   "scheduleHours": 12,
   "siteUrl": "https://danslab.vercel.app/history",
   "summary": {
-    "totalBriefs": 11,
-    "totalTips": 27,
-    "actionableTips": 19,
+    "totalBriefs": 12,
+    "totalTips": 29,
+    "actionableTips": 21,
     "samanthaSpokenCount": 7,
-    "winRatePct": null,
-    "avgR": null,
-    "totalR": 0,
-    "resolvedCount": 0,
-    "openCount": 0,
+    "winRatePct": 36.4,
+    "avgR": 0.25,
+    "totalR": 2.72,
+    "resolvedCount": 11,
+    "openCount": 1,
     "bestProvider": "Venice Uncensored (OpenRouter)"
   },
-  "scorecard": null,
+  "scorecard": {
+    "evaluatedAt": "2026-12-07T01:27:57.314Z",
+    "simulated": true,
+    "methodology": "Simulated 1h OHLCV candle replay strictly inside [generatedAt, expiresAt]. Requires price to trade inside [entryLow, entryHigh] before grading SL/TP, applies conservative SL-first tie-breaking (same-bar intrabar entry/SL/TP ordering is unknowable from 1h candles), and classifies wins/losses and R totals on net R after 10 bps round-trip fee/slippage allowance (funding not modeled). Not real exchange fills.",
+    "sampleSize": 11,
+    "overall": {
+      "totalSetups": 19,
+      "resolvedCount": 11,
+      "openCount": 1,
+      "wins": 4,
+      "losses": 7,
+      "tp1Hits": 4,
+      "tp2Hits": 2,
+      "slHits": 4,
+      "winRatePct": 36.4,
+      "tp1RatePct": 36.4,
+      "tp2RatePct": 18.2,
+      "avgR": 0.25,
+      "totalR": 2.72
+    },
+    "byProvider": [
+      {
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "totalSetups": 15,
+        "resolvedCount": 11,
+        "openCount": 1,
+        "wins": 4,
+        "losses": 7,
+        "tp1Hits": 4,
+        "tp2Hits": 2,
+        "slHits": 4,
+        "winRatePct": 36.4,
+        "tp1RatePct": 36.4,
+        "tp2RatePct": 18.2,
+        "avgR": 0.25,
+        "totalR": 2.72
+      },
+      {
+        "providerUsed": "Venice.ai (Direct)",
+        "modelUsed": "deepseek-v4-1-flash-1017-uncensored",
+        "totalSetups": 4,
+        "resolvedCount": 0,
+        "openCount": 0,
+        "wins": 0,
+        "losses": 0,
+        "tp1Hits": 0,
+        "tp2Hits": 0,
+        "slHits": 0,
+        "winRatePct": null,
+        "tp1RatePct": null,
+        "tp2RatePct": null,
+        "avgR": null,
+        "totalR": 0
+      }
+    ],
+    "outcomes": [
+      {
+        "key": "brief-5af7f0f0:SUI:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-5af7f0f0",
+        "generatedAt": "2026-12-06T23:31:25.494Z",
+        "expiresAt": "2026-12-07T11:31:25.494Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "SUI",
+        "direction": "SHORT",
+        "conviction": 84,
+        "entryRef": 0.5867,
+        "entryLow": 0.5867,
+        "entryHigh": 0.588,
+        "stopLoss": 0.6167,
+        "tp1": 0.5389,
+        "tp2": 0.5052,
+        "status": "OPEN",
+        "resolved": false,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": null,
+        "exitPrice": 0.5846,
+        "pnlPct": 0.36,
+        "netPnlPct": 0.26,
+        "realizedR": 0.07,
+        "netRealizedR": 0.05,
+        "maxFavorablePct": 0.99,
+        "maxAdversePct": -0.56,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-206c1397:BTC:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-206c1397",
+        "generatedAt": "2026-12-06T11:28:35.571Z",
+        "expiresAt": "2026-12-06T23:28:35.571Z",
+        "providerUsed": "Venice.ai (Direct)",
+        "modelUsed": "deepseek-v4-1-flash-1017-uncensored",
+        "symbol": "BTC",
+        "direction": "SHORT",
+        "conviction": 62,
+        "entryRef": 43525,
+        "entryLow": 43400,
+        "entryHigh": 43650,
+        "stopLoss": 45500,
+        "tp1": 40266.3,
+        "tp2": 37995,
+        "status": "INVALIDATED",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": false,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "netPnlPct": null,
+        "realizedR": null,
+        "netRealizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-206c1397:ETH:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-206c1397",
+        "generatedAt": "2026-12-06T11:28:35.571Z",
+        "expiresAt": "2026-12-06T23:28:35.571Z",
+        "providerUsed": "Venice.ai (Direct)",
+        "modelUsed": "deepseek-v4-1-flash-1017-uncensored",
+        "symbol": "ETH",
+        "direction": "SHORT",
+        "conviction": 60,
+        "entryRef": 1386.5,
+        "entryLow": 1385,
+        "entryHigh": 1388,
+        "stopLoss": 1443,
+        "tp1": 1293.3,
+        "tp2": 1228.3,
+        "status": "INVALIDATED",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": false,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "netPnlPct": null,
+        "realizedR": null,
+        "netRealizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-206c1397:SUI:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-206c1397",
+        "generatedAt": "2026-12-06T11:28:35.571Z",
+        "expiresAt": "2026-12-06T23:28:35.571Z",
+        "providerUsed": "Venice.ai (Direct)",
+        "modelUsed": "deepseek-v4-1-flash-1017-uncensored",
+        "symbol": "SUI",
+        "direction": "SHORT",
+        "conviction": 60,
+        "entryRef": 0.564,
+        "entryLow": 0.563,
+        "entryHigh": 0.565,
+        "stopLoss": 0.591,
+        "tp1": 0.5194,
+        "tp2": 0.4884,
+        "status": "INVALIDATED",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": false,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "netPnlPct": null,
+        "realizedR": null,
+        "netRealizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-206c1397:AVAX:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-206c1397",
+        "generatedAt": "2026-12-06T11:28:35.571Z",
+        "expiresAt": "2026-12-06T23:28:35.571Z",
+        "providerUsed": "Venice.ai (Direct)",
+        "modelUsed": "deepseek-v4-1-flash-1017-uncensored",
+        "symbol": "AVAX",
+        "direction": "SHORT",
+        "conviction": 63,
+        "entryRef": 5.41,
+        "entryLow": 5.4,
+        "entryHigh": 5.42,
+        "stopLoss": 5.64,
+        "tp1": 5.0305,
+        "tp2": 4.766,
+        "status": "INVALIDATED",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": false,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "netPnlPct": null,
+        "realizedR": null,
+        "netRealizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-ec9923b9:AVAX:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-ec9923b9",
+        "generatedAt": "2026-12-06T11:19:52.432Z",
+        "expiresAt": "2026-12-06T23:19:52.432Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "AVAX",
+        "direction": "SHORT",
+        "conviction": 85,
+        "entryRef": 5.4148,
+        "entryLow": 5.413,
+        "entryHigh": 5.4166,
+        "stopLoss": 5.6366,
+        "tp1": 5.0488,
+        "tp2": 4.7938,
+        "status": "INVALIDATED",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": false,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "netPnlPct": null,
+        "realizedR": null,
+        "netRealizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-ec9923b9:ETH:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-ec9923b9",
+        "generatedAt": "2026-12-06T11:19:52.432Z",
+        "expiresAt": "2026-12-06T23:19:52.432Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "ETH",
+        "direction": "SHORT",
+        "conviction": 80,
+        "entryRef": 1393.35,
+        "entryLow": 1387.5,
+        "entryHigh": 1399.2,
+        "stopLoss": 1449.1,
+        "tp1": 1301.4,
+        "tp2": 1237.3,
+        "status": "INVALIDATED",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": false,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "netPnlPct": null,
+        "realizedR": null,
+        "netRealizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-58813b39:XRP:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-58813b39",
+        "generatedAt": "2026-12-05T15:11:02.789Z",
+        "expiresAt": "2026-12-06T03:11:02.789Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "XRP",
+        "direction": "SHORT",
+        "conviction": 85,
+        "entryRef": 0.7173,
+        "entryLow": 0.7173,
+        "entryHigh": 0.7236,
+        "stopLoss": 0.7529,
+        "tp1": 0.6669,
+        "tp2": 0.6296,
+        "status": "EXPIRED_LOSS",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-06T03:11:02.789Z",
+        "exitPrice": 0.7427,
+        "pnlPct": -3.54,
+        "netPnlPct": -3.64,
+        "realizedR": -0.71,
+        "netRealizedR": -0.73,
+        "maxFavorablePct": 1.63,
+        "maxAdversePct": -4.66,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-58813b39:ZEC:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-58813b39",
+        "generatedAt": "2026-12-05T15:11:02.789Z",
+        "expiresAt": "2026-12-06T03:11:02.789Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "ZEC",
+        "direction": "SHORT",
+        "conviction": 80,
+        "entryRef": 785.48,
+        "entryLow": 785.48,
+        "entryHigh": 791.76,
+        "stopLoss": 842.54,
+        "tp1": 699.65,
+        "tp2": 637.64,
+        "status": "SL_HIT",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-05T21:00:00.000Z",
+        "exitPrice": 842.54,
+        "pnlPct": -7.26,
+        "netPnlPct": -7.36,
+        "realizedR": -1,
+        "netRealizedR": -1.01,
+        "maxFavorablePct": 4.46,
+        "maxAdversePct": -10.51,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-58813b39:DOGE:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-58813b39",
+        "generatedAt": "2026-12-05T15:11:02.789Z",
+        "expiresAt": "2026-12-06T03:11:02.789Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "DOGE",
+        "direction": "SHORT",
+        "conviction": 75,
+        "entryRef": 0.04478,
+        "entryLow": 0.04436,
+        "entryHigh": 0.0452,
+        "stopLoss": 0.04696,
+        "tp1": 0.0412,
+        "tp2": 0.03868,
+        "status": "EXPIRED_LOSS",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-06T03:11:02.789Z",
+        "exitPrice": 0.04535,
+        "pnlPct": -1.27,
+        "netPnlPct": -1.37,
+        "realizedR": -0.26,
+        "netRealizedR": -0.28,
+        "maxFavorablePct": 3.86,
+        "maxAdversePct": -2.37,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-58813b39:EVAA:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-58813b39",
+        "generatedAt": "2026-12-05T15:11:02.789Z",
+        "expiresAt": "2026-12-06T03:11:02.789Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "EVAA",
+        "direction": "SHORT",
+        "conviction": 70,
+        "entryRef": 0.4767,
+        "entryLow": 0.4767,
+        "entryHigh": 0.482,
+        "stopLoss": 0.56324,
+        "tp1": 0.34093,
+        "tp2": 0.24446,
+        "status": "TP1_HIT",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-05T16:00:00.000Z",
+        "exitPrice": 0.34093,
+        "pnlPct": 28.48,
+        "netPnlPct": 28.38,
+        "realizedR": 1.57,
+        "netRealizedR": 1.56,
+        "maxFavorablePct": 34.36,
+        "maxAdversePct": -29.47,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-b4790ceb:BTC:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-b4790ceb",
+        "generatedAt": "2026-12-03T20:50:29.899Z",
+        "expiresAt": "2026-12-04T08:50:29.899Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "BTC",
+        "direction": "SHORT",
+        "conviction": 78,
+        "entryRef": 52146.7,
+        "entryLow": 52100,
+        "entryHigh": 52200,
+        "stopLoss": 52500,
+        "tp1": 51000,
+        "tp2": 50000,
+        "status": "SL_HIT",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-03T21:00:00.000Z",
+        "exitPrice": 52500,
+        "pnlPct": -0.68,
+        "netPnlPct": -0.78,
+        "realizedR": -1,
+        "netRealizedR": -1.15,
+        "maxFavorablePct": 0.31,
+        "maxAdversePct": -4.63,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-13583e42:SOL:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-13583e42",
+        "generatedAt": "2026-12-03T08:49:32.599Z",
+        "expiresAt": "2026-12-03T20:49:32.599Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "SOL",
+        "direction": "SHORT",
+        "conviction": 75,
+        "entryRef": 67.03,
+        "entryLow": 67.03,
+        "entryHigh": 67.5,
+        "stopLoss": 69.29,
+        "tp1": 64.5,
+        "tp2": 62,
+        "status": "TP1_HIT",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-03T09:00:00.000Z",
+        "exitPrice": 64.5,
+        "pnlPct": 3.77,
+        "netPnlPct": 3.67,
+        "realizedR": 1.12,
+        "netRealizedR": 1.09,
+        "maxFavorablePct": 7.07,
+        "maxAdversePct": -3.07,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-9cc2ff79:BTC:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-9cc2ff79",
+        "generatedAt": "2026-12-02T20:44:19.772Z",
+        "expiresAt": "2026-12-03T08:44:19.772Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "BTC",
+        "direction": "SHORT",
+        "conviction": 78,
+        "entryRef": 59675.6,
+        "entryLow": 59500,
+        "entryHigh": 59700,
+        "stopLoss": 60300,
+        "tp1": 58500,
+        "tp2": 57500,
+        "status": "TP2_HIT",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-03T05:00:00.000Z",
+        "exitPrice": 57500,
+        "pnlPct": 3.65,
+        "netPnlPct": 3.55,
+        "realizedR": 3.48,
+        "netRealizedR": 3.39,
+        "maxFavorablePct": 4.84,
+        "maxAdversePct": 0,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-9cc2ff79:XRP:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-9cc2ff79",
+        "generatedAt": "2026-12-02T20:44:19.772Z",
+        "expiresAt": "2026-12-03T08:44:19.772Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "XRP",
+        "direction": "SHORT",
+        "conviction": 75,
+        "entryRef": 0.942,
+        "entryLow": 0.94,
+        "entryHigh": 0.945,
+        "stopLoss": 0.96,
+        "tp1": 0.92,
+        "tp2": 0.9,
+        "status": "TP2_HIT",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-03T05:00:00.000Z",
+        "exitPrice": 0.9,
+        "pnlPct": 4.46,
+        "netPnlPct": 4.36,
+        "realizedR": 2.33,
+        "netRealizedR": 2.28,
+        "maxFavorablePct": 4.48,
+        "maxAdversePct": 0,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-cb60d1c8:BTC:LONG",
+        "gradingVersion": 2,
+        "briefId": "brief-cb60d1c8",
+        "generatedAt": "2026-12-01T20:30:09.703Z",
+        "expiresAt": "2026-12-02T08:30:09.703Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "BTC",
+        "direction": "LONG",
+        "conviction": 70,
+        "entryRef": 60250,
+        "entryLow": 60000,
+        "entryHigh": 60500,
+        "stopLoss": 59500,
+        "tp1": 61500,
+        "tp2": 62500,
+        "status": "SL_HIT",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-02T03:00:00.000Z",
+        "exitPrice": 59500,
+        "pnlPct": -1.24,
+        "netPnlPct": -1.34,
+        "realizedR": -1,
+        "netRealizedR": -1.08,
+        "maxFavorablePct": 0.41,
+        "maxAdversePct": -1.29,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-50e28429:DOGE:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-50e28429",
+        "generatedAt": "2026-12-01T08:29:02.630Z",
+        "expiresAt": "2026-12-01T20:29:02.630Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "DOGE",
+        "direction": "SHORT",
+        "conviction": 75,
+        "entryRef": 0.05898,
+        "entryLow": 0.0589,
+        "entryHigh": 0.0592,
+        "stopLoss": 0.0605,
+        "tp1": 0.0565,
+        "tp2": 0.0542,
+        "status": "EXPIRED_LOSS",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-01T20:29:02.630Z",
+        "exitPrice": 0.05931,
+        "pnlPct": -0.56,
+        "netPnlPct": -0.66,
+        "realizedR": -0.22,
+        "netRealizedR": -0.26,
+        "maxFavorablePct": 1.05,
+        "maxAdversePct": -1.09,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-50e28429:ETH:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-50e28429",
+        "generatedAt": "2026-12-01T08:29:02.630Z",
+        "expiresAt": "2026-12-01T20:29:02.630Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "ETH",
+        "direction": "SHORT",
+        "conviction": 70,
+        "entryRef": 1696.66,
+        "entryLow": 1695,
+        "entryHigh": 1698,
+        "stopLoss": 1715,
+        "tp1": 1650,
+        "tp2": 1555,
+        "status": "SL_HIT",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": true,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-01T14:00:00.000Z",
+        "exitPrice": 1715,
+        "pnlPct": -1.08,
+        "netPnlPct": -1.18,
+        "realizedR": -1,
+        "netRealizedR": -1.09,
+        "maxFavorablePct": 0.74,
+        "maxAdversePct": -1.3,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      },
+      {
+        "key": "brief-0348b7be:BTC:SHORT",
+        "gradingVersion": 2,
+        "briefId": "brief-0348b7be",
+        "generatedAt": "2026-11-30T20:23:49.943Z",
+        "expiresAt": "2026-12-01T08:23:49.943Z",
+        "providerUsed": "Venice Uncensored (OpenRouter)",
+        "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "symbol": "BTC",
+        "direction": "SHORT",
+        "conviction": 75,
+        "entryRef": 58020.1,
+        "entryLow": 57900,
+        "entryHigh": 58100,
+        "stopLoss": 58800,
+        "tp1": 56500,
+        "tp2": 55000,
+        "status": "UNFILLED",
+        "resolved": true,
+        "simulated": true,
+        "entryFilled": false,
+        "feeSlippageBps": 10,
+        "hitAt": "2026-12-01T08:23:49.943Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "netPnlPct": null,
+        "realizedR": null,
+        "netRealizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null,
+        "evaluatedAt": "2026-12-07T01:27:57.314Z"
+      }
+    ]
+  },
   "briefs": [
+    {
+      "id": "brief-de745704",
+      "generatedAt": "2026-12-07T11:36:53.913Z",
+      "expiresAt": "2026-12-07T23:36:53.913Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "fallbackUsed": false,
+      "marketRegime": "RISK_OFF",
+      "headline": "Bearish momentum across board with negative funding and bearish Zmarty signals.",
+      "macroSummary": "Market in extreme fear with BTC dominance at 55.07%. Negative funding across most assets, indicating bearish sentiment. OI changes mixed, with some assets seeing increases and others decreases. Zmarty signals mostly bearish, aligning with the overall market trend.",
+      "zmartySynthesis": "Zmarty signals are predominantly bearish, with strong tips for SHORT on EVAA, AVAX, SOL, and SUI. BTC and ETH also show bearish bias, while BNB and XRP are neutral. Zmarty's alignment with the market regime suggests a continuation of the downtrend.",
+      "avoidList": [
+        {
+          "symbol": "DOGE",
+          "reason": "crowded funding / choppy structure"
+        },
+        {
+          "symbol": "BNB",
+          "reason": "neutral Zmarty bias / mixed signals"
+        },
+        {
+          "symbol": "XRP",
+          "reason": "neutral Zmarty bias / mixed signals"
+        }
+      ],
+      "next12hChecklist": [
+        "Monitor for any reversal signals in EVAA and AVAX.",
+        "Watch for changes in funding rates and OI for potential shifts in trend.",
+        "Keep an eye on Zmarty signals for any changes in bias."
+      ],
+      "sourcesUsed": [
+        "Alternative.me Fear & Greed",
+        "CoinGecko Global",
+        "DefiLlama TVL",
+        "mempool.space BTC Fees",
+        "Zmarty Smart Signals",
+        "Hyperliquid Perps"
+      ],
+      "samanthaBriefing": {
+        "status": "pending",
+        "announcedAt": null,
+        "en": "Dan, new 12-hour Trading Commander tips from Venice Uncensored (OpenRouter). Regime is risk off. Top setup: EVAA short around 0.4429 to 0.4575, stop loss 0.538, first target 0.306, max 1x leverage. Second idea: AVAX short around 5.282 to 5.729, stop loss 5.985, first target 4.715, max 3x leverage. All tips are published on your DansLab History page, and you can ask me for details anytime.",
+        "ro": "Dan, am ponturi noi Trading Commander pe 12 ore de la Venice Uncensored (OpenRouter). Piața este defensiv, risk-off. Setup principal: EVAA short în zona 0.4429 până la 0.4575, stop loss 0.538, primul target 0.306, levier maxim 1x. A doua idee: AVAX short în zona 5.282 până la 5.729, stop loss 5.985, primul target 4.715, levier maxim 3x. Toate ponturile au fost publicate pe pagina History din DansLab și mă poți întreba oricând detalii."
+      },
+      "setups": [
+        {
+          "id": "brief-de745704:EVAA:SHORT",
+          "briefId": "brief-de745704",
+          "generatedAt": "2026-12-07T11:36:53.913Z",
+          "expiresAt": "2026-12-07T23:36:53.913Z",
+          "intervalHours": 12,
+          "providerUsed": "Venice Uncensored (OpenRouter)",
+          "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+          "marketRegime": "RISK_OFF",
+          "symbol": "EVAA",
+          "direction": "SHORT",
+          "conviction": 85,
+          "timeframe": "12h",
+          "entryLow": 0.44288,
+          "entryHigh": 0.4575,
+          "stopLoss": 0.53757,
+          "tp1": 0.30601,
+          "tp2": 0.20553,
+          "riskReward": 1.65,
+          "maxLeverage": 1,
+          "invalidation": "Close beyond 0.53757",
+          "thesis": "EVAA shows a strong SHORT pattern with a breakdown retest and negative funding. Zmarty confirms the bearish bias.",
+          "risks": "Potential for a short squeeze if funding turns positive. [Guard: SL widened to 17.5% beyond the current price (0.5× daily ATR)]",
+          "zmartyConfirm": "Zmarty's strong tip for SHORT on 1h aligns with the breakdown retest.",
+          "snapshotPrice": 0.4575,
+          "outcome": null
+        },
+        {
+          "id": "brief-de745704:AVAX:SHORT",
+          "briefId": "brief-de745704",
+          "generatedAt": "2026-12-07T11:36:53.913Z",
+          "expiresAt": "2026-12-07T23:36:53.913Z",
+          "intervalHours": 12,
+          "providerUsed": "Venice Uncensored (OpenRouter)",
+          "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+          "marketRegime": "RISK_OFF",
+          "symbol": "AVAX",
+          "direction": "SHORT",
+          "conviction": 80,
+          "timeframe": "12h",
+          "entryLow": 5.2816,
+          "entryHigh": 5.729,
+          "stopLoss": 5.9846,
+          "tp1": 4.7145,
+          "tp2": 4.1633,
+          "riskReward": 1.65,
+          "maxLeverage": 3,
+          "invalidation": "Close beyond 5.9846",
+          "thesis": "AVAX has a confirmed breakdown retest with negative funding. Zmarty's strong tip for SHORT supports the bearish outlook.",
+          "risks": "Potential for a short squeeze if funding turns positive. [Guard: SL widened to 4.5% beyond the current price (0.5× daily ATR)]",
+          "zmartyConfirm": "Zmarty's strong tip for SHORT on 1d aligns with the breakdown retest.",
+          "snapshotPrice": 5.729,
+          "outcome": null
+        }
+      ]
+    },
     {
       "id": "brief-5af7f0f0",
       "generatedAt": "2026-12-06T23:31:25.494Z",
@@ -220,7 +988,16 @@
           "risks": "Potential squeeze if funding turns positive. [Guard: SL widened to 5.0% beyond the entry (0.5× daily ATR)]",
           "zmartyConfirm": "Zmarty bias bearish, aligns with short setup.",
           "snapshotPrice": 0.5867,
-          "outcome": null
+          "outcome": {
+            "status": "OPEN",
+            "resolved": false,
+            "hitAt": null,
+            "exitPrice": 0.5846,
+            "pnlPct": 0.36,
+            "realizedR": 0.07,
+            "maxFavorablePct": 0.99,
+            "maxAdversePct": -0.56
+          }
         }
       ]
     },
@@ -308,7 +1085,16 @@
           "risks": "Deeply oversold daily can produce a violent squeeze; funding near flat means no forced-short fuel either way. A reclaim of 45111 kills it.",
           "zmartyConfirm": "Zmarty bearish (24), confluence BEARISH; 1d pattern lean LONG is the counter-trend risk.",
           "snapshotPrice": 45029.2,
-          "outcome": null
+          "outcome": {
+            "status": "INVALIDATED",
+            "resolved": true,
+            "hitAt": "2026-12-06T12:00:00.000Z",
+            "exitPrice": null,
+            "pnlPct": null,
+            "realizedR": null,
+            "maxFavorablePct": null,
+            "maxAdversePct": null
+          }
         },
         {
           "id": "brief-206c1397:ETH:SHORT",
@@ -335,7 +1121,16 @@
           "risks": "RSI1d 15.5 is extreme; a bounce off 1387 without follow-through traps late shorts. Taker ratio 1.07 shows some buy pressure.",
           "zmartyConfirm": "Zmarty bearish (28), STRONG_TIP short on 15m/30m; 1d lean LONG is the divergence.",
           "snapshotPrice": 1408.75,
-          "outcome": null
+          "outcome": {
+            "status": "INVALIDATED",
+            "resolved": true,
+            "hitAt": "2026-12-06T12:00:00.000Z",
+            "exitPrice": null,
+            "pnlPct": null,
+            "realizedR": null,
+            "maxFavorablePct": null,
+            "maxAdversePct": null
+          }
         },
         {
           "id": "brief-206c1397:SUI:SHORT",
@@ -362,7 +1157,16 @@
           "risks": "OI -3.2% and macd bull — thin book can wick. Needs the breakdown close, not a front-run.",
           "zmartyConfirm": "Zmarty bearish (38), 1h STRONG_TIP + 1d lean SHORT — strongest alignment in the packet.",
           "snapshotPrice": 0.5803,
-          "outcome": null
+          "outcome": {
+            "status": "INVALIDATED",
+            "resolved": true,
+            "hitAt": "2026-12-06T12:00:00.000Z",
+            "exitPrice": null,
+            "pnlPct": null,
+            "realizedR": null,
+            "maxFavorablePct": null,
+            "maxAdversePct": null
+          }
         },
         {
           "id": "brief-206c1397:AVAX:SHORT",
@@ -389,7 +1193,16 @@
           "risks": "RSI4h 37.2 and taker 0.91 — a range-high grind can stall the trigger. Funding only mildly negative.",
           "zmartyConfirm": "Zmarty bearish (29), 1d STRONG_TIP short — cleanest pattern edge.",
           "snapshotPrice": 5.517,
-          "outcome": null
+          "outcome": {
+            "status": "INVALIDATED",
+            "resolved": true,
+            "hitAt": "2026-12-06T12:00:00.000Z",
+            "exitPrice": null,
+            "pnlPct": null,
+            "realizedR": null,
+            "maxFavorablePct": null,
+            "maxAdversePct": null
+          }
         }
       ]
     },
@@ -456,7 +1269,16 @@
           "risks": "A sudden reversal or a breakout above the invalidation level could lead to losses. [Guard: SL widened to 4.1% (0.5× daily ATR)]",
           "zmartyConfirm": "Zmarty confirms the short bias with a 4/5 SHORT signal on 1d, aligning with the current market sentiment.",
           "snapshotPrice": 5.515,
-          "outcome": null
+          "outcome": {
+            "status": "INVALIDATED",
+            "resolved": true,
+            "hitAt": "2026-12-06T12:00:00.000Z",
+            "exitPrice": null,
+            "pnlPct": null,
+            "realizedR": null,
+            "maxFavorablePct": null,
+            "maxAdversePct": null
+          }
         },
         {
           "id": "brief-ec9923b9:ETH:SHORT",
@@ -483,7 +1305,16 @@
           "risks": "A sudden reversal or a breakout above the invalidation level could lead to losses. [Guard: SL widened to 4.0% (0.5× daily ATR)]",
           "zmartyConfirm": "Zmarty confirms the short bias with 4/5 SHORT signals on 15m and 30m, aligning with the current market sentiment.",
           "snapshotPrice": 1412.86,
-          "outcome": null
+          "outcome": {
+            "status": "INVALIDATED",
+            "resolved": true,
+            "hitAt": "2026-12-06T12:00:00.000Z",
+            "exitPrice": null,
+            "pnlPct": null,
+            "realizedR": null,
+            "maxFavorablePct": null,
+            "maxAdversePct": null
+          }
         }
       ]
     },
@@ -566,7 +1397,16 @@
           "risks": "Potential short squeeze if funding turns positive. [Guard: SL widened to 4.5% (0.5× daily ATR)]",
           "zmartyConfirm": "Zmarty confirms with strong short tip on 30m, 1h, 1d.",
           "snapshotPrice": 0.7173,
-          "outcome": null
+          "outcome": {
+            "status": "EXPIRED_LOSS",
+            "resolved": true,
+            "hitAt": "2026-12-06T03:11:02.789Z",
+            "exitPrice": 0.7427,
+            "pnlPct": -3.54,
+            "realizedR": -0.71,
+            "maxFavorablePct": 1.63,
+            "maxAdversePct": -4.66
+          }
         },
         {
           "id": "brief-58813b39:ZEC:SHORT",
@@ -593,7 +1433,16 @@
           "risks": "Potential short squeeze if funding turns positive. [Guard: SL widened to 6.8% (0.5× daily ATR)]",
           "zmartyConfirm": "Zmarty confirms with strong short tip on 1h.",
           "snapshotPrice": 785.48,
-          "outcome": null
+          "outcome": {
+            "status": "SL_HIT",
+            "resolved": true,
+            "hitAt": "2026-12-05T21:00:00.000Z",
+            "exitPrice": 842.54,
+            "pnlPct": -7.26,
+            "realizedR": -1,
+            "maxFavorablePct": 4.46,
+            "maxAdversePct": -10.51
+          }
         },
         {
           "id": "brief-58813b39:DOGE:SHORT",
@@ -620,7 +1469,16 @@
           "risks": "Potential short squeeze if funding turns positive. [Guard: oversold (RSI 22.5) — entry shifted up to bounce resistance; Guard: SL widened to 4.9% (0.5× daily ATR)]",
           "zmartyConfirm": "Zmarty confirms with strong short tip on 30m, 1h, 1d.",
           "snapshotPrice": 0.0429,
-          "outcome": null
+          "outcome": {
+            "status": "EXPIRED_LOSS",
+            "resolved": true,
+            "hitAt": "2026-12-06T03:11:02.789Z",
+            "exitPrice": 0.04535,
+            "pnlPct": -1.27,
+            "realizedR": -0.26,
+            "maxFavorablePct": 3.86,
+            "maxAdversePct": -2.37
+          }
         },
         {
           "id": "brief-58813b39:EVAA:SHORT",
@@ -647,7 +1505,16 @@
           "risks": "Potential short squeeze if funding turns positive. [Guard: SL widened to 17.5% (0.5× daily ATR)]",
           "zmartyConfirm": "Zmarty confirms with bearish signals across timeframes.",
           "snapshotPrice": 0.4767,
-          "outcome": null
+          "outcome": {
+            "status": "TP1_HIT",
+            "resolved": true,
+            "hitAt": "2026-12-05T16:00:00.000Z",
+            "exitPrice": 0.34093,
+            "pnlPct": 28.48,
+            "realizedR": 1.57,
+            "maxFavorablePct": 34.36,
+            "maxAdversePct": -29.47
+          }
         }
       ]
     },
@@ -718,7 +1585,16 @@
           "risks": "Potential short squeeze if funding rates turn negative.",
           "zmartyConfirm": "Zmarty score 10, bearish bias, and strong confluence score of 24.",
           "snapshotPrice": 52146.7,
-          "outcome": null
+          "outcome": {
+            "status": "SL_HIT",
+            "resolved": true,
+            "hitAt": "2026-12-03T21:00:00.000Z",
+            "exitPrice": 52500,
+            "pnlPct": -0.68,
+            "realizedR": -1,
+            "maxFavorablePct": 0.31,
+            "maxAdversePct": -4.63
+          }
         }
       ]
     },
@@ -785,7 +1661,16 @@
           "risks": "Potential for a short squeeze if funding rates turn positive.",
           "zmartyConfirm": "Zmarty signals and confluence scores are aligned with the bearish thesis.",
           "snapshotPrice": 67.03,
-          "outcome": null
+          "outcome": {
+            "status": "TP1_HIT",
+            "resolved": true,
+            "hitAt": "2026-12-03T09:00:00.000Z",
+            "exitPrice": 64.5,
+            "pnlPct": 3.77,
+            "realizedR": 1.12,
+            "maxFavorablePct": 7.07,
+            "maxAdversePct": -3.07
+          }
         }
       ]
     },
@@ -852,7 +1737,16 @@
           "risks": "Potential for a short squeeze if the market reverses unexpectedly.",
           "zmartyConfirm": "Zmarty's bearish signal aligns with the historical pattern, reinforcing the short bias.",
           "snapshotPrice": 59675.6,
-          "outcome": null
+          "outcome": {
+            "status": "TP2_HIT",
+            "resolved": true,
+            "hitAt": "2026-12-03T05:00:00.000Z",
+            "exitPrice": 57500,
+            "pnlPct": 3.65,
+            "realizedR": 3.48,
+            "maxFavorablePct": 4.84,
+            "maxAdversePct": 0
+          }
         },
         {
           "id": "brief-9cc2ff79:XRP:SHORT",
@@ -879,7 +1773,16 @@
           "risks": "Potential for a short squeeze if the market reverses unexpectedly.",
           "zmartyConfirm": "Zmarty's bearish signal aligns with the historical pattern, reinforcing the short bias.",
           "snapshotPrice": 0.942,
-          "outcome": null
+          "outcome": {
+            "status": "TP2_HIT",
+            "resolved": true,
+            "hitAt": "2026-12-03T05:00:00.000Z",
+            "exitPrice": 0.9,
+            "pnlPct": 4.46,
+            "realizedR": 2.33,
+            "maxFavorablePct": 4.48,
+            "maxAdversePct": 0
+          }
         }
       ]
     },
@@ -1082,7 +1985,16 @@
           "risks": "Market sentiment is in extreme fear, and the RSI is not yet in the overbought zone, indicating potential for further downside.",
           "zmartyConfirm": "Zmarty signals are neutral, but historical patterns suggest a short bias, which may conflict with the long setup.",
           "snapshotPrice": 60537.9,
-          "outcome": null
+          "outcome": {
+            "status": "SL_HIT",
+            "resolved": true,
+            "hitAt": "2026-12-02T03:00:00.000Z",
+            "exitPrice": 59500,
+            "pnlPct": -1.24,
+            "realizedR": -1,
+            "maxFavorablePct": 0.41,
+            "maxAdversePct": -1.29
+          }
         }
       ]
     },
@@ -1152,7 +2064,16 @@
           "risks": "Potential for rapid liquidation if price spikes unexpectedly.",
           "zmartyConfirm": "Zmarty confirms short bias with 4/5 LONG on 15m and 5/5 SHORT on 1d.",
           "snapshotPrice": 0.05898,
-          "outcome": null
+          "outcome": {
+            "status": "EXPIRED_LOSS",
+            "resolved": true,
+            "hitAt": "2026-12-01T20:29:02.630Z",
+            "exitPrice": 0.05931,
+            "pnlPct": -0.56,
+            "realizedR": -0.22,
+            "maxFavorablePct": 1.05,
+            "maxAdversePct": -1.09
+          }
         },
         {
           "id": "brief-50e28429:ETH:SHORT",
@@ -1179,7 +2100,16 @@
           "risks": "Risk of sudden price reversal due to high funding rates.",
           "zmartyConfirm": "Zmarty confirms short bias with 4/5 SHORT on 1d.",
           "snapshotPrice": 1696.66,
-          "outcome": null
+          "outcome": {
+            "status": "SL_HIT",
+            "resolved": true,
+            "hitAt": "2026-12-01T14:00:00.000Z",
+            "exitPrice": 1715,
+            "pnlPct": -1.08,
+            "realizedR": -1,
+            "maxFavorablePct": 0.74,
+            "maxAdversePct": -1.3
+          }
         }
       ]
     },
@@ -1245,12 +2175,75 @@
           "risks": "Potential for a sudden reversal if market sentiment shifts.",
           "zmartyConfirm": "No Zmarty signals to confirm, but the bearish confluence aligns with the technical setup.",
           "snapshotPrice": 58020.1,
-          "outcome": null
+          "outcome": {
+            "status": "UNFILLED",
+            "resolved": true,
+            "hitAt": "2026-12-01T08:23:49.943Z",
+            "exitPrice": null,
+            "pnlPct": null,
+            "realizedR": null,
+            "maxFavorablePct": null,
+            "maxAdversePct": null
+          }
         }
       ]
     }
   ],
   "tips": [
+    {
+      "id": "brief-de745704:EVAA:SHORT",
+      "briefId": "brief-de745704",
+      "generatedAt": "2026-12-07T11:36:53.913Z",
+      "expiresAt": "2026-12-07T23:36:53.913Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "marketRegime": "RISK_OFF",
+      "symbol": "EVAA",
+      "direction": "SHORT",
+      "conviction": 85,
+      "timeframe": "12h",
+      "entryLow": 0.44288,
+      "entryHigh": 0.4575,
+      "stopLoss": 0.53757,
+      "tp1": 0.30601,
+      "tp2": 0.20553,
+      "riskReward": 1.65,
+      "maxLeverage": 1,
+      "invalidation": "Close beyond 0.53757",
+      "thesis": "EVAA shows a strong SHORT pattern with a breakdown retest and negative funding. Zmarty confirms the bearish bias.",
+      "risks": "Potential for a short squeeze if funding turns positive. [Guard: SL widened to 17.5% beyond the current price (0.5× daily ATR)]",
+      "zmartyConfirm": "Zmarty's strong tip for SHORT on 1h aligns with the breakdown retest.",
+      "snapshotPrice": 0.4575,
+      "outcome": null
+    },
+    {
+      "id": "brief-de745704:AVAX:SHORT",
+      "briefId": "brief-de745704",
+      "generatedAt": "2026-12-07T11:36:53.913Z",
+      "expiresAt": "2026-12-07T23:36:53.913Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "marketRegime": "RISK_OFF",
+      "symbol": "AVAX",
+      "direction": "SHORT",
+      "conviction": 80,
+      "timeframe": "12h",
+      "entryLow": 5.2816,
+      "entryHigh": 5.729,
+      "stopLoss": 5.9846,
+      "tp1": 4.7145,
+      "tp2": 4.1633,
+      "riskReward": 1.65,
+      "maxLeverage": 3,
+      "invalidation": "Close beyond 5.9846",
+      "thesis": "AVAX has a confirmed breakdown retest with negative funding. Zmarty's strong tip for SHORT supports the bearish outlook.",
+      "risks": "Potential for a short squeeze if funding turns positive. [Guard: SL widened to 4.5% beyond the current price (0.5× daily ATR)]",
+      "zmartyConfirm": "Zmarty's strong tip for SHORT on 1d aligns with the breakdown retest.",
+      "snapshotPrice": 5.729,
+      "outcome": null
+    },
     {
       "id": "brief-5af7f0f0:XRP:WAIT",
       "briefId": "brief-5af7f0f0",
@@ -1411,7 +2404,16 @@
       "risks": "Potential squeeze if funding turns positive. [Guard: SL widened to 5.0% beyond the entry (0.5× daily ATR)]",
       "zmartyConfirm": "Zmarty bias bearish, aligns with short setup.",
       "snapshotPrice": 0.5867,
-      "outcome": null
+      "outcome": {
+        "status": "OPEN",
+        "resolved": false,
+        "hitAt": null,
+        "exitPrice": 0.5846,
+        "pnlPct": 0.36,
+        "realizedR": 0.07,
+        "maxFavorablePct": 0.99,
+        "maxAdversePct": -0.56
+      }
     },
     {
       "id": "brief-206c1397:BTC:SHORT",
@@ -1438,7 +2440,16 @@
       "risks": "Deeply oversold daily can produce a violent squeeze; funding near flat means no forced-short fuel either way. A reclaim of 45111 kills it.",
       "zmartyConfirm": "Zmarty bearish (24), confluence BEARISH; 1d pattern lean LONG is the counter-trend risk.",
       "snapshotPrice": 45029.2,
-      "outcome": null
+      "outcome": {
+        "status": "INVALIDATED",
+        "resolved": true,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "realizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null
+      }
     },
     {
       "id": "brief-206c1397:ETH:SHORT",
@@ -1465,7 +2476,16 @@
       "risks": "RSI1d 15.5 is extreme; a bounce off 1387 without follow-through traps late shorts. Taker ratio 1.07 shows some buy pressure.",
       "zmartyConfirm": "Zmarty bearish (28), STRONG_TIP short on 15m/30m; 1d lean LONG is the divergence.",
       "snapshotPrice": 1408.75,
-      "outcome": null
+      "outcome": {
+        "status": "INVALIDATED",
+        "resolved": true,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "realizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null
+      }
     },
     {
       "id": "brief-206c1397:SUI:SHORT",
@@ -1492,7 +2512,16 @@
       "risks": "OI -3.2% and macd bull — thin book can wick. Needs the breakdown close, not a front-run.",
       "zmartyConfirm": "Zmarty bearish (38), 1h STRONG_TIP + 1d lean SHORT — strongest alignment in the packet.",
       "snapshotPrice": 0.5803,
-      "outcome": null
+      "outcome": {
+        "status": "INVALIDATED",
+        "resolved": true,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "realizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null
+      }
     },
     {
       "id": "brief-206c1397:AVAX:SHORT",
@@ -1519,7 +2548,16 @@
       "risks": "RSI4h 37.2 and taker 0.91 — a range-high grind can stall the trigger. Funding only mildly negative.",
       "zmartyConfirm": "Zmarty bearish (29), 1d STRONG_TIP short — cleanest pattern edge.",
       "snapshotPrice": 5.517,
-      "outcome": null
+      "outcome": {
+        "status": "INVALIDATED",
+        "resolved": true,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "realizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null
+      }
     },
     {
       "id": "brief-ec9923b9:AVAX:SHORT",
@@ -1546,7 +2584,16 @@
       "risks": "A sudden reversal or a breakout above the invalidation level could lead to losses. [Guard: SL widened to 4.1% (0.5× daily ATR)]",
       "zmartyConfirm": "Zmarty confirms the short bias with a 4/5 SHORT signal on 1d, aligning with the current market sentiment.",
       "snapshotPrice": 5.515,
-      "outcome": null
+      "outcome": {
+        "status": "INVALIDATED",
+        "resolved": true,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "realizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null
+      }
     },
     {
       "id": "brief-ec9923b9:ETH:SHORT",
@@ -1573,7 +2620,16 @@
       "risks": "A sudden reversal or a breakout above the invalidation level could lead to losses. [Guard: SL widened to 4.0% (0.5× daily ATR)]",
       "zmartyConfirm": "Zmarty confirms the short bias with 4/5 SHORT signals on 15m and 30m, aligning with the current market sentiment.",
       "snapshotPrice": 1412.86,
-      "outcome": null
+      "outcome": {
+        "status": "INVALIDATED",
+        "resolved": true,
+        "hitAt": "2026-12-06T12:00:00.000Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "realizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null
+      }
     },
     {
       "id": "brief-58813b39:XRP:SHORT",
@@ -1600,7 +2656,16 @@
       "risks": "Potential short squeeze if funding turns positive. [Guard: SL widened to 4.5% (0.5× daily ATR)]",
       "zmartyConfirm": "Zmarty confirms with strong short tip on 30m, 1h, 1d.",
       "snapshotPrice": 0.7173,
-      "outcome": null
+      "outcome": {
+        "status": "EXPIRED_LOSS",
+        "resolved": true,
+        "hitAt": "2026-12-06T03:11:02.789Z",
+        "exitPrice": 0.7427,
+        "pnlPct": -3.54,
+        "realizedR": -0.71,
+        "maxFavorablePct": 1.63,
+        "maxAdversePct": -4.66
+      }
     },
     {
       "id": "brief-58813b39:ZEC:SHORT",
@@ -1627,7 +2692,16 @@
       "risks": "Potential short squeeze if funding turns positive. [Guard: SL widened to 6.8% (0.5× daily ATR)]",
       "zmartyConfirm": "Zmarty confirms with strong short tip on 1h.",
       "snapshotPrice": 785.48,
-      "outcome": null
+      "outcome": {
+        "status": "SL_HIT",
+        "resolved": true,
+        "hitAt": "2026-12-05T21:00:00.000Z",
+        "exitPrice": 842.54,
+        "pnlPct": -7.26,
+        "realizedR": -1,
+        "maxFavorablePct": 4.46,
+        "maxAdversePct": -10.51
+      }
     },
     {
       "id": "brief-58813b39:DOGE:SHORT",
@@ -1654,7 +2728,16 @@
       "risks": "Potential short squeeze if funding turns positive. [Guard: oversold (RSI 22.5) — entry shifted up to bounce resistance; Guard: SL widened to 4.9% (0.5× daily ATR)]",
       "zmartyConfirm": "Zmarty confirms with strong short tip on 30m, 1h, 1d.",
       "snapshotPrice": 0.0429,
-      "outcome": null
+      "outcome": {
+        "status": "EXPIRED_LOSS",
+        "resolved": true,
+        "hitAt": "2026-12-06T03:11:02.789Z",
+        "exitPrice": 0.04535,
+        "pnlPct": -1.27,
+        "realizedR": -0.26,
+        "maxFavorablePct": 3.86,
+        "maxAdversePct": -2.37
+      }
     },
     {
       "id": "brief-58813b39:EVAA:SHORT",
@@ -1681,7 +2764,16 @@
       "risks": "Potential short squeeze if funding turns positive. [Guard: SL widened to 17.5% (0.5× daily ATR)]",
       "zmartyConfirm": "Zmarty confirms with bearish signals across timeframes.",
       "snapshotPrice": 0.4767,
-      "outcome": null
+      "outcome": {
+        "status": "TP1_HIT",
+        "resolved": true,
+        "hitAt": "2026-12-05T16:00:00.000Z",
+        "exitPrice": 0.34093,
+        "pnlPct": 28.48,
+        "realizedR": 1.57,
+        "maxFavorablePct": 34.36,
+        "maxAdversePct": -29.47
+      }
     },
     {
       "id": "brief-b4790ceb:BTC:SHORT",
@@ -1708,7 +2800,16 @@
       "risks": "Potential short squeeze if funding rates turn negative.",
       "zmartyConfirm": "Zmarty score 10, bearish bias, and strong confluence score of 24.",
       "snapshotPrice": 52146.7,
-      "outcome": null
+      "outcome": {
+        "status": "SL_HIT",
+        "resolved": true,
+        "hitAt": "2026-12-03T21:00:00.000Z",
+        "exitPrice": 52500,
+        "pnlPct": -0.68,
+        "realizedR": -1,
+        "maxFavorablePct": 0.31,
+        "maxAdversePct": -4.63
+      }
     },
     {
       "id": "brief-13583e42:SOL:SHORT",
@@ -1735,7 +2836,16 @@
       "risks": "Potential for a short squeeze if funding rates turn positive.",
       "zmartyConfirm": "Zmarty signals and confluence scores are aligned with the bearish thesis.",
       "snapshotPrice": 67.03,
-      "outcome": null
+      "outcome": {
+        "status": "TP1_HIT",
+        "resolved": true,
+        "hitAt": "2026-12-03T09:00:00.000Z",
+        "exitPrice": 64.5,
+        "pnlPct": 3.77,
+        "realizedR": 1.12,
+        "maxFavorablePct": 7.07,
+        "maxAdversePct": -3.07
+      }
     },
     {
       "id": "brief-9cc2ff79:BTC:SHORT",
@@ -1762,7 +2872,16 @@
       "risks": "Potential for a short squeeze if the market reverses unexpectedly.",
       "zmartyConfirm": "Zmarty's bearish signal aligns with the historical pattern, reinforcing the short bias.",
       "snapshotPrice": 59675.6,
-      "outcome": null
+      "outcome": {
+        "status": "TP2_HIT",
+        "resolved": true,
+        "hitAt": "2026-12-03T05:00:00.000Z",
+        "exitPrice": 57500,
+        "pnlPct": 3.65,
+        "realizedR": 3.48,
+        "maxFavorablePct": 4.84,
+        "maxAdversePct": 0
+      }
     },
     {
       "id": "brief-9cc2ff79:XRP:SHORT",
@@ -1789,7 +2908,16 @@
       "risks": "Potential for a short squeeze if the market reverses unexpectedly.",
       "zmartyConfirm": "Zmarty's bearish signal aligns with the historical pattern, reinforcing the short bias.",
       "snapshotPrice": 0.942,
-      "outcome": null
+      "outcome": {
+        "status": "TP2_HIT",
+        "resolved": true,
+        "hitAt": "2026-12-03T05:00:00.000Z",
+        "exitPrice": 0.9,
+        "pnlPct": 4.46,
+        "realizedR": 2.33,
+        "maxFavorablePct": 4.48,
+        "maxAdversePct": 0
+      }
     },
     {
       "id": "brief-88f2ce5c:BNB:WAIT",
@@ -1897,7 +3025,16 @@
       "risks": "Market sentiment is in extreme fear, and the RSI is not yet in the overbought zone, indicating potential for further downside.",
       "zmartyConfirm": "Zmarty signals are neutral, but historical patterns suggest a short bias, which may conflict with the long setup.",
       "snapshotPrice": 60537.9,
-      "outcome": null
+      "outcome": {
+        "status": "SL_HIT",
+        "resolved": true,
+        "hitAt": "2026-12-02T03:00:00.000Z",
+        "exitPrice": 59500,
+        "pnlPct": -1.24,
+        "realizedR": -1,
+        "maxFavorablePct": 0.41,
+        "maxAdversePct": -1.29
+      }
     },
     {
       "id": "brief-50e28429:DOGE:SHORT",
@@ -1924,7 +3061,16 @@
       "risks": "Potential for rapid liquidation if price spikes unexpectedly.",
       "zmartyConfirm": "Zmarty confirms short bias with 4/5 LONG on 15m and 5/5 SHORT on 1d.",
       "snapshotPrice": 0.05898,
-      "outcome": null
+      "outcome": {
+        "status": "EXPIRED_LOSS",
+        "resolved": true,
+        "hitAt": "2026-12-01T20:29:02.630Z",
+        "exitPrice": 0.05931,
+        "pnlPct": -0.56,
+        "realizedR": -0.22,
+        "maxFavorablePct": 1.05,
+        "maxAdversePct": -1.09
+      }
     },
     {
       "id": "brief-50e28429:ETH:SHORT",
@@ -1951,7 +3097,16 @@
       "risks": "Risk of sudden price reversal due to high funding rates.",
       "zmartyConfirm": "Zmarty confirms short bias with 4/5 SHORT on 1d.",
       "snapshotPrice": 1696.66,
-      "outcome": null
+      "outcome": {
+        "status": "SL_HIT",
+        "resolved": true,
+        "hitAt": "2026-12-01T14:00:00.000Z",
+        "exitPrice": 1715,
+        "pnlPct": -1.08,
+        "realizedR": -1,
+        "maxFavorablePct": 0.74,
+        "maxAdversePct": -1.3
+      }
     },
     {
       "id": "brief-0348b7be:BTC:SHORT",
@@ -1978,7 +3133,16 @@
       "risks": "Potential for a sudden reversal if market sentiment shifts.",
       "zmartyConfirm": "No Zmarty signals to confirm, but the bearish confluence aligns with the technical setup.",
       "snapshotPrice": 58020.1,
-      "outcome": null
+      "outcome": {
+        "status": "UNFILLED",
+        "resolved": true,
+        "hitAt": "2026-12-01T08:23:49.943Z",
+        "exitPrice": null,
+        "pnlPct": null,
+        "realizedR": null,
+        "maxFavorablePct": null,
+        "maxAdversePct": null
+      }
     }
   ]
 }
