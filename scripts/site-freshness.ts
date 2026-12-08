@@ -49,7 +49,8 @@ async function unlistedVideos(): Promise<Problem[]> {
 
 async function staleDeploy(): Promise<Problem[]> {
   const html = await fetch(SITE).then((response) => response.text()).catch(() => "");
-  const live = html.match(/LAST DEPLOY [\d-]+ \| ([0-9a-f]{7})/)?.[1];
+  // The footer links the deployed commit; read it from that link, not the surrounding text.
+  const live = html.match(/github\.com\/DansiDanutz\/DansLab\/commit\/([0-9a-f]{7})/)?.[1];
   const main = execFileSync("git", ["ls-remote", "origin", "refs/heads/main"], { encoding: "utf8" }).slice(0, 7);
   if (!live) return [{ kind: "deploy", detail: "could not read the live commit from the footer" }];
   return live === main ? [] : [{ kind: "deploy", detail: `live is ${live}, main is ${main}` }];
