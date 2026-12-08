@@ -52,9 +52,9 @@ export function Footer() {
         </div>
       </div>
       <div className="dl-footer-bottom">
-        <span>(c) 2026 DANSLAB | POWERED BY OPENCLAW v2026.2.14</span>
+        <span>(c) 2026 DANSLAB | POWERED BY HERMES + OPENCLAW v2026.11.10</span>
         <span>
-          UPTIME 99.94% / 30D | LAST DEPLOY {BUILD_DATE}
+          2 DROPLETS + MAC STUDIO | LAST DEPLOY {BUILD_DATE}
           {COMMIT_SHA && (
             <>
               {" | "}

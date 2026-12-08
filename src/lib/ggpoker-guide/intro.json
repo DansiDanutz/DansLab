@@ -89,7 +89,7 @@
         "steps": [
           { "title": "Platform: starea reală a aplicației", "text": "Verifică datele serverului și conexiunile. Pentru conturi distincte conectate, folosește Identified users. Pentru desfășurarea jocului, citește listele Live tables și Live tournament rooms." },
           { "title": "Marketplace: solicitările care așteaptă", "text": "Deschide Solicitări și filtrul În așteptare. Citește mesajul înainte de a răspunde. Decizia și eventuala acordare a accesului sunt două operațiuni separate." },
-          { "title": "Comunitate: problemele raportate", "text": "Verifică Player reports și, când este cazul, Chat moderation sau Verifications. Lucrează pe înregistrarea potrivită și consemnează rezoluția disponibilă în interfață." },
+          { "title": "Comunitate: problemele raportate", "text": "Verifică Player reports și, când este cazul, Chat moderation sau Stuck flows. Lucrează pe înregistrarea potrivită și consemnează rezoluția disponibilă în interfață." },
           { "title": "Audit log: schimbările recente", "text": "Consultă cine a operat modificări și ce acțiuni au fost înregistrate. Pentru o sumă, verifică și Transactions, cu utilizatorul și perioada corecte." }
         ]
       },

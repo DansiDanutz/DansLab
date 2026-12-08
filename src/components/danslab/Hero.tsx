@@ -23,8 +23,8 @@ export function Hero({ onEnterLab, onViewEcosystem }: {
           </h1>
 
           <p className="dl-hero-lede">
-            <span className="dl-drop">D</span>ansLab is a fleet of <em>30+ agents</em> orchestrated across
-            five DigitalOcean droplets and a Mac Studio. They build, ship, research, trade,
+            <span className="dl-drop">D</span>ansLab is a fleet of <em>{AGENTS.length} agents</em> orchestrated across
+            two DigitalOcean droplets and a Mac Studio. They build, ship, research, trade,
             and escalate to Dan over Telegram — around the clock, across {PRODUCTS.length} flagship surfaces,
             including Nervix.ai, NervixPay, Fake / Real, Zmarty and the live WorldCup Central channel,
             on one budget.
@@ -44,11 +44,11 @@ export function Hero({ onEnterLab, onViewEcosystem }: {
           </div>
 
           <div className="dl-hero-metabar">
-            <span>POWERED BY <b>OPENCLAW v2026.2.14</b></span>
+            <span>POWERED BY <b>HERMES + OPENCLAW v2026.11.10</b></span>
             <span className="dl-dot-sep">·</span>
-            <span>FRANKFURT / US-EAST</span>
+            <span>FRANKFURT / CLUJ</span>
             <span className="dl-dot-sep">·</span>
-            <span>CLAUDE · QWEN · ZAI · GEMINI</span>
+            <span>GPT · GLM · CLAUDE · GROK</span>
           </div>
         </div>
 
@@ -80,8 +80,8 @@ function HeroTerminal() {
       <div className="dl-terminal-body">
         <div className="dl-terminal-ascii">
 {`┌─ DANS / LAB ───────────────────────────┐
-│  five droplets · one boss              │
-│  thirty agents · no sleep              │
+│  two droplets · one mac · one boss     │
+│  sixteen agents · no sleep             │
 └────────────────────────────────────────┘`}
         </div>
         {visible.map((item, i) => (

@@ -12,7 +12,7 @@ export const metadata = {
 const SEMECLAW = {
   name: "SemeClaw",
   tagline: "Open-Source AI War Room",
-  version: "v0.7.14",
+  version: "v0.10.54",
   license: "MIT",
   live: "semeclaw.fly.dev",
   repo: "github.com/DansiDanutz/SemeClaw",
@@ -131,10 +131,14 @@ const ROADMAP: Roadmap[] = [
   { phase: "B", label: "Intervention loop + orchestrator + writeback", status: "shipped" },
   { phase: "C", label: "Adapter discovery (/api/agents/adapters/{id}/agents)", status: "shipped" },
   { phase: "D", label: "Telegram bot + Tasks UI", status: "shipped" },
-  { phase: "E", label: "Multi-tenant + Stripe billing", status: "design" },
-  { phase: "F", label: "Voice cloning + per-agent TTS override", status: "queued" },
-  { phase: "G", label: "PDF / SRT / MP4 exports", status: "queued" },
+  { phase: "E", label: "Multi-tenant + Stripe metered billing", status: "shipped" },
+  { phase: "F", label: "Voice cloning + per-tenant voice overrides", status: "shipped" },
+  { phase: "G", label: "SRT + HTML transcript exports", status: "shipped" },
+  { phase: "H", label: "Voice agents that answer inbound Twilio calls", status: "shipped" },
+  { phase: "I", label: "PDF / MP4 meeting exports", status: "queued" },
 ];
+
+const SHIPPED_PHASES = ROADMAP.filter((r) => r.status === "shipped").length;
 
 const KIND_COLORS: Record<string, string> = {
   call: "#e74c3c", context: "#22c55e", report: "#60a5fa", draft: "#d4a017",
@@ -335,7 +339,7 @@ export default function SemeClawPage() {
       <section className="seme-section">
         <SectionLabel n={7} title="ROADMAP" />
         <h2 className="dl-h2" style={{ marginBottom: 24 }}>
-          Four phases shipped. <span className="dl-h2-dim">Three more in flight.</span>
+          {SHIPPED_PHASES} phases shipped. <span className="dl-h2-dim">{ROADMAP.length - SHIPPED_PHASES} still queued.</span>
         </h2>
         <div className="seme-roadmap">
           {ROADMAP.map((r) => (

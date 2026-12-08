@@ -30,7 +30,7 @@ export function Nav() {
         <Link href="/" className="dl-logo">
           <span className="dl-logo-mark">D</span>
           Dans<span style={{ color: "var(--dl-accent-hot)" }}>Lab</span>
-          <span className="dl-logo-sub">{"// v2026.4"}</span>
+          <span className="dl-logo-sub">{"// v2026.12"}</span>
         </Link>
         <div id="dl-nav-links" className={`dl-nav-links ${open ? "is-open" : ""}`}>
           {SITE_PAGES.map((l) => {
