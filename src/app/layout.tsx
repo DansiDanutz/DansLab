@@ -4,7 +4,7 @@ import "./globals.css";
 import { Nav } from "@/components/danslab/Nav";
 import { Footer } from "@/components/danslab/Footer";
 import { SpaceBackground } from "@/components/danslab/SpaceBackground";
-import { PRODUCTS } from "@/lib/danslab-data";
+import { PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
 
 const productionSurfaceCount = PRODUCTS.length;
 const flagshipProjectCount = PRODUCTS.filter((product) => product.id !== "youtube").length;
@@ -16,13 +16,15 @@ const JSON_LD = {
   url: "https://danslab.vercel.app",
   logo: "https://danslab.vercel.app/icon.svg",
   description:
-    `A human-led autonomous AI lab: 30+ agents shipping ${productionSurfaceCount} production apps and channels around the clock.`,
+    `A human-led autonomous AI lab: a fleet of 40+ AI agents behind ${productionSurfaceCount} live apps and channels.`,
   founder: { "@type": "Person", name: "Dan Semenescu", url: "https://github.com/DansiDanutz" },
   address: { "@type": "PostalAddress", addressLocality: "Cluj-Napoca", addressCountry: "RO" },
   sameAs: [
     "https://github.com/DansiDanutz",
     "https://x.com/dansemenescu",
+    YOUTUBE_CHANNEL_URL,
     "https://www.youtube.com/@DansLab-WorldCup",
+    "https://www.skool.com/aiforall-2183",
     "https://dansemenescu.vercel.app",
   ],
 };
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | DansLab",
   },
   description:
-    `A fleet of 30+ AI agents with ${flagshipProjectCount} flagship projects and a live YouTube channel.`,
+    `A fleet of 40+ AI agents with ${flagshipProjectCount} flagship projects and live YouTube channels.`,
   keywords: [
     "DansLab",
     "multi-agent AI",
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DansLab - A human-led autonomous AI lab",
     description:
-      `30+ agents, ${flagshipProjectCount} flagship projects, and a live YouTube channel.`,
+      `40+ agents, ${flagshipProjectCount} flagship projects, and live YouTube channels.`,
     type: "website",
     url: "https://danslab.vercel.app",
     siteName: "DansLab",
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DansLab - A human-led autonomous AI lab",
     description:
-      `30+ agents, ${flagshipProjectCount} flagship projects, and a live YouTube channel. Built by Dan Semenescu.`,
+      `40+ agents, ${flagshipProjectCount} flagship projects, and live YouTube channels. Built by Dan Semenescu.`,
     creator: "@dansemenescu",
   },
   robots: { index: true, follow: true },

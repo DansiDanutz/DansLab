@@ -64,9 +64,9 @@ const seeded = (i: number) => {
 };
 
 function NervixPayArt({ color = "#d4a017" }: CoverProps) {
-  const chains = ["POLYGON", "BNB", "TON", "TRON"];
+  const chains = ["POLYGON", "ETHEREUM", "BNB"];
   return (
-    <Cover color={color} label="◈ MULTI-CHAIN · USDC / USDT">
+    <Cover color={color} label="◈ NON-CUSTODIAL · ON-CHAIN">
       <rect x="18" y="16" width="44" height="44" rx="3" fill="#0d0907" stroke={color} strokeOpacity=".6" strokeWidth=".5" />
       {Array.from({ length: 81 }, (_, i) => {
         const x = i % 9, y = Math.floor(i / 9);
@@ -323,7 +323,7 @@ function WorldCup26Art({ color = "#22c55e" }: CoverProps) {
 
 function SeriesArt({ color = "#ec4899" }: CoverProps) {
   return (
-    <Cover color={color} label="● THE SERIES · 9 FILMS">
+    <Cover color={color} label="● THE SERIES · 16 FILMS">
       <rect x="0" y="20" width="160" height="40" fill="#0a0507" />
       {Array.from({ length: 20 }, (_, i) => (
         <g key={i}>
@@ -346,8 +346,88 @@ function SeriesArt({ color = "#ec4899" }: CoverProps) {
   );
 }
 
+function NervixWorldArt({ color = "#38bdf8" }: CoverProps) {
+  const shops = [
+    { x: 28, h: 22 }, { x: 50, h: 30 }, { x: 72, h: 18 }, { x: 94, h: 26 }, { x: 116, h: 20 },
+  ];
+  return (
+    <Cover color={color} label="⌂ 3D TOWN · REAL SHOPS">
+      <path d="M0 74 L160 74 L160 100 L0 100 Z" fill="#071018" />
+      {Array.from({ length: 9 }, (_, i) => (
+        <line key={i} x1={i * 20} y1="74" x2={80 + (i - 4) * 40} y2="100" stroke={color} strokeOpacity=".2" strokeWidth=".4" />
+      ))}
+      {shops.map((s, i) => (
+        <g key={s.x}>
+          <rect x={s.x} y={74 - s.h} width="16" height={s.h} fill="#0b1a24" stroke={color} strokeOpacity=".6" strokeWidth=".5" />
+          <path d={`M${s.x - 2} ${74 - s.h} L${s.x + 8} ${66 - s.h} L${s.x + 18} ${74 - s.h} Z`} fill={color} fillOpacity=".25" />
+          <rect x={s.x + 5} y={66} width="6" height="8" fill={color} opacity=".7">
+            <animate attributeName="opacity" values=".3;.9;.3" dur={`${2 + i * 0.4}s`} repeatCount="indefinite" />
+          </rect>
+        </g>
+      ))}
+      <Pulse cx={58} cy={30} r={3} color={color} />
+      <text x="80" y="14" textAnchor="middle" fill="#f5e6c8" fontFamily={MONO} fontSize="5">OPEN · PAID WITH NERVIXPAY</text>
+    </Cover>
+  );
+}
+
+function NervixSpaceArt({ color = "#a855f7" }: CoverProps) {
+  const listings = ["IDEA", "DEMO", "APP"];
+  return (
+    <Cover color={color} label="✦ LIST FREE · SELL WALLET TO WALLET">
+      {listings.map((l, i) => (
+        <g key={l} transform={`translate(${16 + i * 46} 20)`}>
+          <rect width="38" height="44" rx="3" fill="#120a1a" stroke={color} strokeOpacity={0.4 + i * 0.2} strokeWidth=".5" />
+          <rect x="5" y="6" width="28" height="16" rx="1.5" fill={color} fillOpacity={0.1 + i * 0.08} />
+          <text x="19" y="32" textAnchor="middle" fill="#f5e6c8" fontFamily={MONO} fontSize="5">{l}</text>
+          <text x="19" y="40" textAnchor="middle" fill={color} fontFamily={MONO} fontSize="3.6">{i === 2 ? "● SELLING" : "LISTED"}</text>
+        </g>
+      ))}
+      <circle cx="140" cy="42" r="1.6" fill={color}>
+        <animate attributeName="cy" values="64;20;64" dur="4s" repeatCount="indefinite" />
+      </circle>
+    </Cover>
+  );
+}
+
+function PhoneExplorerArt({ color = "#06b6d4" }: CoverProps) {
+  return (
+    <Cover color={color} label="▭ PHONE → MAC · 60 FPS · MCP">
+      <rect x="22" y="14" width="26" height="50" rx="4" fill="#061215" stroke={color} strokeOpacity=".8" strokeWidth=".6" />
+      <rect x="25" y="19" width="20" height="38" rx="1" fill={color} fillOpacity=".15" />
+      <rect x="70" y="12" width="74" height="48" rx="2" fill="#061215" stroke={color} strokeOpacity=".6" strokeWidth=".5" />
+      <rect x="99" y="16" width="16" height="31" rx="1" fill={color} fillOpacity=".15" stroke={color} strokeOpacity=".5" strokeWidth=".3" />
+      <path d="M100 60 L114 60 L118 66 L96 66 Z" fill="#0b1e22" />
+      <line x1="50" x2="68" y1="38" y2="38" stroke={color} strokeWidth=".6" strokeDasharray="2 2">
+        <animate attributeName="stroke-dashoffset" values="8;0" dur="0.8s" repeatCount="indefinite" />
+      </line>
+      <text x="107" y="54" textAnchor="middle" fill="#f5e6c8" fontFamily={MONO} fontSize="4">LIVE</text>
+    </Cover>
+  );
+}
+
+function OpenPlayersArt({ color = "#c0392b" }: CoverProps) {
+  return (
+    <Cover color={color} label="♣ COMMUNITY POKER · ORGANIZERS">
+      <ellipse cx="80" cy="44" rx="62" ry="26" fill="#0c1a12" stroke={color} strokeOpacity=".6" strokeWidth=".8" />
+      <ellipse cx="80" cy="44" rx="54" ry="20" fill="none" stroke="#f5e6c8" strokeOpacity=".12" strokeWidth=".4" />
+      {Array.from({ length: 6 }, (_, i) => {
+        const a = (i / 6) * Math.PI * 2;
+        return <circle key={i} cx={80 + Math.cos(a) * 66} cy={44 + Math.sin(a) * 30} r="3" fill={color} fillOpacity=".7" />;
+      })}
+      <PlayingCard x={62} rank="A" suit="♠" red={false} />
+      <PlayingCard x={82} rank="K" suit="♥" red />
+      <Pulse cx={80} cy={44} r={8} color={color} dur="4s" />
+    </Cover>
+  );
+}
+
 export const ProductCovers: Record<string, (props: CoverProps) => React.JSX.Element> = {
   nervixpay: NervixPayArt,
+  nervixworld: NervixWorldArt,
+  nervixspace: NervixSpaceArt,
+  phoneexplorer: PhoneExplorerArt,
+  openplayers: OpenPlayersArt,
   fakereal: FakeRealArt,
   repoaudit: RepoAuditArt,
   dailystock: DailyStockArt,

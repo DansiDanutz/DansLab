@@ -12,6 +12,10 @@ const FLAGSHIP_PROJECT_IDS = [
   "fakereal",
   "nervix",
   "nervixpay",
+  "nervixspace",
+  "nervixworld",
+  "openplayers",
+  "phoneexplorer",
   "preflop",
   "reality",
   "repoaudit",
@@ -20,6 +24,10 @@ const FLAGSHIP_PROJECT_IDS = [
   "youtube",
   "zmarty",
 ].sort();
+
+// Same-site pages (e.g. /videos) resolve against the live site.
+const SITE_ORIGIN = "https://danslab.vercel.app";
+const destination = (href: string) => new URL(href, SITE_ORIGIN);
 
 // Removed as duplicates, placeholders, login-only shells or this site itself.
 const EXCLUDED_PROJECT_IDS = [
@@ -36,6 +44,8 @@ const EXCLUDED_PROJECT_IDS = [
   "danmatei",
   "scoalafotbal",
   "staticdeployment",
+  "danslabtrader",
+  "papertrading",
 ];
 
 test("project grid shows exactly the curated flagship set", () => {
@@ -52,12 +62,13 @@ test("project cards have no duplicate ids, names or destinations", () => {
 
   assert.equal(unique(PRODUCTS.map((p) => p.id)), PRODUCTS.length);
   assert.equal(unique(PRODUCTS.map((p) => p.name)), PRODUCTS.length);
-  assert.equal(unique(PRODUCTS.map((p) => new URL(p.href).hostname.replace(/^www\./, ""))), PRODUCTS.length);
+  assert.equal(unique(PRODUCTS.map((p) => destination(p.href).hostname.replace(/^www\./, "") + destination(p.href).pathname.replace(/\/$/, ""))), PRODUCTS.length);
 });
 
-test("project cards use HTTPS destinations without placeholders", () => {
+test("project cards use HTTPS or same-site destinations without placeholders", () => {
   for (const product of PRODUCTS) {
-    assert.match(product.href, /^https:\/\//, `${product.name} must use HTTPS`);
+    assert.match(product.href, /^(https:\/\/|\/[a-z])/, `${product.name} must use HTTPS or a same-site path`);
+    assert.doesNotMatch(product.href, /danslabtrader/, `${product.name} must not link a retired surface`);
     assert.notEqual(product.href, "#", `${product.name} must not use a placeholder link`);
   }
 });
@@ -70,5 +81,14 @@ test("flagship products use their canonical public destinations", () => {
   assert.equal(hrefById.get("fakereal"), "https://www.fake-real.live");
   assert.equal(hrefById.get("dexty"), "https://dexty.live");
   assert.equal(hrefById.get("repoaudit"), "https://repoaudit.vercel.app");
-  assert.equal(hrefById.get("youtube"), YOUTUBE_CHANNEL_URL);
+  assert.equal(hrefById.get("nervixworld"), "https://world.nervixpay.live");
+  assert.equal(hrefById.get("nervixspace"), "https://nervix.space");
+  assert.equal(hrefById.get("phoneexplorer"), "https://phoneexplorerapp.vercel.app");
+  assert.equal(hrefById.get("openplayers"), "https://openplayers.live");
+  assert.equal(hrefById.get("youtube"), "https://www.youtube.com/@DansLab-WorldCup");
+  assert.equal(hrefById.get("danslabvideo"), "/videos");
+});
+
+test("the lab's own YouTube channel is the Dan's Lab series channel, not the football one", () => {
+  assert.equal(YOUTUBE_CHANNEL_URL, "https://www.youtube.com/@DansLab-2026");
 });

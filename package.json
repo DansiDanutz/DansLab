@@ -12,6 +12,7 @@
     "start": "next start",
     "lint": "next lint",
     "seed": "tsx lib/seed.ts",
+    "freshness": "TSX_TSCONFIG_PATH=tests/tsconfig.json tsx scripts/site-freshness.ts",
     "test": "TSX_TSCONFIG_PATH=tests/tsconfig.json tsx --test tests/**/*.test.ts"
   },
   "dependencies": {

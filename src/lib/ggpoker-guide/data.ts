@@ -9,9 +9,9 @@ const ORDER = [
   "dashboard", "platform", "users",
   "cash-tables", "tournaments", "wait-lists", "game-settings",
   "marketplace",
-  "promotions", "branding", "verifications", "player-reports",
+  "promotions", "branding", "player-reports",
   "chat-moderation", "missions", "announcements",
-  "snapshots", "transactions", "audit-log",
+  "snapshots", "stuck-flows", "transactions", "audit-log",
   "exercitii", "scenarii-marketplace", "glosar",
 ];
 

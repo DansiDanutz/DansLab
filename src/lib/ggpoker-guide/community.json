@@ -177,85 +177,97 @@
     ]
   },
   {
-    "id": "verifications",
-    "title": "Verifications",
-    "kicker": "Revizuirea solicitărilor",
-    "summary": "Examinează documentul unei solicitări și înregistrează o decizie clară pentru contul corect.",
+    "id": "stuck-flows",
+    "title": "Stuck flows",
+    "kicker": "Fluxuri blocate",
+    "summary": "Vezi dintr-o privire rundele Spin și evenimentele Cash Chip care țin chips blocate și ruta care le rezolvă.",
     "minutes": 5,
     "group": "comunitate",
     "sections": [
       {
-        "id": "verifications-triere",
-        "title": "Identifică solicitarea",
+        "id": "stuck-flows-citire",
+        "title": "Ce arată panoul",
         "paragraphs": [
-          "Deschide Identity verifications și apasă Refresh. Solicitările pending sunt aduse înaintea celorlalte, iar cele recente apar primele în cadrul ordinii folosite de listă.",
-          "Verifică Player, identificatorul de autentificare afișat sub nume, Name, Country, Document, Status și Submitted. Două nume asemănătoare nu înseamnă același cont. Folosește identificatorul solicitării și contul din rând pentru discuția internă."
+          "Stuck flows este un panou doar de citire. La deschidere verifică automat stările Cash Chip și Spin care țin chips fără ca serverul să le rezolve singur. Apasă Refresh pentru o verificare nouă.",
+          "Antetul spune fie Nothing is stuck, fie câte rânduri au nevoie de atenție, plus ora verificării și pragul de vechime (rânduri mai vechi de 6 ore). Fiecare grup afișează cel mult 50 de rânduri; un grup fără rânduri nu apare."
         ],
         "table": {
           "headers": [
-            "Status",
-            "Cum îl folosești"
+            "Grup",
+            "Ce înseamnă și cum se rezolvă"
           ],
           "rows": [
             [
-              "pending",
-              "Solicitare care așteaptă revizuirea."
+              "Disputed Cash Chip Spin rounds",
+              "Rundă plătită parțial după o repornire. Se plătește fiecare loc verificat prin ruta de rezolvare Spin, cu motiv scris."
             ],
             [
-              "approved",
-              "Decizie de aprobare înregistrată în aplicație."
+              "Cash Chip Spin rounds committed for hours",
+              "Masa a dat eroare în timpul jocului. O repornire anulează rundele neplătite și returnează mizele; cele plătite parțial devin disputed."
             ],
             [
-              "rejected",
-              "Decizie de respingere, cu nota introdusă la revizuire."
+              "Paused Cash Chip events",
+              "O plată a eșuat. Restul fondului se atribuie prin ruta de rezolvare a turneului."
+            ],
+            [
+              "Cash Chip events past their start",
+              "Prea puțini jucători la start. Din Tournaments, Cancel & refund returnează fiecare bilet deținătorului."
+            ],
+            [
+              "Cash Chip seats open for hours",
+              "De obicei o masă în eroare financiară. O repornire închide locurile deschise și returnează chips-urile ținute."
+            ],
+            [
+              "Buybacks waiting on the organizer",
+              "Cele raportate sau disputate se rezolvă prin ruta de buyback; cele cerute le acceptă sau respinge organizatorul."
+            ],
+            [
+              "Session credit lines still open",
+              "Portofelul celui care a împrumutat rămâne blocat până când participanții termină și decontează."
+            ],
+            [
+              "Funding offers with checkout started",
+              "Chips-urile așteaptă confirmarea furnizorului de plată; organizatorul anulează după confirmare."
             ]
           ]
         }
       },
       {
-        "id": "verifications-decizie",
-        "title": "Examinează și decide",
+        "id": "stuck-flows-actiune",
+        "title": "Cum lucrezi cu el",
         "steps": [
           {
-            "title": "Deschide View ID",
-            "text": "Documentul se deschide într-o fereastră nouă. Dacă nu apare, verifică notificarea browserului pentru ferestre blocate și permite deschiderea pentru această pagină."
+            "title": "Deschide Stuck flows",
+            "text": "Selectează Stuck flows din meniul de administrare și citește antetul. Dacă apare Nothing is stuck, nu ai nimic de făcut aici."
           },
           {
-            "title": "Verifică materialul",
-            "text": "Compară documentul cu datele solicitării conform procedurii operatorului. O imagine absentă, neclară sau nepotrivită nu trebuie confundată cu o verificare completă."
+            "title": "Citește grupul",
+            "text": "Fiecare grup are titlul, numărul de rânduri și, dedesubt, explicația cu locul unde se rezolvă. Coloanele tabelului vin direct din baza de date (id, masă, organizator, sume, date)."
           },
           {
-            "title": "Înregistrează rezultatul",
-            "text": "Approve setează approved. Reject cere Reason for rejection; scrie motivul concret, apoi confirmă. Anularea promptului nu trimite decizia."
+            "title": "Rezolvă în locul indicat",
+            "text": "Panoul nu modifică nimic. Mergi la secțiunea sau ruta numită în explicație, de exemplu Tournaments → Cancel & refund, și lucrează pe id-ul din rând."
           },
           {
-            "title": "Recitește statusul",
-            "text": "Urmărește Verified sau Rejected, apoi apasă Refresh dacă ai nevoie să confirmi starea reîncărcată de pe server."
+            "title": "Verifică din nou",
+            "text": "Apasă Refresh după rezolvare. Rândul trebuie să dispară din grup."
           }
-        ]
-      },
-      {
-        "id": "verifications-urmarire",
-        "title": "Păstrează decizia verificabilă",
-        "paragraphs": [
-          "O decizie nouă poate înlocui statusul anterior: controalele nu dispar după aprobare sau respingere. Reconfirmă rândul înainte de fiecare apăsare. Acțiunile verification_approved și verification_rejected apar în Audit log.",
-          "Pagina înregistrează revizuirea din aplicație. Aprobarea nu acordă automat rol de administrator și nu modifică solduri. Închide fereastra documentului după verificare și folosește canalul privat al operatorului pentru orice clarificări care conțin date personale."
         ],
         "callout": {
-          "tone": "note",
-          "title": "Motivul trebuie să ajute la corectare",
-          "text": "La respingere, descrie problema observată: de exemplu, imagine ilizibilă sau document incomplet. Evită note vagi care nu explică ce trebuie verificat din nou."
+          "tone": "warning",
+          "title": "Could not check",
+          "text": "Dacă un grup afișează Could not check, verificarea acelui grup a eșuat (de exemplu, tabelul lipsește). Celelalte grupuri rămân valabile; semnalează eroarea înainte de a trage concluzii."
         }
       }
     ],
     "sources": [
       {
-        "label": "Interfața Verifications",
-        "url": "https://github.com/OpenPoker4all/OpenPoker/blob/2b0d25ed6ddf1f8dd7885d83d97588371d30ad31/app/src/pages/Admin.tsx#L724-L763"
+        "label": "Interfața Stuck flows",
+        "url": "https://github.com/OpenPoker4all/OpenPoker/blob/229876d434f7da05971a888797f11e9ce27dbe6e/app/src/components/AdminStuckFlows.tsx"
       },
       {
-        "label": "Listare, document și decizie",
-        "url": "https://github.com/OpenPoker4all/OpenPoker/blob/2b0d25ed6ddf1f8dd7885d83d97588371d30ad31/app/server/index.js#L2665-L2687"
+        "label": "Interogările și pragul de 6 ore",
+        "url": "https://github.com/OpenPoker4all/OpenPoker/blob/229876d434f7da05971a888797f11e9ce27dbe6e/app/server/admin-stuck-flows.js"
       }
     ]
   },
@@ -775,10 +787,6 @@
             [
               "brand_upload / brand_reset",
               "Înlocuirea sau resetarea unui element de branding."
-            ],
-            [
-              "verification_approved / verification_rejected",
-              "Decizia asupra unei solicitări de verificare."
             ],
             [
               "report_resolved / report_dismissed",

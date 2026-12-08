@@ -5,6 +5,9 @@ import { Monogram, SectionLabel, cssVar } from "./atoms";
 import { ProductArt } from "./ProductArt";
 import { ProductCovers } from "./ProductCovers";
 
+// Live YouTube stats come from YOUTUBE_CHANNEL_URL, the lab's own channel, which hosts the series.
+const LIVE_STATS_PRODUCT_ID = "danslabvideo";
+
 export function Products({ youtubeKpi }: { youtubeKpi?: string }) {
   const productCount = PRODUCTS.length;
 
@@ -65,7 +68,7 @@ export function Products({ youtubeKpi }: { youtubeKpi?: string }) {
 
                 <div className="dl-product-kpi-row">
                   <span className="dl-product-kpi-dot" />
-                  <span className="dl-product-kpi-val">{p.id === "youtube" && youtubeKpi ? youtubeKpi : p.kpi}</span>
+                  <span className="dl-product-kpi-val">{p.id === LIVE_STATS_PRODUCT_ID && youtubeKpi ? youtubeKpi : p.kpi}</span>
                 </div>
 
                 <div className="dl-product-cta">

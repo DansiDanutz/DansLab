@@ -4,13 +4,12 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { AGENTS, type Agent } from "@/lib/danslab-data";
 import { Monogram, SectionLabel, StatusDot, cssVar } from "./atoms";
 
-type FilterId = "all" | "main" | "support" | "slack";
+type FilterId = "all" | "main" | "support";
 
 const AGENT_FILTERS: { id: FilterId; label: string }[] = [
   { id: "all", label: "All agents" },
   { id: "main", label: "Main" },
   { id: "support", label: "Support" },
-  { id: "slack", label: "Slack crew" },
 ];
 
 export function AgentGrid({ onOpen }: { onOpen: (a: Agent) => void }) {
@@ -25,12 +24,11 @@ export function AgentGrid({ onOpen }: { onOpen: (a: Agent) => void }) {
     all: AGENTS.length,
     main: AGENTS.filter((a) => a.type === "main").length,
     support: AGENTS.filter((a) => a.type === "support").length,
-    slack: AGENTS.filter((a) => a.type === "slack").length,
   }), []);
 
   return (
     <section className="dl-agents" id="dl-agents">
-      <SectionLabel n={2} title="THE CREW // 30 AGENTS" />
+      <SectionLabel n={2} title={`THE CREW // ${AGENTS.length} AGENTS`} />
 
       <div className="dl-agents-head">
         <h2 className="dl-h2">
