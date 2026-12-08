@@ -1961,3 +1961,54 @@ html, body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   /videos — every episode, newest first
+   ============================================================ */
+.videos-page { padding: 32px 0 96px; }
+.videos-page .contact-hero a { color: var(--dl-accent-hot); }
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+}
+.video-card {
+  display: flex; flex-direction: column;
+  background: var(--bg-2);
+  border: 1px solid var(--dl-accent-line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.video-card-latest { grid-column: 1 / -1; border-color: var(--dl-accent); }
+@media (min-width: 900px) {
+  .video-card-latest { display: grid; grid-template-columns: 3fr 2fr; }
+  .video-card-latest .video-info { padding: 28px; }
+  .video-card-latest h2 { font-size: 30px; }
+}
+.video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video-badge {
+  position: absolute; left: 12px; top: 12px;
+  padding: 4px 10px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink);
+  background: var(--dl-accent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.video-info { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; flex: 1; }
+.video-meta { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+.video-info h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--ink); }
+.video-summary { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-dim); }
+.video-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.video-link {
+  padding: 6px 12px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--dl-accent-line);
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.video-link:hover, .video-link:focus-visible { border-color: var(--dl-accent-hot); color: var(--dl-accent-hot); }
