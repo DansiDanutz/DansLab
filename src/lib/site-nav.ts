@@ -10,5 +10,6 @@ export const SITE_PAGES = [
   { label: "Story", href: "/story" },
   { label: "Tasks", href: "/tasks" },
   { label: "History", href: "/history" },
+  { label: "Videos", href: "/videos" },
   { label: "Contact", href: "/contact" },
 ] as const;
