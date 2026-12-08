@@ -28,7 +28,7 @@ export function AgentGrid({ onOpen }: { onOpen: (a: Agent) => void }) {
 
   return (
     <section className="dl-agents" id="dl-agents">
-      <SectionLabel n={2} title={`THE CREW // ${AGENTS.length} AGENTS`} />
+      <SectionLabel n={3} title={`THE CREW // ${AGENTS.length} AGENTS`} />
 
       <div className="dl-agents-head">
         <h2 className="dl-h2">

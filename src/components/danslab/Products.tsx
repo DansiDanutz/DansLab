@@ -13,7 +13,7 @@ export function Products({ youtubeKpi }: { youtubeKpi?: string }) {
 
   return (
     <section className="dl-products" id="dl-products">
-      <SectionLabel n={3} title={`SHIPPING // ${productCount} LIVE SURFACES`} />
+      <SectionLabel n={4} title={`SHIPPING // ${productCount} LIVE SURFACES`} />
       <div className="dl-products-head">
         <h2 className="dl-h2">
           {productCount} products and channels.<br />

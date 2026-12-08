@@ -35,6 +35,8 @@ test("the rendered footer links every page except Home, Contact included", () =>
     { href: "/tasks", label: "Tasks" },
     { href: "/history", label: "History" },
     { href: "/videos", label: "Videos" },
+    { href: "/shipped", label: "Shipped" },
+    { href: "/status", label: "Status" },
     { href: "/contact", label: "Contact" },
   ]);
 });
