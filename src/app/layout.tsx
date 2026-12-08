@@ -4,7 +4,7 @@ import "./globals.css";
 import { Nav } from "@/components/danslab/Nav";
 import { Footer } from "@/components/danslab/Footer";
 import { SpaceBackground } from "@/components/danslab/SpaceBackground";
-import { PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
+import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
 
 const productionSurfaceCount = PRODUCTS.length;
 const flagshipProjectCount = PRODUCTS.filter((product) => product.id !== "youtube").length;
@@ -16,7 +16,7 @@ const JSON_LD = {
   url: "https://danslab.vercel.app",
   logo: "https://danslab.vercel.app/icon.svg",
   description:
-    `A human-led autonomous AI lab: a fleet of 40+ AI agents behind ${productionSurfaceCount} live apps and channels.`,
+    `A human-led autonomous AI lab: a fleet of ${AGENTS.length} AI agents behind ${productionSurfaceCount} live apps and channels.`,
   founder: { "@type": "Person", name: "Dan Semenescu", url: "https://github.com/DansiDanutz" },
   address: { "@type": "PostalAddress", addressLocality: "Cluj-Napoca", addressCountry: "RO" },
   sameAs: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | DansLab",
   },
   description:
-    `A fleet of 40+ AI agents with ${flagshipProjectCount} flagship projects and live YouTube channels.`,
+    `A fleet of ${AGENTS.length} AI agents with ${flagshipProjectCount} flagship projects and live YouTube channels.`,
   keywords: [
     "DansLab",
     "multi-agent AI",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DansLab - A human-led autonomous AI lab",
     description:
-      `40+ agents, ${flagshipProjectCount} flagship projects, and live YouTube channels.`,
+      `${AGENTS.length} agents, ${flagshipProjectCount} flagship projects, and live YouTube channels.`,
     type: "website",
     url: "https://danslab.vercel.app",
     siteName: "DansLab",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DansLab - A human-led autonomous AI lab",
     description:
-      `40+ agents, ${flagshipProjectCount} flagship projects, and live YouTube channels. Built by Dan Semenescu.`,
+      `${AGENTS.length} agents, ${flagshipProjectCount} flagship projects, and live YouTube channels. Built by Dan Semenescu.`,
     creator: "@dansemenescu",
   },
   robots: { index: true, follow: true },

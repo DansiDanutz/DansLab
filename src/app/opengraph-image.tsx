@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { PRODUCTS } from "@/lib/danslab-data";
+import { AGENTS, PRODUCTS } from "@/lib/danslab-data";
 
 export const alt = "DansLab — A human-led autonomous AI lab";
 export const size = { width: 1200, height: 630 };
@@ -61,7 +61,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 36, fontSize: 24, color: "#a1a1aa" }}>
           <span style={{ display: "flex", gap: 10 }}>
-            <span style={{ color: GOLD, fontWeight: 700 }}>40+</span> agents
+            <span style={{ color: GOLD, fontWeight: 700 }}>{AGENTS.length}</span> agents
           </span>
           <span style={{ color: "#3f3f46" }}>·</span>
           <span style={{ display: "flex", gap: 10 }}>

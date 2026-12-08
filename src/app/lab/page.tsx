@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { AGENTS, type Agent } from "@/lib/danslab-data";
+import { AGENTS, PRODUCTS, type Agent } from "@/lib/danslab-data";
+import { VIDEOS } from "@/lib/videos";
 
 // ────────────────────────────────────────────
 // Data (from lab-data.jsx)
@@ -58,15 +59,18 @@ const RECIPE: RecipeStep[] = [
   { n: "09", heading: "Closing", agent: "david", verb: "verifies", detail: "David checks the evidence and closes the issue. 22:00 closure report; 07:00 CEO Brief to Dan. Sunday, Hermes reviews what closed against what mattered." },
 ];
 
+// Verified counts (GitHub search and the site's own data, December 2026). The weekly refresh keeps them current.
+const PRS_MERGED_30D = 649;
+const ACTIVE_REPOS = 152;
+const DROPLETS = 2;
+
 const INSTRUMENTS: Instrument[] = [
-  { id: "commits", label: "Commits · 24h", value: 147, unit: "", spark: [3, 5, 2, 7, 4, 9, 6, 12, 8, 11, 9, 14, 10, 13, 15], color: "#d4a017" },
-  { id: "lines", label: "Lines shipped", value: 8421, unit: "", spark: [200, 320, 180, 420, 280, 510, 380, 620, 440, 780, 520, 810, 640, 720, 900], color: "#c0392b" },
-  { id: "tests", label: "Tests passing", value: 99.6, unit: "%", spark: [98, 99, 97, 99, 100, 99, 98, 99, 100, 100, 99, 99, 100, 99, 100], color: "#22c55e" },
-  { id: "tokens", label: "Tokens · 24h", value: 2.34, unit: "M", spark: [40, 60, 50, 80, 70, 110, 90, 130, 120, 160, 140, 180, 160, 190, 200], color: "#a855f7" },
-  { id: "beats", label: "Heartbeats · hr", value: 612, unit: "", spark: [20, 22, 21, 23, 24, 22, 25, 24, 26, 25, 27, 26, 28, 27, 29], color: "#3b82f6" },
-  { id: "uptime", label: "Uptime · 30d", value: 99.94, unit: "%", spark: [99, 99, 100, 99, 100, 99, 99, 100, 100, 99, 100, 99, 100, 100, 99], color: "#f1c40f" },
-  { id: "cost", label: "Spend · today", value: 47.20, unit: "USD", spark: [2, 3, 2, 4, 3, 5, 4, 6, 5, 6, 5, 7, 6, 5, 6], color: "#ec4899" },
-  { id: "queue", label: "Queue depth", value: 8, unit: "", spark: [12, 10, 14, 9, 11, 8, 10, 7, 9, 6, 8, 9, 7, 8, 6], color: "#38bdf8" },
+  { id: "prs", label: "PRs merged · 30d", value: PRS_MERGED_30D, unit: "", spark: [3, 5, 2, 7, 4, 9, 6, 12, 8, 11, 9, 14, 10, 13, 15], color: "#d4a017" },
+  { id: "repos", label: "Active repos", value: ACTIVE_REPOS, unit: "", spark: [200, 320, 180, 420, 280, 510, 380, 620, 440, 780, 520, 810, 640, 720, 900], color: "#c0392b" },
+  { id: "agents", label: "Agents on the roster", value: AGENTS.length, unit: "", spark: [98, 99, 97, 99, 100, 99, 98, 99, 100, 100, 99, 99, 100, 99, 100], color: "#22c55e" },
+  { id: "products", label: "Live products", value: PRODUCTS.length, unit: "", spark: [40, 60, 50, 80, 70, 110, 90, 130, 120, 160, 140, 180, 160, 190, 200], color: "#a855f7" },
+  { id: "videos", label: "Dan's Lab videos", value: VIDEOS.length, unit: "", spark: [20, 22, 21, 23, 24, 22, 25, 24, 26, 25, 27, 26, 28, 27, 29], color: "#3b82f6" },
+  { id: "droplets", label: "Droplets · Frankfurt", value: DROPLETS, unit: "", spark: [99, 99, 100, 99, 100, 99, 99, 100, 100, 99, 100, 99, 100, 100, 99], color: "#f1c40f" },
 ];
 
 const HERO_LINES: string[] = [
@@ -176,10 +180,10 @@ function LabHero() {
               </div>
             </div>
             <footer className="lab-hero-card-foot">
-              <div>commits · 24h<b>147</b></div>
-              <div>builds live<b>10</b></div>
-              <div>uptime<b>99.94%</b></div>
-              <div>spend · today<b>$47.20</b></div>
+              <div>PRs · 30d<b>{PRS_MERGED_30D}</b></div>
+              <div>products live<b>{PRODUCTS.length}</b></div>
+              <div>agents<b>{AGENTS.length}</b></div>
+              <div>videos<b>{VIDEOS.length}</b></div>
             </footer>
           </div>
         </div>
@@ -428,7 +432,7 @@ function LabInstruments() {
             The <em>control panel</em> — every number the foreman checks before bed.
           </h2>
           <p className="lab-section-sub">
-            Rolling 24h. Crons push these values to Supabase every 30 minutes; the dashboard is the single source of truth for lab health.
+            Counted from GitHub and the lab's own records, and refreshed every week.
           </p>
         </header>
         <div className="lab-instruments">
