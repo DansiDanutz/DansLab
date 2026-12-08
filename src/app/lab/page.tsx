@@ -432,7 +432,7 @@ function LabInstruments() {
             The <em>control panel</em> — every number the foreman checks before bed.
           </h2>
           <p className="lab-section-sub">
-            Counted from GitHub and the lab's own records, and refreshed every week.
+            Counted from GitHub and the lab&rsquo;s own records, and refreshed every week.
           </p>
         </header>
         <div className="lab-instruments">
