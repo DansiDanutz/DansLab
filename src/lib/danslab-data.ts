@@ -109,22 +109,22 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const ACTIVITY: ActivityItem[] = [
-  { t: 12, agent: "github", verb: "merged", target: "DanGG #314 · tournament restart recovery check", icon: "⌥" },
-  { t: 24, agent: "github", verb: "released", target: "PhoneExplorer 0.2.1 · notarized Mac build", icon: "↗" },
-  { t: 66, agent: "github", verb: "shipped", target: "PhoneExplorer landing page + 109s agent film", icon: "↗" },
-  { t: 137, agent: "github", verb: "merged", target: "PhoneExplorer · agent tools + 60 fps mirror", icon: "⌥" },
-  { t: 208, agent: "github", verb: "merged", target: "DanGG #316 · phone NLH + PLO table audit", icon: "⌥" },
-  { t: 1975, agent: "github", verb: "merged", target: "DanGG #301 · showcase tournaments switch", icon: "⌥" },
-  { t: 2010, agent: "github", verb: "released", target: "SemeOS 0.2.0", icon: "↗" },
-  { t: 2767, agent: "github", verb: "opened", target: "Nervix World · the Market Corner", icon: "+" },
-  { t: 2798, agent: "github", verb: "shipped", target: "NervixPay · platforms + their merchants", icon: "↗" },
-  { t: 3020, agent: "github", verb: "patched", target: "NervixPay · 44 Medium/Low security findings", icon: "⚕" },
+  { t: 425, agent: "github", verb: "merged", target: "DanGG #375 · Club checkout matched to the net exchange withdrawal", icon: "⌥" },
+  { t: 1015, agent: "github", verb: "merged", target: "DanGG #370 · final tournament checkpoints protected at shutdown", icon: "⌥" },
+  { t: 1100, agent: "github", verb: "released", target: "NervixPay mobile 1.1.2 + desktop 2.2.1", icon: "↗" },
+  { t: 1500, agent: "github", verb: "merged", target: "PreFlop #54 · PostgreSQL 17 for staging backups", icon: "⌥" },
+  { t: 2700, agent: "github", verb: "released", target: "PhoneExplorer 0.3.1 · works with Codex, Claude, Kimi and Antigravity", icon: "↗" },
+  { t: 5800, agent: "github", verb: "released", target: "PhoneExplorer 0.3.0", icon: "↗" },
+  { t: 8700, agent: "github", verb: "released", target: "PhoneExplorer 0.2.1 · notarized Mac build", icon: "↗" },
+  { t: 9100, agent: "github", verb: "merged", target: "DanGG #316 · phone NLH + PLO table audit", icon: "⌥" },
+  { t: 10700, agent: "github", verb: "released", target: "SemeOS 0.2.0", icon: "↗" },
+  { t: 11500, agent: "github", verb: "shipped", target: "NervixPay · platforms + their merchants", icon: "↗" },
 ];
 
 export const STATS: Stat[] = [
   { label: "Active agents", value: AGENTS.length, suffix: "", sub: "2 droplets + Mac Studio" },
   { label: "Production surfaces", value: PRODUCTS.length, suffix: "", sub: "flagship apps + YouTube" },
-  { label: "PRs merged", value: 600, suffix: "+", sub: "Nov 10 – Dec 8, 2026" },
+  { label: "PRs merged", value: 1000, suffix: "+", sub: "Nov 14 – Dec 14, 2026" },
   { label: "Active repos", value: 150, suffix: "+", sub: "github.com/DansiDanutz" },
 ];
 
