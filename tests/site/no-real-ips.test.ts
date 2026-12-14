@@ -9,7 +9,7 @@ import { join } from "node:path";
 const IPV4 = /\b(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\b/g;
 const ALLOWED = new Set(["127.0.0.1", "0.0.0.0"]);
 const SCAN_DIRS = ["src/app", "src/components", "src/lib"];
-const SKIP_DIRS = new Set(["_deprecated", "node_modules"]);
+const SKIP_DIRS = new Set(["node_modules"]);
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
