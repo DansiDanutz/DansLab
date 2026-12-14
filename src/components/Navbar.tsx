@@ -19,7 +19,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#c0392b] to-[#8b1a1a] shadow-[0_0_20px_rgba(192,57,43,0.3)] sm:h-9 sm:w-9">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-[#c0392b] to-[#8b1a1a] shadow-[0_0_20px_rgba(192,57,43,0.3)] sm:h-9 sm:w-9">
             <Film size={18} className="text-white" />
           </div>
           <span className="text-base font-bold tracking-tight text-white sm:text-lg">
