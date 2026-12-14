@@ -1,33 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import "./fonts.css";
 import "./globals.css";
 import { Nav } from "@/components/danslab/Nav";
 import { Footer } from "@/components/danslab/Footer";
 import { SpaceBackground } from "@/components/danslab/SpaceBackground";
-import { PRODUCTS } from "@/lib/danslab-data";
+import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
 
 const productionSurfaceCount = PRODUCTS.length;
-const auditedProjectCount = PRODUCTS.filter((product) => product.id !== "youtube").length;
-
-const sans = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-const serif = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const flagshipProjectCount = PRODUCTS.filter((product) => product.id !== "youtube").length;
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -36,13 +16,15 @@ const JSON_LD = {
   url: "https://danslab.vercel.app",
   logo: "https://danslab.vercel.app/icon.svg",
   description:
-    `A human-led autonomous AI lab: 30+ agents shipping ${productionSurfaceCount} production apps and channels around the clock.`,
+    `A human-led autonomous AI lab: a fleet of ${AGENTS.length} AI agents behind ${productionSurfaceCount} live apps and channels.`,
   founder: { "@type": "Person", name: "Dan Semenescu", url: "https://github.com/DansiDanutz" },
   address: { "@type": "PostalAddress", addressLocality: "Cluj-Napoca", addressCountry: "RO" },
   sameAs: [
     "https://github.com/DansiDanutz",
     "https://x.com/dansemenescu",
+    YOUTUBE_CHANNEL_URL,
     "https://www.youtube.com/@DansLab-WorldCup",
+    "https://www.skool.com/aiforall-2183",
     "https://dansemenescu.vercel.app",
   ],
 };
@@ -54,15 +36,16 @@ export const metadata: Metadata = {
     template: "%s | DansLab",
   },
   description:
-    `A fleet of 30+ AI agents with ${auditedProjectCount} RepoAudit-verified projects and a live YouTube channel.`,
+    `A fleet of ${AGENTS.length} AI agents with ${flagshipProjectCount} flagship projects and live YouTube channels.`,
   keywords: [
     "DansLab",
     "multi-agent AI",
     "autonomous AI lab",
     "RepoAudit",
-    "CrawdBot",
-    "CrawBoard",
-    "ZmartRise",
+    "Nervix",
+    "NervixPay",
+    "Fake Real",
+    "Zmarty",
     "OpenClaw",
     "Dan Semenescu",
     "Cluj-Napoca AI",
@@ -71,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DansLab - A human-led autonomous AI lab",
     description:
-      `30+ agents, ${auditedProjectCount} RepoAudit-verified projects, and a live YouTube channel.`,
+      `${AGENTS.length} agents, ${flagshipProjectCount} flagship projects, and live YouTube channels.`,
     type: "website",
     url: "https://danslab.vercel.app",
     siteName: "DansLab",
@@ -81,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DansLab - A human-led autonomous AI lab",
     description:
-      `30+ agents, ${auditedProjectCount} audited projects, and a live YouTube channel. Built by Dan Semenescu.`,
+      `${AGENTS.length} agents, ${flagshipProjectCount} flagship projects, and live YouTube channels. Built by Dan Semenescu.`,
     creator: "@dansemenescu",
   },
   robots: { index: true, follow: true },
@@ -93,7 +76,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preload" href="/fonts/inter-e4af272ccee01ff0.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/newsreader-4b9bb515ce6d026f.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/newsreader-5611c55482296524.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/jetbrains-mono-558ca1a6aa3cb55e.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         <script
           type="application/ld+json"

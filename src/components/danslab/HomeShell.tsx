@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Agent } from "@/lib/danslab-data";
 import { Hero } from "./Hero";
 import { StatStrip } from "./StatStrip";
@@ -8,7 +8,16 @@ import { AgentGrid } from "./AgentGrid";
 import { Products } from "./Products";
 import { Drawer } from "./Drawer";
 
-export function HomeShell({ youtubeKpi }: { youtubeKpi?: string }) {
+type HomeShellProps = {
+  youtubeKpi?: string;
+  // Server-rendered live sections, passed in from the page.
+  statusBand?: ReactNode;
+  episode?: ReactNode;
+  shipped?: ReactNode;
+  community?: ReactNode;
+};
+
+export function HomeShell({ youtubeKpi, statusBand, episode, shipped, community }: HomeShellProps) {
   const [openAgent, setOpenAgent] = useState<Agent | null>(null);
 
   const scrollTo = (sel: string) => {
@@ -25,9 +34,13 @@ export function HomeShell({ youtubeKpi }: { youtubeKpi?: string }) {
         onEnterLab={() => scrollTo("#dl-agents")}
         onViewEcosystem={() => scrollTo("#dl-products")}
       />
+      {statusBand}
       <StatStrip />
+      {episode}
       <AgentGrid onOpen={setOpenAgent} />
       <Products youtubeKpi={youtubeKpi} />
+      {shipped}
+      {community}
       <Drawer agent={openAgent} onClose={() => setOpenAgent(null)} />
     </>
   );
