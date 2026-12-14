@@ -1,7 +1,7 @@
 [
   {
     "id": "start",
-    "title": "Bun venit în ghidul DanGG",
+    "title": "Bun venit în ghidul OpenPlayers",
     "kicker": "ÎNCEPE AICI",
     "summary": "Înțelege panoul, găsește acțiunea potrivită și învață să verifici rezultatul. Un manual practic pentru toate cele 18 secțiuni de administrare.",
     "minutes": 5,
@@ -11,8 +11,8 @@
         "id": "orientare",
         "title": "Două direcții, același panou",
         "paragraphs": [
-          "DanGG se administrează prin consola existentă a aplicației. Partea de joc cuprinde conturile, mesele, turneele, comunitatea și evidența soldurilor virtuale. Marketplace gestionează ofertele, cererile clienților și registrul manual de acces la servicii.",
-          "Acest site este manualul de utilizare. În meniul din stânga găsești capitolele, iar în interiorul lor păstrăm numele butoanelor exact cum apar în DanGG. Explicațiile sunt în română, inclusiv când interfața folosește denumiri în engleză."
+          "OpenPlayers (fostul DanGG) se administrează prin consola existentă a aplicației. Partea de joc cuprinde conturile, mesele, turneele, comunitatea și evidența soldurilor virtuale. Marketplace gestionează ofertele, cererile clienților și registrul manual de acces la servicii.",
+          "Acest site este manualul de utilizare. În meniul din stânga găsești capitolele, iar în interiorul lor păstrăm numele butoanelor exact cum apar în aplicație. Explicațiile sunt în română, inclusiv când interfața folosește denumiri în engleză."
         ],
         "table": {
           "headers": ["Vrei să…", "Deschide în admin"],
@@ -32,7 +32,7 @@
         "title": "Prima sesiune de lucru, în cinci pași",
         "steps": [
           { "title": "Pregătește accesul privat", "text": "Folosește conexiunea configurată pentru instanța ta și păstreaz-o activă cât timp lucrezi. Contul trebuie să aibă rol de administrator. Ghidul și consola sunt două pagini separate." },
-          { "title": "Intră în administrare", "text": "În configurația locală documentată, consola se deschide la http://127.0.0.1:5198/admin. Autentifică-te în DanGG, apoi selectează Dashboard sau Platform." },
+          { "title": "Intră în administrare", "text": "În configurația locală documentată, consola se deschide la http://127.0.0.1:5198/admin. Autentifică-te în OpenPlayers, apoi selectează Dashboard sau Platform." },
           { "title": "Verifică starea curentă", "text": "În Platform, citește Uptime, Disk free, Identified users și listele de mese sau turnee. Refresh actualizează datele. Dacă apare o eroare, păstrează mesajul exact pentru diagnostic." },
           { "title": "Alege o singură operațiune", "text": "Pentru primul exercițiu, deschide Marketplace și creează o Ciornă. Capitolul de exerciții îți oferă un exemplu complet, cu valori fictive." },
           { "title": "Verifică ce s-a salvat", "text": "Urmărește mesajul de rezultat și redeschide înregistrarea. Pentru modificările administrative înregistrate, consultă Audit log. Bifează capitolul ca parcurs când ai înțeles pașii." }
@@ -52,7 +52,7 @@
           "În tabele găsești câmpul și efectul său; în pașii numerotați, ordinea de lucru și rezultatul așteptat.",
           "Marchează capitolele parcurse. Progresul se păstrează local în acest browser, dacă stocarea este disponibilă.",
           "Poți tipări ghidul complet sau îl poți salva ca PDF din dialogul de imprimare al browserului.",
-          "Exercițiile interactive din manual sunt simulări locale. Pentru operațiuni reale, folosește consola DanGG."
+          "Exercițiile interactive din manual sunt simulări locale. Pentru operațiuni reale, folosește consola OpenPlayers."
         ]
       },
       {
