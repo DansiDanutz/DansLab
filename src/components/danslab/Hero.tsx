@@ -44,7 +44,7 @@ export function Hero({ onEnterLab, onViewEcosystem }: {
           </div>
 
           <div className="dl-hero-metabar">
-            <span>POWERED BY <b>HERMES + OPENCLAW v2026.12.8</b></span>
+            <span>POWERED BY <b>HERMES</b></span>
             <span className="dl-dot-sep">·</span>
             <span>FRANKFURT / CLUJ</span>
             <span className="dl-dot-sep">·</span>
