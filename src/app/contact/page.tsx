@@ -209,6 +209,12 @@ export default function ContactPage() {
             <a href="https://x.com/dansemenescu" target="_blank" rel="noreferrer noopener">
               x.com / @dansemenescu
             </a>
+            <a href="https://www.youtube.com/@DansLab-2026" target="_blank" rel="noreferrer noopener">
+              youtube.com / @DansLab-2026
+            </a>
+            <a href="https://www.skool.com/aiforall-2183" target="_blank" rel="noreferrer noopener">
+              skool.com / AiForAll community
+            </a>
             <a href="https://dansemenescu.vercel.app" target="_blank" rel="noreferrer noopener">
               dansemenescu.vercel.app
             </a>

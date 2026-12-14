@@ -1,0 +1,424 @@
+/* ============================================================
+   Home page: "Latest episode" spotlight (spot-*) and AiForAll join (skool-*).
+   Uses the tokens from globals.css (--bg-*, --ink-*, --dl-accent-*, --gold, --mono, --serif, --r*).
+   ============================================================ */
+
+/* ─── Spotlight ───────────────────────────────────────────── */
+.spot {
+  position: relative;
+  padding: 72px 0 64px;
+  border-bottom: 1px solid var(--dl-accent-line);
+  isolation: isolate;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10% auto;
+  height: 70%;
+  background: radial-gradient(60% 60% at 30% 40%, var(--dl-accent-glow), transparent 70%);
+  opacity: 0.35;
+  filter: blur(40px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.spot-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.spot-screen {
+  position: relative;
+  padding: 10px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, var(--bg-3), var(--bg));
+  border: 1px solid var(--dl-accent-line);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9), 0 0 60px -20px var(--dl-accent-glow);
+  animation: spot-rise 0.8s ease-out both;
+}
+
+.spot-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #000;
+}
+.spot-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.spot-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+  color: inherit;
+}
+.spot-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 0.9s cubic-bezier(.2, .7, .2, 1), filter 0.4s;
+  filter: saturate(1.05) contrast(1.05);
+}
+.spot-poster:hover img { transform: scale(1.06); }
+.spot-poster:focus-visible { outline: none; }
+.spot-poster:focus-visible .spot-play { outline: 3px solid var(--gold-hot); outline-offset: 6px; }
+
+.spot-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 18%, transparent 62%, rgba(0, 0, 0, 0.75) 100%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+  pointer-events: none;
+}
+
+.spot-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  display: grid;
+  place-items: center;
+  padding-left: 5px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--dl-accent);
+  box-shadow: 0 0 0 10px rgba(192, 57, 43, 0.22), 0 0 60px var(--dl-accent-glow);
+  transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+}
+.spot-play::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: inherit;
+  border: 1px solid var(--dl-accent-hot);
+  animation: spot-pulse 2.4s ease-out infinite;
+}
+.spot-poster:hover .spot-play {
+  transform: scale(1.08);
+  background: var(--dl-accent-hot);
+  box-shadow: 0 0 0 14px rgba(231, 76, 60, 0.25), 0 0 80px rgba(231, 76, 60, 0.55);
+}
+
+.spot-poster-tag {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.spot-rec {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--dl-accent-hot);
+  box-shadow: 0 0 10px var(--dl-accent-hot);
+  animation: spot-blink 1.6s steps(2, start) infinite;
+  flex-shrink: 0;
+}
+
+.spot-copy { animation: spot-rise 0.8s 0.12s ease-out both; min-width: 0; }
+
+.spot-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.spot-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+.spot-kicker {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.5em;
+  font-style: italic;
+  letter-spacing: 0;
+  color: var(--dl-accent-hot);
+}
+
+.spot-summary {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  text-wrap: pretty;
+  margin-bottom: 28px;
+  max-width: 520px;
+}
+
+.spot-actions { display: flex; align-items: center; gap: 12px 14px; flex-wrap: wrap; }
+.spot-actions a:focus-visible,
+.spot-card:focus-visible {
+  outline: 2px solid var(--gold-hot);
+  outline-offset: 3px;
+}
+
+/* Next up row */
+.spot-next { margin-top: 52px; }
+.spot-next-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 16px;
+}
+.spot-next-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.spot-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  height: 100%;
+  padding: 10px;
+  border-radius: var(--r);
+  border: 1px solid var(--dl-accent-line);
+  background: linear-gradient(160deg, var(--bg-2), var(--bg-1));
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.spot-card:hover {
+  border-color: var(--dl-accent-hot);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -12px var(--dl-accent-glow);
+}
+.spot-card-thumb {
+  position: relative;
+  flex: 0 0 42%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: #000;
+}
+.spot-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spot-card-len {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink);
+}
+.spot-card-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.spot-card-date { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
+.spot-card-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── AiForAll / Skool ────────────────────────────────────── */
+.skool { padding: 72px 0; border-bottom: 1px solid var(--dl-accent-line); }
+
+.skool-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 56px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(70% 90% at 0% 0%, rgba(192, 57, 43, 0.22), transparent 60%),
+    radial-gradient(50% 70% at 100% 100%, rgba(212, 160, 23, 0.12), transparent 60%),
+    linear-gradient(160deg, var(--bg-3), var(--bg));
+  border: 1px solid var(--dl-accent-line);
+}
+/* Slowly travelling red-gold edge light */
+.skool-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 20%, var(--dl-accent-hot) 40%, var(--gold) 50%, transparent 70%);
+  background-size: 300% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: skool-sweep 7s linear infinite;
+  pointer-events: none;
+}
+.skool-glow {
+  position: absolute;
+  right: -120px;
+  top: -140px;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--dl-accent-glow), transparent 65%);
+  filter: blur(20px);
+  z-index: -1;
+  animation: skool-drift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.skool-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.skool-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold-hot);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+.skool-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 20px;
+}
+.skool-title em { font-style: italic; color: var(--dl-accent-hot); }
+
+.skool-lede {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  max-width: 520px;
+  text-wrap: pretty;
+  margin-bottom: 32px;
+}
+
+.skool-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.skool-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 30px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--dl-accent) 0%, var(--dl-accent-hot) 60%, #f0643f 100%);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 0 40px var(--dl-accent-glow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.skool-cta:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 0 60px rgba(231, 76, 60, 0.6); }
+.skool-cta-arrow { transition: transform 0.2s; }
+.skool-cta:hover .skool-cta-arrow { transform: translateX(4px); }
+.skool-cta:focus-visible,
+.skool-actions a:focus-visible { outline: 2px solid var(--gold-hot); outline-offset: 3px; }
+
+.skool-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.skool-point {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border-radius: var(--r);
+  border: 1px solid var(--dl-accent-line);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  line-height: 1.45;
+}
+.skool-point strong { display: block; font-family: var(--serif); font-size: 19px; font-weight: 500; margin-bottom: 4px; }
+.skool-point-body { display: block; font-size: 14px; color: var(--ink-dim); }
+.skool-point-num { font-family: var(--mono); font-size: 12px; color: var(--dl-accent-hot); padding-top: 5px; letter-spacing: 0.08em; }
+
+/* ─── Motion ──────────────────────────────────────────────── */
+@keyframes spot-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes spot-pulse { 0% { transform: scale(0.9); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes spot-blink { to { visibility: hidden; } }
+@keyframes skool-sweep { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+@keyframes skool-drift { from { transform: translate(0, 0); } to { transform: translate(-60px, 40px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-screen, .spot-copy, .spot-play::after, .spot-rec, .skool-card::before, .skool-glow { animation: none; }
+  .spot-poster img, .spot-play, .spot-card, .skool-cta, .skool-cta-arrow { transition: none; }
+  .spot-poster:hover img, .spot-card:hover, .skool-cta:hover { transform: none; }
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .spot-stage { grid-template-columns: 1fr; gap: 32px; }
+  .spot-summary { max-width: 680px; }
+  .skool-card { grid-template-columns: 1fr; gap: 36px; padding: 44px; }
+}
+@media (max-width: 900px) {
+  .spot-next-row { grid-template-columns: 1fr; gap: 12px; }
+  .spot-card-thumb { flex-basis: 38%; }
+}
+@media (max-width: 720px) {
+  .spot, .skool { padding: 52px 0; }
+  .spot-screen { padding: 6px; }
+  .spot-play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+  .spot-play svg { width: 28px; height: 28px; }
+  .skool-card { padding: 32px 22px; }
+  .skool-cta { width: 100%; justify-content: center; }
+}
+@media (max-width: 420px) {
+  .spot-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; box-shadow: 0 0 0 6px rgba(192, 57, 43, 0.22), 0 0 40px var(--dl-accent-glow); }
+  .spot-poster-tag { display: none; }
+  .spot-actions > a { flex: 1 1 100%; justify-content: center; text-align: center; }
+  .skool-card { padding: 26px 16px; }
+  .skool-point { padding: 14px; gap: 12px; }
+  .skool-actions > a { flex: 1 1 100%; justify-content: center; text-align: center; }
+}

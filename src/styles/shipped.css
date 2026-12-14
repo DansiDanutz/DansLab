@@ -1,0 +1,191 @@
+/* ============================================================
+   Ship log — /shipped page and the home page "SHIPPED" section
+   ============================================================ */
+
+.ship-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ─── Shared pieces ───────────────────────────────────────── */
+.ship-title {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(30px, 3.4vw, 46px); line-height: 1.05; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0 0 32px; text-wrap: balance;
+}
+.ship-title em, .ship-page .contact-hero h1 em { font-style: italic; color: var(--dl-accent-hot); }
+
+.ship-subhead {
+  margin: 0 0 14px;
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-mute);
+}
+
+.ship-note {
+  margin: 12px 0 0;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+  color: var(--ink-mute);
+}
+
+.ship-panel {
+  padding: 24px;
+  background: var(--bg-2);
+  border: 1px solid var(--dl-accent-line);
+  border-radius: var(--r);
+  min-width: 0;
+}
+
+.ship-empty { margin: 0; color: var(--ink-dim); font-size: 14px; }
+
+/* ─── Headline number ─────────────────────────────────────── */
+.ship-headline { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 28px; }
+.ship-headline-num {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(64px, 8vw, 112px); line-height: 0.9; letter-spacing: -0.04em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ship-headline-plus { color: var(--dl-accent-hot); font-style: italic; font-size: 0.55em; margin-left: 2px; }
+.ship-headline-label {
+  display: flex; flex-direction: column; gap: 4px;
+  max-width: 220px; padding-bottom: 6px;
+  font-size: 14px; line-height: 1.35; color: var(--ink);
+}
+.ship-headline-sub { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.04em; }
+
+/* ─── 7-day strip ─────────────────────────────────────────── */
+.ship-strip {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;
+  height: 150px;
+}
+.ship-strip-day {
+  position: relative;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 6px;
+  min-width: 0; text-align: center;
+}
+.ship-strip-count { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
+.ship-strip-bar {
+  align-self: end;
+  height: max(var(--ship-h, 0%), 3px);
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(to top, var(--dl-accent), var(--dl-accent-hot));
+  box-shadow: 0 0 18px var(--dl-accent-glow);
+}
+.ship-strip-day:last-child .ship-strip-bar { background: linear-gradient(to top, var(--gold), var(--gold-hot)); box-shadow: none; }
+.ship-strip-empty .ship-strip-bar { background: var(--dl-accent-line); box-shadow: none; }
+.ship-strip-empty .ship-strip-count { color: var(--ink-faint); }
+.ship-strip-label {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ─── Item list (latest + feed) ───────────────────────────── */
+.ship-list { list-style: none; margin: 0; padding: 0; }
+.ship-item {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid var(--dl-accent-line);
+  min-width: 0;
+}
+.ship-item:first-child { border-top: 0; padding-top: 0; }
+.ship-item-meta {
+  display: flex; flex-wrap: wrap; gap: 4px 12px;
+  font-family: var(--mono); font-size: 11px; color: var(--ink-mute);
+}
+.ship-item-repo { color: var(--gold); letter-spacing: 0.04em; }
+.ship-item-title {
+  color: var(--ink); text-decoration: none;
+  font-size: 15px; line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ship-item-title:hover, .ship-item-title:focus-visible { color: var(--dl-accent-hot); }
+.ship-item-num { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+
+/* ─── Leaderboard ─────────────────────────────────────────── */
+.ship-board { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ship-board-row {
+  display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto;
+  align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 12px;
+}
+.ship-board-row a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ship-board-row a:hover, .ship-board-row a:focus-visible { color: var(--dl-accent-hot); }
+.ship-board-track { height: 6px; border-radius: 999px; background: var(--dl-accent-softer); overflow: hidden; }
+.ship-board-fill { display: block; height: 100%; border-radius: inherit; background: var(--dl-accent); }
+.ship-board-row:first-child .ship-board-fill { background: var(--gold); }
+.ship-board-count { color: var(--ink-dim); }
+
+/* ─── Releases ────────────────────────────────────────────── */
+.ship-releases { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ship-releases li { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.ship-releases a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.ship-releases a:hover, .ship-releases a:focus-visible { color: var(--dl-accent-hot); }
+.ship-releases time { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); white-space: nowrap; }
+
+/* ─── Unavailable ─────────────────────────────────────────── */
+.ship-unavailable {
+  padding: 24px;
+  border: 1px dashed var(--dl-accent-line-2);
+  border-radius: var(--r);
+  background: var(--dl-accent-softer);
+}
+.ship-unavailable p { margin: 0 0 10px; color: var(--ink-dim); font-size: 14px; line-height: 1.5; }
+.ship-unavailable a, .ship-more {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
+  color: var(--dl-accent-hot); text-decoration: none;
+}
+.ship-unavailable a:hover, .ship-more:hover,
+.ship-unavailable a:focus-visible, .ship-more:focus-visible { text-decoration: underline; }
+
+/* ─── Home section ────────────────────────────────────────── */
+.ship-pulse { padding: 72px 0; border-top: 1px solid var(--dl-accent-line); }
+.ship-pulse-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; }
+.ship-pulse-stats, .ship-pulse-latest {
+  padding: 24px;
+  background: var(--bg-2);
+  border: 1px solid var(--dl-accent-line);
+  border-radius: var(--r);
+  min-width: 0;
+}
+.ship-pulse-foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-top: 20px;
+}
+.ship-pulse-foot .ship-note { margin: 0; }
+.ship-more {
+  padding: 8px 14px;
+  border: 1px solid var(--dl-accent-line-2);
+  border-radius: 999px;
+}
+.ship-more:hover, .ship-more:focus-visible { border-color: var(--dl-accent-hot); text-decoration: none; }
+
+/* ─── /shipped page ───────────────────────────────────────── */
+.ship-page { padding: 32px 0 96px; }
+.ship-page-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; margin-bottom: 56px; }
+.ship-feed-head { margin-bottom: 20px; }
+.ship-feed { display: flex; flex-direction: column; gap: 32px; }
+.ship-feed-day h3 {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 0 0 12px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--dl-accent-line-2);
+  font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--ink);
+}
+.ship-feed-count { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--dl-accent-hot); }
+.ship-feed-day .ship-item:first-child { padding-top: 4px; }
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ship-pulse-grid, .ship-page-top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .ship-panel, .ship-pulse-stats, .ship-pulse-latest { padding: 18px 16px; }
+  .ship-strip { gap: 4px; height: 128px; }
+  .ship-strip-label { font-size: 9.5px; letter-spacing: 0.02em; }
+  .ship-board-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ship-board-track { grid-column: 1 / -1; grid-row: 2; }
+  .ship-pulse { padding: 56px 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ship-strip-bar { transition: height .4s ease-out; }
+}
