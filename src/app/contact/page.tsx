@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { SectionLabel } from "@/components/danslab/atoms";
 import { PRODUCTS } from "@/lib/danslab-data";
 
@@ -41,13 +41,10 @@ export default function ContactPage() {
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [message, setMessage] = useState(TEMPLATES.partnership);
-  const [messageEdited, setMessageEdited] = useState(false);
-
-  // Update template when intent changes — unless user has edited the message
-  useEffect(() => {
-    if (!messageEdited) setMessage(TEMPLATES[intent]);
-  }, [intent, messageEdited]);
+  // The message follows the chosen intent's template until the visitor edits it.
+  // Picking an intent again drops the edit and shows that intent's template.
+  const [draft, setDraft] = useState<string | null>(null);
+  const message = draft ?? TEMPLATES[intent];
 
   const subject = `DansLab · ${SUBJECTS[intent]}${company ? ` · ${company}` : ""}`;
   const body = `${message}\n\n---\nName: ${name || "—"}\nCompany: ${company || "—"}\nEmail: ${email || "—"}\nWhatsApp: ${whatsapp || "—"}\nIntent: ${SUBJECTS[intent]}\nSent from: https://danslab.vercel.app/contact`;
@@ -83,7 +80,7 @@ export default function ContactPage() {
                   key={it.id}
                   type="button"
                   className={`contact-intent ${intent === it.id ? "is-active" : ""}`}
-                  onClick={() => { setIntent(it.id); setMessageEdited(false); }}
+                  onClick={() => { setIntent(it.id); setDraft(null); }}
                 >
                   <span className="contact-intent-glyph">{it.glyph}</span>
                   {it.label}
@@ -159,7 +156,7 @@ export default function ContactPage() {
               id="c-message"
               className="contact-textarea"
               value={message}
-              onChange={(e) => { setMessage(e.target.value); setMessageEdited(true); }}
+              onChange={(e) => setDraft(e.target.value)}
               rows={9}
             />
           </div>

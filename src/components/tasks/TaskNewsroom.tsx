@@ -39,11 +39,14 @@ function useTasks(userId: string | undefined, openId: string | null, count: numb
   const [hasMore, setHasMore] = useState(false);
   const [isRefused, setRefused] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => {
+  // A different account starts from an empty list (reset while rendering, not in an effect).
+  const [listUser, setListUser] = useState(userId);
+  if (listUser !== userId) {
+    setListUser(userId);
     setRefused(false);
     setTasks(null);
     setLinked(null);
-  }, [userId]);
+  }
   useEffect(() => {
     if (!userId) return;
     let isLive = true;

@@ -16,6 +16,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
 
 ### Changed
+- Fixed the five components that set React state inside an effect (contact form, nav, GGPoker
+  guide progress and active section, tasks list reset) and put `react-hooks/set-state-in-effect`
+  back to an error
 - Tailwind CSS 3 → 4: CSS-first config in `globals.css` (`@import "tailwindcss"` and `@theme`),
   `@tailwindcss/postcss` replaces the `tailwindcss` + `autoprefixer` PostCSS plugins,
   `tailwind.config.ts` and the unused `tailwindcss-animate` plugin removed. v3 preflight
