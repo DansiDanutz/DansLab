@@ -30,7 +30,7 @@ test("the rendered footer links every page except Home, Contact included", () =>
     { href: "/lab", label: "Lab" },
     { href: "/semeclaw", label: "SemeClaw" },
     { href: "/OpenPoker-roadmap", label: "OpenPoker" },
-    { href: "/GGPokerAdmin", label: "Ghid DanGG" },
+    { href: "/GGPokerAdmin", label: "Ghid OpenPlayers" },
     { href: "/story", label: "Story" },
     { href: "/tasks", label: "Tasks" },
     { href: "/history", label: "History" },

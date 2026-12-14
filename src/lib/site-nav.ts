@@ -6,7 +6,7 @@ export const SITE_PAGES = [
   { label: "Lab", href: "/lab" },
   { label: "SemeClaw", href: "/semeclaw" },
   { label: "OpenPoker", href: "/OpenPoker-roadmap" },
-  { label: "Ghid DanGG", href: "/GGPokerAdmin" },
+  { label: "Ghid OpenPlayers", href: "/GGPokerAdmin" },
   { label: "Story", href: "/story" },
   { label: "Tasks", href: "/tasks" },
   { label: "History", href: "/history" },

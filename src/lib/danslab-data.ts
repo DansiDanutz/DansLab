@@ -69,7 +69,7 @@ export const AGENTS: Agent[] = [
   { id: "vercel", name: "DansLabVercel", role: "Deployments", type: "support", color: "#f5f5f5", initials: "VC", status: "online",
     desc: "Vercel deployments across the lab's sites, from DansLab to the live JEV dashboard." },
   { id: "github", name: "DansLabGithub", role: "Code Org", type: "support", color: "#c084fc", initials: "GH", status: "online",
-    desc: "150+ active repos under DansiDanutz. Hundreds of PRs merged a month across NervixPay, Nervix World, DanGG and SemeOS." },
+    desc: "150+ active repos under DansiDanutz. Hundreds of PRs merged a month across NervixPay, Nervix World, OpenPlayers and SemeOS." },
   { id: "pope", name: "ThePopeBot", role: "Async Worker", type: "support", color: "#fb923c", initials: "PP", status: "busy",
     desc: "CI/CD and PR automation." },
   { id: "autoforge", name: "DansLabAutoForge", role: "Auto Coder", type: "support", color: "#38bdf8", initials: "AF", status: "idle",
@@ -80,6 +80,8 @@ export const AGENTS: Agent[] = [
     desc: "Curates agent memory twice a week so every agent wakes with the team's context." },
   { id: "ssh", name: "DansLabSSH", role: "Connections", type: "support", color: "#06b6d4", initials: "SH", status: "online",
     desc: "Tailscale SSH from the Mac Studio to the Dexter and Nano droplets." },
+  { id: "grokbot", name: "GrokBot", role: "Trading Reviewer", type: "support", color: "#e5e7eb", initials: "GB", status: "online",
+    desc: "Grok-powered reviewer on the Mac Studio. Checks the 30-minute paper-trading comparison and reports what worked. Paper only, never live orders." },
   { id: "supabase", name: "DansLabSupabase", role: "Database", type: "support", color: "#34d399", initials: "SB", status: "online",
     desc: "Database operations across the lab's Supabase projects." },
 ];
@@ -96,6 +98,8 @@ export const PRODUCTS: Product[] = [
   { id: "zmarty", name: "Zmarty", lead: "Dan", desc: "AI market intelligence: liquidation maps, regime detection, pre-trade briefings", color: "#f97316", href: "https://zmartychat-landing.vercel.app", kpi: "OpenClaw-ready API" },
   { id: "repoaudit", name: "RepoAudit", lead: "Dan", desc: "Fleet audit control plane for every repository", color: "#22c55e", href: "https://repoaudit.vercel.app", kpi: "Audit source of truth" },
   { id: "phoneexplorer", name: "PhoneExplorer", lead: "Dan", desc: "Your Android phone on your Mac, live at 60 fps, with MCP for agents", color: "#06b6d4", href: "https://phoneexplorerapp.vercel.app", kpi: "Free · open source" },
+  { id: "semeos", name: "SemeOS", lead: "Dan", desc: "The Mac Studio's trading desk: 12-hour AI tips, graded against Binance candles", color: "#f472b6", href: "/history", kpi: "Every tip archived" },
+  { id: "streamstudio", name: "StreamStudio", lead: "Dan", desc: "The recording and streaming studio behind the lab's YouTube episodes", color: "#ec4899", href: "https://github.com/DansiDanutz/StreamStudio", kpi: "Open source" },
   { id: "dailystock", name: "DailyStock", lead: "Dan", desc: "Daily stock and crypto setups, scored", color: "#f97316", href: "https://dailystock-cyan.vercel.app", kpi: "Daily scored cards" },
   { id: "adnow", name: "Ad NOW", lead: "Dan", desc: "30-second ad cards that play before every SemeClaw meeting", color: "#d4a017", href: "https://ad-semeclaw.vercel.app", kpi: "SemeClaw advertiser console" },
   { id: "dexty", name: "Did You Know That?", lead: "Dan", desc: "One subject per episode, traced from 1500 to 2100 with real data", color: "#a855f7", href: "https://dexty.live", kpi: "YouTube series" },
@@ -109,14 +113,14 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const ACTIVITY: ActivityItem[] = [
-  { t: 425, agent: "github", verb: "merged", target: "DanGG #375 · Club checkout matched to the net exchange withdrawal", icon: "⌥" },
-  { t: 1015, agent: "github", verb: "merged", target: "DanGG #370 · final tournament checkpoints protected at shutdown", icon: "⌥" },
+  { t: 425, agent: "github", verb: "merged", target: "OpenPoker #375 · Club checkout matched to the net exchange withdrawal", icon: "⌥" },
+  { t: 1015, agent: "github", verb: "merged", target: "OpenPoker #370 · final tournament checkpoints protected at shutdown", icon: "⌥" },
   { t: 1100, agent: "github", verb: "released", target: "NervixPay mobile 1.1.2 + desktop 2.2.1", icon: "↗" },
   { t: 1500, agent: "github", verb: "merged", target: "PreFlop #54 · PostgreSQL 17 for staging backups", icon: "⌥" },
   { t: 2700, agent: "github", verb: "released", target: "PhoneExplorer 0.3.1 · works with Codex, Claude, Kimi and Antigravity", icon: "↗" },
   { t: 5800, agent: "github", verb: "released", target: "PhoneExplorer 0.3.0", icon: "↗" },
   { t: 8700, agent: "github", verb: "released", target: "PhoneExplorer 0.2.1 · notarized Mac build", icon: "↗" },
-  { t: 9100, agent: "github", verb: "merged", target: "DanGG #316 · phone NLH + PLO table audit", icon: "⌥" },
+  { t: 9100, agent: "github", verb: "merged", target: "OpenPoker #316 · phone NLH + PLO table audit", icon: "⌥" },
   { t: 10700, agent: "github", verb: "released", target: "SemeOS 0.2.0", icon: "↗" },
   { t: 11500, agent: "github", verb: "shipped", target: "NervixPay · platforms + their merchants", icon: "↗" },
 ];

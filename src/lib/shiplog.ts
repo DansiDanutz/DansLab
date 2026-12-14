@@ -4,6 +4,9 @@
 // value the UI can render; nothing here throws into a page.
 
 export const SHIP_OWNER = "DansiDanutz";
+// Every account whose public repos count as the lab's work: Dan's own, plus the OpenPoker4all
+// organisation that holds OpenPoker (the code behind OpenPlayers.live).
+export const SHIP_OWNERS: readonly string[] = [SHIP_OWNER, "OpenPoker4all"];
 export const SHIP_WINDOW_DAYS = 7;
 export const SHIP_REFRESH_SECONDS = 3600;
 
@@ -216,7 +219,8 @@ export function unavailable(reason: string): ShipLogUnavailable {
 
 export function searchUrl(now: Date, page: number): string {
   const since = windowDays(now)[0];
-  const query = `is:pr is:merged is:public user:${SHIP_OWNER} merged:>=${since}`;
+  const owners = SHIP_OWNERS.map((owner) => `user:${owner}`).join(" ");
+  const query = `is:pr is:merged is:public ${owners} merged:>=${since}`;
   const params = new URLSearchParams({ q: query, sort: "updated", order: "desc", per_page: String(PER_PAGE), page: String(page) });
   return `${API_ROOT}/search/issues?${params}`;
 }
@@ -245,15 +249,20 @@ async function fetchSearchPages(fetchImpl: Fetcher, now: Date, token: string | u
   return pages;
 }
 
-async function fetchPublicRepos(fetchImpl: Fetcher, token: string | undefined): Promise<ReadonlySet<string>> {
-  const url = `${API_ROOT}/users/${SHIP_OWNER}/repos?type=owner&per_page=${PER_PAGE}`;
+async function fetchOwnerRepos(fetchImpl: Fetcher, owner: string, token: string | undefined): Promise<unknown[]> {
+  const url = `${API_ROOT}/users/${owner}/repos?type=owner&per_page=${PER_PAGE}`;
   const pages: unknown[] = [];
   for (let page = 1; page <= MAX_SEARCH_PAGES; page += 1) {
     const body = await getJson(fetchImpl, `${url}&page=${page}`, token);
     pages.push(...(Array.isArray(body) ? body : []));
     if (!Array.isArray(body) || body.length < PER_PAGE) break;
   }
-  return publicRepoNames(pages);
+  return pages;
+}
+
+async function fetchPublicRepos(fetchImpl: Fetcher, token: string | undefined): Promise<ReadonlySet<string>> {
+  const perOwner = await Promise.all(SHIP_OWNERS.map((owner) => fetchOwnerRepos(fetchImpl, owner, token)));
+  return publicRepoNames(perOwner.flat());
 }
 
 // Latest release of the busiest repos. Optional: a failure is logged and skipped.

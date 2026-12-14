@@ -1,4 +1,5 @@
 import { SectionLabel } from "@/components/danslab/atoms";
+import { AGENTS } from "@/lib/danslab-data";
 
 export const metadata = {
   title: "The Story of DansLab",
@@ -154,7 +155,7 @@ export default function StoryPage() {
       <section className="story-hero">
         <SectionLabel n={5} title="STORY // ORIGINS" />
         <h1>
-          The lab with <em>thirty-plus agents</em>
+          The lab with <em>{AGENTS.length} named agents</em>
           <br />
           and one chair at the head.
         </h1>

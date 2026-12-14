@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
+import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
 import { SITE_PAGES } from "@/lib/site-nav";
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -15,7 +15,7 @@ export function Footer() {
               Dans<span style={{ color: "var(--dl-accent-hot)" }}>Lab</span>
             </div>
             <p className="dl-footer-line">
-              A human-led autonomous AI lab. Dan orchestrates 30+ agents across {PRODUCTS.length} flagship surfaces.
+              A human-led autonomous AI lab. Dan orchestrates {AGENTS.length} agents across {PRODUCTS.length} flagship surfaces.
               Built in Cluj-Napoca | Frankfurt | US-East.
             </p>
           </div>
@@ -52,7 +52,7 @@ export function Footer() {
         </div>
       </div>
       <div className="dl-footer-bottom">
-        <span>(c) 2026 DANSLAB | POWERED BY HERMES + OPENCLAW v2026.12.8</span>
+        <span>(c) 2026 DANSLAB | POWERED BY HERMES</span>
         <span>
           2 DROPLETS + MAC STUDIO | LAST DEPLOY {BUILD_DATE}
           {COMMIT_SHA && (

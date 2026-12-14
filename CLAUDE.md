@@ -1,0 +1,103 @@
+# CLAUDE.md
+
+Guidance for Claude (and any other coding agent) working in this repository.
+
+## What this is
+
+The public website for Dan's Lab, deployed on Vercel at https://danslab.vercel.app.
+Next.js 15 App Router, React 18, TypeScript (strict), Tailwind CSS 3, Node 22.
+
+It is a mostly static showcase site: the agent fleet, products, YouTube episodes,
+the lab story, a live ship log and a product status board. A few pages read live
+data at request time (GitHub, YouTube RSS, the trading-tips feed, Supabase).
+
+## Commands
+
+```bash
+npm ci            # install (engine-strict: Node >= 22, see .nvmrc)
+npm run dev       # local dev server
+npm run lint      # next lint
+npm run build     # production build (what Vercel runs)
+npm test          # node:test suite in tests/, run through tsx
+npx tsc --noEmit -p .   # type check
+npm run freshness # live check of danslab.vercel.app (network; exits 1 if anything is stale)
+```
+
+CI (`.github/workflows/ci.yml`) runs two required checks on every PR to `main`:
+**"Lint, build, test"** (`npm ci`, lint, build, test) and **"Production dependency audit"**
+(`npm audit --omit=dev --audit-level=high`). Run lint, build and test before pushing.
+
+## Where things live
+
+| Path | What |
+|------|------|
+| `src/app/` | One folder per route (`page.tsx`), plus `layout.tsx`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `api/trading-tips/route.ts` |
+| `src/lib/danslab-data.ts` | Agents, products, activity feed, stats: most of the homepage content |
+| `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it |
+| `src/lib/videos.ts` | Hand-written YouTube episode list (newest first) and Skool links |
+| `src/lib/shiplog.ts`, `status.ts`, `spotlight.ts`, `youtube-*.ts` | Live data for `/shipped`, `/status` and the episode spotlight |
+| `src/lib/trading-tips-history.ts` | Reader for the trading-tips feed used by `/history` |
+| `src/lib/tasks/` | Model and Supabase store for the private `/tasks` page |
+| `src/lib/ggpoker-guide/` | JSON content for `/GGPokerAdmin` (Romanian) |
+| `src/components/danslab/` | Site components; `src/components/ui/` holds small shadcn-style primitives |
+| `tests/site/` | All tests (`*.test.ts`, `node:test` + `node:assert/strict`) |
+| `scripts/site-freshness.ts` | The weekly freshness check behind `npm run freshness` |
+| `scripts/task.mjs` | CLI that writes to `/tasks`; runs on Dan's Mac with the Supabase CLI sign-in |
+| `supabase/tasks/` | Schema and row-level-security policies for `/tasks` |
+| `packages/openclaw-logger/` | Separate fleet logger package, kept on purpose; not part of the site build |
+
+Imports use the `@/` alias for `src/`.
+
+## Rules that the tests enforce
+
+- **Adding or removing a page:** add/remove its entry in `SITE_PAGES` in `src/lib/site-nav.ts`.
+  `tests/site/site-pages.test.ts` fails if any `src/app/**/page.tsx` route is missing from that
+  list, or the list has a page that does not exist. Labels must be unique.
+- **Products:** every product card needs cover art (`ProductArt`/`ProductCovers`), HTTPS or
+  same-site links, no placeholders, no duplicates, and flagship products keep their canonical URLs.
+- **Videos:** the list in `videos.ts` stays newest first with unique ids; the test pins the
+  expected count, so update it when you add an episode.
+- **No real IP addresses** anywhere in shipped source (`no-real-ips.test.ts`).
+- **`/tasks`** stays `noindex`, uses only the public Supabase anon key, and the list of
+  accounts allowed to read it never goes in this public repo.
+
+When you change behaviour, add or update a test in `tests/site/`. `tests/tsconfig.json` compiles
+JSX, so tests can render components with `react-dom/server` instead of reading source text.
+
+## Data branch: keep it off `main`
+
+`data/trading-tips` is a live data branch. A machine in the lab publishes
+`trading-tips-history.json` there on a schedule, and `/history` reads it at runtime through the
+GitHub API (raw.githubusercontent.com as fallback). **Never merge it into `main`, never base work
+on it, and never commit that JSON to `main`.**
+
+## Environment
+
+The site builds and the tests pass with no environment variables. At runtime it optionally uses:
+
+- `GITHUB_TOKEN` to raise the GitHub rate limit for the ship log
+- `VERCEL_GIT_COMMIT_SHA` (set by Vercel) for the commit shown in the footer
+
+`/tasks` needs no env vars: its Supabase URL and public anon key are in `src/lib/tasks/config.ts`.
+`.env.example` lists only keys the code reads; `tests/site/env-example.test.ts` enforces that.
+
+Production env vars are set by Dan in the Vercel dashboard. Do not add, change or print secrets,
+and never commit `.env*` files.
+
+## Conventions
+
+- Branch from `main` (`feat/`, `fix/`, `chore/`, `docs/`), open a PR, let CI go green.
+  Conventional commit messages (`feat:`, `fix:`, `chore:`, `docs:`, `test:` …).
+- App Router only; client components opt in with `"use client"`.
+- Prefer immutable data (`readonly`, `as const`, `Readonly<…>`), as the existing `src/lib` modules do.
+- Content facts on the site (versions, stats, activity, episodes) should be verified, not guessed.
+  The weekly refresh PRs run `npm run freshness` first and only change facts that drifted.
+- Tailwind is on v3 on purpose; a v4 bump breaks the build and needs a planned migration.
+
+## Docs in this repo
+
+`README.md`, this file and `CHANGELOG.md` describe the current site. `STORY.md` is narrative
+source material for the YouTube channel. `ARCHITECTURE.md`, `SYSTEM.md`, `BACKEND_SETUP.md`,
+`DANSIDANUTZ_SYSTEM_ARCHITECTURE.md`, `TEACHER_KNOWLEDGE.md`, `AUDIT_REPORT_2026-05-16.md` and
+`business-mapper/` are older fleet-wide notes. Treat them as background, not as a description of
+this codebase.

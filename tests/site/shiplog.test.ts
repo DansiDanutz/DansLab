@@ -114,9 +114,9 @@ test("grouping by day is newest day first and does not mutate the input", () => 
   assert.equal(repoCounts(items).length, 2);
 });
 
-test("the search query is public-only, scoped to the owner and the window start", () => {
+test("the search query is public-only, scoped to the owners and the window start", () => {
   const query = new URL(searchUrl(NOW, 2)).searchParams;
-  assert.equal(query.get("q"), "is:pr is:merged is:public user:DansiDanutz merged:>=2026-12-02");
+  assert.equal(query.get("q"), "is:pr is:merged is:public user:DansiDanutz user:OpenPoker4all merged:>=2026-12-02");
   assert.equal(query.get("page"), "2");
   assert.equal(query.get("per_page"), "100");
 });
@@ -127,6 +127,7 @@ test("fetchShipLog sends the token only when given, and filters private repos en
     seen.push({ url, auth: (init?.headers as Record<string, string> | undefined)?.Authorization });
     if (url.includes("/search/issues")) return jsonResponse(SEARCH_PAGE);
     if (url.includes("/users/DansiDanutz/repos")) return jsonResponse(REPOS);
+    if (url.includes("/users/OpenPoker4all/repos")) return jsonResponse([]);
     if (url.endsWith("Nervix-Game/releases/latest")) {
       return jsonResponse({ tag_name: "v1.2.0", name: "Arena", html_url: "https://github.com/DansiDanutz/Nervix-Game/releases/tag/v1.2.0", published_at: "2026-12-06T08:00:00Z" });
     }
@@ -150,6 +151,23 @@ test("fetchShipLog sends the token only when given, and filters private repos en
     token: "",
   });
   assert.ok(anonymous.every((auth) => auth === undefined));
+});
+
+test("fetchShipLog counts merges in the OpenPoker4all organisation's public repos", async () => {
+  const openPoker = searchItem("OpenPoker4all/OpenPoker", 451, "2026-12-08T11:00:00Z", "Match Club checkout");
+  const fetchImpl = async (url: string) => {
+    if (url.includes("/search/issues")) return jsonResponse({ ...SEARCH_PAGE, items: [...SEARCH_PAGE.items, openPoker] });
+    if (url.includes("/users/DansiDanutz/repos")) return jsonResponse(REPOS);
+    if (url.includes("/users/OpenPoker4all/repos")) {
+      return jsonResponse([{ full_name: "OpenPoker4all/OpenPoker", private: false, visibility: "public" }]);
+    }
+    return jsonResponse({ message: "Not Found" }, 404);
+  };
+  const log = await fetchShipLog({ fetchImpl, now: NOW, token: "" });
+  assert.equal(log.status, "ok");
+  if (log.status !== "ok") return;
+  assert.equal(log.total, 5);
+  assert.ok(log.repos.some((entry) => entry.repo === "OpenPoker4all/OpenPoker"));
 });
 
 test("a GitHub error or network failure becomes the unavailable state, never a throw", async () => {
