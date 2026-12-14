@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check,
   CheckCheck, ChevronDown, CircleCheck, Clock3, Copy, ExternalLink,
@@ -14,6 +14,26 @@ import "./guide.css";
 type Section = GuideChapter["sections"][number];
 type Route = { chapter: string; section: string; revision: number };
 const STORAGE_KEY = "danslab.ggpoker-guide.read.v1";
+const STORAGE_BLOCKED = "\u0000blocked";
+
+// Reading progress lives in localStorage. useSyncExternalStore reads it without
+// a setState-in-effect, renders "[]" on the server, and picks up other tabs.
+const progressListeners = new Set<() => void>();
+function subscribeProgress(listener: () => void) {
+  progressListeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => { progressListeners.delete(listener); window.removeEventListener("storage", listener); };
+}
+function readProgress(): string {
+  try { return window.localStorage.getItem(STORAGE_KEY) || "[]"; } catch { return STORAGE_BLOCKED; }
+}
+function parseProgress(raw: string, chapters: GuideChapter[]): string[] {
+  try {
+    const saved: unknown = JSON.parse(raw);
+    if (Array.isArray(saved)) return [...new Set(saved.filter((id): id is string => typeof id === "string" && chapters.some((item) => item.id === id)))];
+  } catch { /* Corrupt or blocked storage reads as no progress. */ }
+  return [];
+}
 const GROUPS = [
   ["inceput", "Începe aici"], ["operare", "Administrare zilnică"],
   ["jocuri", "Mese și turnee"], ["marketplace", "Marketplace"],
@@ -116,15 +136,26 @@ export default function GuideClient({ chapters }: { chapters: GuideChapter[] }) 
   const [route, setRoute] = useState<Route>({ chapter: first?.id || "start", section: "", revision: 0 });
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [read, setRead] = useState<string[]>([]);
-  const [storageAvailable, setStorageAvailable] = useState(true);
-  const [activeSection, setActiveSection] = useState("");
+  const storedProgress = useSyncExternalStore(subscribeProgress, readProgress, () => "[]");
+  // Progress kept in memory only, when the browser refuses to save it.
+  const [unsavedRead, setUnsavedRead] = useState<string[] | null>(null);
+  const read = useMemo(() => unsavedRead ?? parseProgress(storedProgress, chapters), [unsavedRead, storedProgress, chapters]);
+  const storageAvailable = storedProgress !== STORAGE_BLOCKED && unsavedRead === null;
   const searchRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const articleRef = useRef<HTMLElement>(null);
   const chapter = chapters.find((item) => item.id === route.chapter) || first;
   const chapterIndex = chapters.findIndex((item) => item.id === chapter?.id);
   const chapterRead = read.includes(chapter?.id || "");
+  // The highlighted section resets to the routed one whenever the route changes
+  // (while rendering, not in an effect); scrolling then moves it via the observer below.
+  const routedSection = route.section || chapter?.sections[0]?.id || "";
+  const [activeSection, setActiveSection] = useState(routedSection);
+  const [sectionRoute, setSectionRoute] = useState(route);
+  if (sectionRoute !== route) {
+    setSectionRoute(route);
+    setActiveSection(routedSection);
+  }
 
   useEffect(() => {
     function syncRoute() {
@@ -142,13 +173,6 @@ export default function GuideClient({ chapters }: { chapters: GuideChapter[] }) 
   }, [chapters, first]);
 
   useEffect(() => {
-    try {
-      const saved: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
-      if (Array.isArray(saved)) setRead([...new Set(saved.filter((id): id is string => typeof id === "string" && chapters.some((item) => item.id === id)))]);
-    } catch { setStorageAvailable(false); }
-  }, [chapters]);
-
-  useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault(); setMenuOpen(true);
@@ -162,11 +186,10 @@ export default function GuideClient({ chapters }: { chapters: GuideChapter[] }) 
   }, [query, menuOpen]);
 
   useEffect(() => {
-    setActiveSection(route.section || chapter?.sections[0]?.id || "");
     if (!route.revision) return;
     const frame = window.requestAnimationFrame(() => focusArticle(route.chapter, route.section));
     return () => window.cancelAnimationFrame(frame);
-  }, [route, chapter]);
+  }, [route]);
 
   useEffect(() => {
     if (!articleRef.current || !window.IntersectionObserver) return;
@@ -203,9 +226,11 @@ export default function GuideClient({ chapters }: { chapters: GuideChapter[] }) 
   function toggleRead() {
     if (!chapter) return;
     const updated = chapterRead ? read.filter((id) => id !== chapter.id) : [...read, chapter.id];
-    setRead(updated);
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated)); setStorageAvailable(true); }
-    catch { setStorageAvailable(false); }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      setUnsavedRead(null);
+      progressListeners.forEach((listener) => listener());
+    } catch { setUnsavedRead(updated); }
   }
 
   if (!chapter) return <div className="gg-guide" lang="ro"><p>Ghidul nu conține încă un capitol.</p></div>;

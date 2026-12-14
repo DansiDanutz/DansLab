@@ -52,3 +52,10 @@ test("ESLint 10 uses the flat config", () => {
   }
   assert.equal(pkg.scripts.lint, "eslint .", "next lint is deprecated and reads .eslintrc");
 });
+
+test("React Compiler hook rules stay at their default severity", () => {
+  // set-state-in-effect was briefly downgraded to warn during the ESLint 10 bump;
+  // the five spots it flagged are fixed, so it must not be relaxed again.
+  const config = readFileSync(join(ROOT, "eslint.config.mjs"), "utf8");
+  assert.doesNotMatch(config, /react-hooks\/[\w-]+"\s*:\s*"(warn|off)"/);
+});

@@ -21,7 +21,7 @@ test("phones and tablets get a menu button that exposes every page link", () => 
 });
 
 test("the phone menu closes after navigating or pressing Escape", () => {
-  assert.match(nav, /useEffect\(\(\) => setOpen\(false\), \[pathname\]\)/, "menu stays open on the next page");
+  assert.match(nav, /if \(menuPath !== pathname\) \{\s*setMenuPath\(pathname\);\s*setOpen\(false\);/, "menu stays open on the next page");
   assert.match(nav, /e\.key !== "Escape"/, "Escape does not close the menu");
   assert.match(nav, /toggleRef\.current\?\.focus\(\)/, "Escape drops keyboard focus instead of returning it to the button");
 });
