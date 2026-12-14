@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T02:51:53.009Z",
+  "updatedAt": "2026-12-14T14:54:30.432Z",
   "source": "SemeOS Trading Commander (Mac Studio)",
   "scheduleHours": 12,
   "siteUrl": "https://danslab.vercel.app/history",
   "summary": {
-    "totalBriefs": 25,
-    "totalTips": 63,
-    "actionableTips": 54,
+    "totalBriefs": 26,
+    "totalTips": 65,
+    "actionableTips": 56,
     "samanthaSpokenCount": 7,
     "winRatePct": 41.9,
     "avgR": 0.09,
@@ -1452,6 +1452,111 @@
     ]
   },
   "briefs": [
+    {
+      "id": "brief-cc2f3e8a",
+      "generatedAt": "2026-12-14T14:54:30.415Z",
+      "expiresAt": "2026-12-15T02:54:30.415Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "fallbackUsed": false,
+      "marketRegime": "TRENDING_DOWN",
+      "headline": "Bearish momentum across major assets, Zmarty signals align with short bias.",
+      "macroSummary": "Market cap down 4.24% over 24h, BTC dominance at 53.92%. Negative funding across most assets, OI declines. Ethereum leads TVL, followed by Solana, Tron, and Base.",
+      "zmartySynthesis": "Zmarty signals overwhelmingly bearish for BTC, ETH, SOL, AVAX, and DOGE, with high confidence in short-term downside.",
+      "avoidList": [
+        {
+          "symbol": "DOGE",
+          "reason": "crowded funding / choppy structure"
+        },
+        {
+          "symbol": "SUI",
+          "reason": "crowded funding / choppy structure"
+        },
+        {
+          "symbol": "AVAX",
+          "reason": "crowded funding / choppy structure"
+        },
+        {
+          "symbol": "EVAA",
+          "reason": "high volatility / unclear trend"
+        }
+      ],
+      "next12hChecklist": [
+        "BTC rejection or breakdown below 46642.7",
+        "ETH rejection or breakdown below 1444.2",
+        "Monitor Zmarty signals for any changes in bias"
+      ],
+      "sourcesUsed": [
+        "CoinGecko Global",
+        "DefiLlama TVL",
+        "mempool.space BTC Fees",
+        "Zmarty Smart Signals",
+        "Hyperliquid Perps"
+      ],
+      "samanthaBriefing": {
+        "status": "pending",
+        "announcedAt": null,
+        "en": "Dan, new 12-hour Trading Commander tips from Venice Uncensored (OpenRouter). Regime is trending down. Top setup: BTC short around 46,643 to 46,643, stop loss 48,305, first target 43,900, max 3x leverage. Second idea: ETH short around 1,444 to 1,444, stop loss 1,503, first target 1,347, max 3x leverage. All tips are published on your DansLab History page, and you can ask me for details anytime.",
+        "ro": "Dan, am ponturi noi Trading Commander pe 12 ore de la Venice Uncensored (OpenRouter). Piața este pe trend descendent. Setup principal: BTC short în zona 46,643 până la 46,643, stop loss 48,305, primul target 43,900, levier maxim 3x. A doua idee: ETH short în zona 1,444 până la 1,444, stop loss 1,503, primul target 1,347, levier maxim 3x. Toate ponturile au fost publicate pe pagina History din DansLab și mă poți întreba oricând detalii."
+      },
+      "setups": [
+        {
+          "id": "brief-cc2f3e8a:BTC:SHORT",
+          "briefId": "brief-cc2f3e8a",
+          "generatedAt": "2026-12-14T14:54:30.415Z",
+          "expiresAt": "2026-12-15T02:54:30.415Z",
+          "intervalHours": 12,
+          "providerUsed": "Venice Uncensored (OpenRouter)",
+          "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+          "marketRegime": "TRENDING_DOWN",
+          "symbol": "BTC",
+          "direction": "SHORT",
+          "conviction": 75,
+          "timeframe": "12h",
+          "entryLow": 46642.7,
+          "entryHigh": 46642.7,
+          "stopLoss": 48304.8,
+          "tp1": 43900.2,
+          "tp2": 41988.8,
+          "riskReward": 1.65,
+          "maxLeverage": 3,
+          "invalidation": "Close beyond 48304.8",
+          "thesis": "BTC in a downtrend, Zmarty signals 86.36% short, historical pattern suggests downside. Short on rejection or breakdown.",
+          "risks": "Liquidation risk if price reverses sharply. [Guard: SL widened to 3.6% beyond the entry (0.5× daily ATR)]",
+          "zmartyConfirm": "Zmarty signals 86.36% short, aligns with bearish thesis.",
+          "snapshotPrice": 46633.8,
+          "outcome": null
+        },
+        {
+          "id": "brief-cc2f3e8a:ETH:SHORT",
+          "briefId": "brief-cc2f3e8a",
+          "generatedAt": "2026-12-14T14:54:30.415Z",
+          "expiresAt": "2026-12-15T02:54:30.415Z",
+          "intervalHours": 12,
+          "providerUsed": "Venice Uncensored (OpenRouter)",
+          "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+          "marketRegime": "TRENDING_DOWN",
+          "symbol": "ETH",
+          "direction": "SHORT",
+          "conviction": 72,
+          "timeframe": "12h",
+          "entryLow": 1444.2,
+          "entryHigh": 1444.2,
+          "stopLoss": 1503.2,
+          "tp1": 1346.9,
+          "tp2": 1279,
+          "riskReward": 1.65,
+          "maxLeverage": 3,
+          "invalidation": "Close beyond 1503.2",
+          "thesis": "ETH in a downtrend, Zmarty signals 75.0% short, historical pattern suggests downside. Short on rejection or breakdown.",
+          "risks": "Liquidation risk if price reverses sharply. [Guard: SL widened to 3.5% beyond the current price (0.5× daily ATR)]",
+          "zmartyConfirm": "Zmarty signals 75.0% short, aligns with bearish thesis.",
+          "snapshotPrice": 1452.75,
+          "outcome": null
+        }
+      ]
+    },
     {
       "id": "brief-ad77b6c7",
       "generatedAt": "2026-12-14T02:51:52.997Z",
@@ -4652,6 +4757,60 @@
     }
   ],
   "tips": [
+    {
+      "id": "brief-cc2f3e8a:BTC:SHORT",
+      "briefId": "brief-cc2f3e8a",
+      "generatedAt": "2026-12-14T14:54:30.415Z",
+      "expiresAt": "2026-12-15T02:54:30.415Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "marketRegime": "TRENDING_DOWN",
+      "symbol": "BTC",
+      "direction": "SHORT",
+      "conviction": 75,
+      "timeframe": "12h",
+      "entryLow": 46642.7,
+      "entryHigh": 46642.7,
+      "stopLoss": 48304.8,
+      "tp1": 43900.2,
+      "tp2": 41988.8,
+      "riskReward": 1.65,
+      "maxLeverage": 3,
+      "invalidation": "Close beyond 48304.8",
+      "thesis": "BTC in a downtrend, Zmarty signals 86.36% short, historical pattern suggests downside. Short on rejection or breakdown.",
+      "risks": "Liquidation risk if price reverses sharply. [Guard: SL widened to 3.6% beyond the entry (0.5× daily ATR)]",
+      "zmartyConfirm": "Zmarty signals 86.36% short, aligns with bearish thesis.",
+      "snapshotPrice": 46633.8,
+      "outcome": null
+    },
+    {
+      "id": "brief-cc2f3e8a:ETH:SHORT",
+      "briefId": "brief-cc2f3e8a",
+      "generatedAt": "2026-12-14T14:54:30.415Z",
+      "expiresAt": "2026-12-15T02:54:30.415Z",
+      "intervalHours": 12,
+      "providerUsed": "Venice Uncensored (OpenRouter)",
+      "modelUsed": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "marketRegime": "TRENDING_DOWN",
+      "symbol": "ETH",
+      "direction": "SHORT",
+      "conviction": 72,
+      "timeframe": "12h",
+      "entryLow": 1444.2,
+      "entryHigh": 1444.2,
+      "stopLoss": 1503.2,
+      "tp1": 1346.9,
+      "tp2": 1279,
+      "riskReward": 1.65,
+      "maxLeverage": 3,
+      "invalidation": "Close beyond 1503.2",
+      "thesis": "ETH in a downtrend, Zmarty signals 75.0% short, historical pattern suggests downside. Short on rejection or breakdown.",
+      "risks": "Liquidation risk if price reverses sharply. [Guard: SL widened to 3.5% beyond the current price (0.5× daily ATR)]",
+      "zmartyConfirm": "Zmarty signals 75.0% short, aligns with bearish thesis.",
+      "snapshotPrice": 1452.75,
+      "outcome": null
+    },
     {
       "id": "brief-ad77b6c7:AVAX:SHORT",
       "briefId": "brief-ad77b6c7",
