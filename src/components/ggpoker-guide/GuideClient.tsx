@@ -8,32 +8,14 @@ import {
   List, MessageSquare, Printer, Search, ShieldCheck, ShoppingBag,
   Sparkles, TriangleAlert, Users, X,
 } from "lucide-react";
+import { createProgressStore, parseProgress, SERVER_PROGRESS, STORAGE_BLOCKED } from "@/lib/ggpoker-guide/progress";
 import type { GuideChapter } from "@/lib/ggpoker-guide/types";
 import "./guide.css";
 
 type Section = GuideChapter["sections"][number];
 type Route = { chapter: string; section: string; revision: number };
-const STORAGE_KEY = "danslab.ggpoker-guide.read.v1";
-const STORAGE_BLOCKED = "\u0000blocked";
-
-// Reading progress lives in localStorage. useSyncExternalStore reads it without
-// a setState-in-effect, renders "[]" on the server, and picks up other tabs.
-const progressListeners = new Set<() => void>();
-function subscribeProgress(listener: () => void) {
-  progressListeners.add(listener);
-  window.addEventListener("storage", listener);
-  return () => { progressListeners.delete(listener); window.removeEventListener("storage", listener); };
-}
-function readProgress(): string {
-  try { return window.localStorage.getItem(STORAGE_KEY) || "[]"; } catch { return STORAGE_BLOCKED; }
-}
-function parseProgress(raw: string, chapters: GuideChapter[]): string[] {
-  try {
-    const saved: unknown = JSON.parse(raw);
-    if (Array.isArray(saved)) return [...new Set(saved.filter((id): id is string => typeof id === "string" && chapters.some((item) => item.id === id)))];
-  } catch { /* Corrupt or blocked storage reads as no progress. */ }
-  return [];
-}
+// Reading progress lives in localStorage; see src/lib/ggpoker-guide/progress.ts.
+const progressStore = createProgressStore(() => window.localStorage, () => window);
 const GROUPS = [
   ["inceput", "Începe aici"], ["operare", "Administrare zilnică"],
   ["jocuri", "Mese și turnee"], ["marketplace", "Marketplace"],
@@ -136,10 +118,10 @@ export default function GuideClient({ chapters }: { chapters: GuideChapter[] }) 
   const [route, setRoute] = useState<Route>({ chapter: first?.id || "start", section: "", revision: 0 });
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const storedProgress = useSyncExternalStore(subscribeProgress, readProgress, () => "[]");
+  const storedProgress = useSyncExternalStore(progressStore.subscribe, progressStore.read, () => SERVER_PROGRESS);
   // Progress kept in memory only, when the browser refuses to save it.
   const [unsavedRead, setUnsavedRead] = useState<string[] | null>(null);
-  const read = useMemo(() => unsavedRead ?? parseProgress(storedProgress, chapters), [unsavedRead, storedProgress, chapters]);
+  const read = useMemo(() => unsavedRead ?? parseProgress(storedProgress, chapters.map((item) => item.id)), [unsavedRead, storedProgress, chapters]);
   const storageAvailable = storedProgress !== STORAGE_BLOCKED && unsavedRead === null;
   const searchRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
@@ -226,11 +208,7 @@ export default function GuideClient({ chapters }: { chapters: GuideChapter[] }) 
   function toggleRead() {
     if (!chapter) return;
     const updated = chapterRead ? read.filter((id) => id !== chapter.id) : [...read, chapter.id];
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      setUnsavedRead(null);
-      progressListeners.forEach((listener) => listener());
-    } catch { setUnsavedRead(updated); }
+    setUnsavedRead(progressStore.write(updated) ? null : updated);
   }
 
   if (!chapter) return <div className="gg-guide" lang="ro"><p>Ghidul nu conține încă un capitol.</p></div>;
