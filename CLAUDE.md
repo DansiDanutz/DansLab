@@ -75,13 +75,14 @@ on it, and never commit that JSON to `main`.**
 
 The site builds and the tests pass with no environment variables. At runtime it optionally uses:
 
-- `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` for `/tasks`
 - `GITHUB_TOKEN` to raise the GitHub rate limit for the ship log
 - `VERCEL_GIT_COMMIT_SHA` (set by Vercel) for the commit shown in the footer
 
+`/tasks` needs no env vars: its Supabase URL and public anon key are in `src/lib/tasks/config.ts`.
+`.env.example` lists only keys the code reads; `tests/site/env-example.test.ts` enforces that.
+
 Production env vars are set by Dan in the Vercel dashboard. Do not add, change or print secrets,
-and never commit `.env*` files. `.env.example` still lists keys from the old video pipeline that
-the site does not use.
+and never commit `.env*` files.
 
 ## Conventions
 
