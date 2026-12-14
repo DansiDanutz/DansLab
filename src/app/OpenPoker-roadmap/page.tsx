@@ -45,7 +45,7 @@ type Roadmap = {
   errors: string[];
 };
 
-const SOURCE = "https://dangg.live/roadmap.json";
+const SOURCE = "https://openplayers.live/roadmap.json";
 const REPO_URL = "https://github.com/OpenPoker4all/OpenPoker";
 
 async function loadRoadmap(): Promise<Roadmap | null> {

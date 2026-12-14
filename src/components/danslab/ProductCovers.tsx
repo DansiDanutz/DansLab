@@ -422,6 +422,36 @@ function OpenPlayersArt({ color = "#c0392b" }: CoverProps) {
   );
 }
 
+function SemeOSArt({ color = "#f472b6" }: CoverProps) {
+  const bars = Array.from({ length: 12 }, (_, i) => ({ x: 22 + i * 9, h: 8 + seeded(i + 7) * 30, win: seeded(i + 90) > 0.55 }));
+  return (
+    <Cover color={color} label="◷ 12H TIPS · GRADED · ARCHIVED">
+      <line x1="18" x2="134" y1="70" y2="70" stroke="#f5e6c8" strokeOpacity=".15" strokeWidth=".4" />
+      {bars.map((b, i) => (
+        <rect key={i} x={b.x} y={70 - b.h} width="5" height={b.h} fill={b.win ? "#22c55e" : color} fillOpacity=".7" />
+      ))}
+      <circle cx="140" cy="22" r="6" fill="none" stroke={color} strokeWidth=".6" />
+      <line x1="140" x2="140" y1="22" y2="18" stroke={color} strokeWidth=".6" />
+      <line x1="140" x2="143" y1="22" y2="22" stroke={color} strokeWidth=".6" />
+      <Pulse cx={140} cy={22} r={6} color={color} dur="4s" />
+    </Cover>
+  );
+}
+
+function StreamStudioArt({ color = "#ec4899" }: CoverProps) {
+  return (
+    <Cover color={color} label="● REC · BASE · MAIN · AVATAR">
+      <rect x="18" y="10" width="124" height="62" rx="2" fill="#140a10" stroke={color} strokeOpacity=".6" strokeWidth=".5" />
+      <rect x="24" y="16" width="80" height="48" rx="1" fill={color} fillOpacity=".12" stroke={color} strokeOpacity=".4" strokeWidth=".3" />
+      <circle cx="122" cy="48" r="11" fill={color} fillOpacity=".18" stroke={color} strokeOpacity=".7" strokeWidth=".5" />
+      <circle cx="122" cy="45" r="4" fill={color} fillOpacity=".5" />
+      <circle cx="132" cy="18" r="2" fill="#ef4444">
+        <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite" />
+      </circle>
+    </Cover>
+  );
+}
+
 export const ProductCovers: Record<string, (props: CoverProps) => React.JSX.Element> = {
   nervixpay: NervixPayArt,
   nervixworld: NervixWorldArt,
@@ -438,4 +468,6 @@ export const ProductCovers: Record<string, (props: CoverProps) => React.JSX.Elem
   shikaku: ShikakuArt,
   worldcup26: WorldCup26Art,
   danslabvideo: SeriesArt,
+  semeos: SemeOSArt,
+  streamstudio: StreamStudioArt,
 };

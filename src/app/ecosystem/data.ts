@@ -67,6 +67,7 @@ export const CONNECTIONS: Connection[] = [
   { id: "vector-model", from: "vector", to: "model", type: "data" },
   { id: "vector-supabase", from: "vector", to: "supabase", type: "data" },
   { id: "pope-github", from: "pope", to: "github", type: "data", label: "CI + PRs" },
+  { id: "grokbot-david", from: "grokbot", to: "david", type: "data", label: "Paper-trade review" },
   { id: "github-vercel", from: "github", to: "vercel", type: "deploy", label: "Auto Deploy" },
 ];
 
@@ -138,7 +139,7 @@ export const TIERS: Tier[] = [
   { id: "command", label: "Command", caption: "Dan and the channel he steers from", nodes: ["telegram", "dan"] },
   { id: "orchestration", label: "Orchestration", caption: "Fleet brain on the Mac Studio", nodes: ["david", "mac-studio", "hermes"] },
   { id: "leads", label: "Droplet agents", caption: "Two Frankfurt droplets, one lane each", nodes: ["dexter", "nano"] },
-  { id: "support", label: "Support layer", caption: "Keeps the fleet healthy, current and on budget", nodes: ["monitor", "doctor", "finance", "gsd", "autoforge", "model", "vector", "ssh"] },
+  { id: "support", label: "Support layer", caption: "Keeps the fleet healthy, current and on budget", nodes: ["monitor", "doctor", "finance", "gsd", "autoforge", "model", "vector", "ssh", "grokbot"] },
   { id: "infra", label: "Infrastructure", caption: "Where code and data land", nodes: ["github", "pope", "vercel", "supabase"] },
 ];
 

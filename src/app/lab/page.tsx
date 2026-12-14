@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { AGENTS, PRODUCTS, type Agent } from "@/lib/danslab-data";
+import { AGENTS, PRODUCTS, STATS, type Agent } from "@/lib/danslab-data";
 import { VIDEOS } from "@/lib/videos";
 
 // ────────────────────────────────────────────
@@ -60,12 +60,15 @@ const RECIPE: RecipeStep[] = [
 ];
 
 // Verified counts (GitHub search and the site's own data, December 2026). The weekly refresh keeps them current.
-const PRS_MERGED_30D = 649;
+// The 30-day PR count comes from the home page stats so the two pages always agree.
+const PRS_STAT = STATS.find((stat) => stat.label === "PRs merged");
+const PRS_MERGED_30D = PRS_STAT?.value ?? 0;
+const PRS_MERGED_UNIT = PRS_STAT?.suffix ?? "";
 const ACTIVE_REPOS = 152;
 const DROPLETS = 2;
 
 const INSTRUMENTS: Instrument[] = [
-  { id: "prs", label: "PRs merged · 30d", value: PRS_MERGED_30D, unit: "", spark: [3, 5, 2, 7, 4, 9, 6, 12, 8, 11, 9, 14, 10, 13, 15], color: "#d4a017" },
+  { id: "prs", label: "PRs merged · 30d", value: PRS_MERGED_30D, unit: PRS_MERGED_UNIT, spark: [3, 5, 2, 7, 4, 9, 6, 12, 8, 11, 9, 14, 10, 13, 15], color: "#d4a017" },
   { id: "repos", label: "Active repos", value: ACTIVE_REPOS, unit: "", spark: [200, 320, 180, 420, 280, 510, 380, 620, 440, 780, 520, 810, 640, 720, 900], color: "#c0392b" },
   { id: "agents", label: "Agents on the roster", value: AGENTS.length, unit: "", spark: [98, 99, 97, 99, 100, 99, 98, 99, 100, 100, 99, 99, 100, 99, 100], color: "#22c55e" },
   { id: "products", label: "Live products", value: PRODUCTS.length, unit: "", spark: [40, 60, 50, 80, 70, 110, 90, 130, 120, 160, 140, 180, 160, 190, 200], color: "#a855f7" },
@@ -131,7 +134,7 @@ function LabHero() {
           <div>
             <div className="lab-hero-meta">
               <span>§ 03 · THE WORKSHOP</span>
-              <span>7 BENCHES · 30+ AGENTS</span>
+              <span>7 BENCHES · {AGENTS.length} AGENTS</span>
               <span>ALWAYS BUILDING</span>
             </div>
             <h1 className="lab-hero-title">
@@ -180,7 +183,7 @@ function LabHero() {
               </div>
             </div>
             <footer className="lab-hero-card-foot">
-              <div>PRs · 30d<b>{PRS_MERGED_30D}</b></div>
+              <div>PRs · 30d<b>{PRS_MERGED_30D.toLocaleString()}{PRS_MERGED_UNIT}</b></div>
               <div>products live<b>{PRODUCTS.length}</b></div>
               <div>agents<b>{AGENTS.length}</b></div>
               <div>videos<b>{VIDEOS.length}</b></div>
@@ -551,7 +554,7 @@ function LabTeam() {
               </div>
               <div className="lab-team-founder-note-sig">— Dan, over morning espresso, Cluj-Napoca</div>
               <div className="lab-team-founder-note-meta">
-                <div><b>30+</b> agents supervised</div>
+                <div><b>{AGENTS.length}</b> agents supervised</div>
                 <div><b>1</b> Telegram chat</div>
                 <div><b>0</b> lines of code last quarter</div>
               </div>
