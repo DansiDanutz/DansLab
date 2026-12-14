@@ -3,13 +3,17 @@
 import { AGENTS, PRODUCTS } from "@/lib/danslab-data";
 import { Monogram, SectionLabel, cssVar } from "./atoms";
 import { ProductArt } from "./ProductArt";
+import { ProductCovers } from "./ProductCovers";
+
+// Live YouTube stats come from YOUTUBE_CHANNEL_URL, the lab's own channel, which hosts the series.
+const LIVE_STATS_PRODUCT_ID = "danslabvideo";
 
 export function Products({ youtubeKpi }: { youtubeKpi?: string }) {
   const productCount = PRODUCTS.length;
 
   return (
     <section className="dl-products" id="dl-products">
-      <SectionLabel n={3} title={`SHIPPING // ${productCount} LIVE SURFACES`} />
+      <SectionLabel n={4} title={`SHIPPING // ${productCount} LIVE SURFACES`} />
       <div className="dl-products-head">
         <h2 className="dl-h2">
           {productCount} products and channels.<br />
@@ -23,7 +27,7 @@ export function Products({ youtubeKpi }: { youtubeKpi?: string }) {
       <div className="dl-products-grid">
         {PRODUCTS.map((p, i) => {
           const leadAgent = AGENTS.find((a) => a.name === p.lead);
-          const Art = ProductArt[p.id];
+          const Art = ProductArt[p.id] ?? ProductCovers[p.id];
           const isExternal = p.href.startsWith("http");
           return (
             <a
@@ -64,7 +68,7 @@ export function Products({ youtubeKpi }: { youtubeKpi?: string }) {
 
                 <div className="dl-product-kpi-row">
                   <span className="dl-product-kpi-dot" />
-                  <span className="dl-product-kpi-val">{p.id === "youtube" && youtubeKpi ? youtubeKpi : p.kpi}</span>
+                  <span className="dl-product-kpi-val">{p.id === LIVE_STATS_PRODUCT_ID && youtubeKpi ? youtubeKpi : p.kpi}</span>
                 </div>
 
                 <div className="dl-product-cta">

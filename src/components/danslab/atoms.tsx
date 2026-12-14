@@ -72,12 +72,12 @@ export function StatusDot({ status = "online", size = 6 }: { status?: AgentStatu
 // Live status badge pill (hero)
 // ────────────────────────────────────────────
 const LIVE_MSGS = [
-  "Dexter online · Opus 4.6",
-  "38 crons scheduled today",
-  "Sienna · BTC long open",
-  "Pope merged PR #1183",
-  "Nano enrolling moltbot-47",
-  "14 agents active now",
+  "Hermes scoped the day · 06:30",
+  "Doctor watchdog · every 15 min",
+  "NervixPay desktop 2.1.2 shipped",
+  "Every episode at /videos",
+  "Nano onboarding NERVIX agents",
+  "David: evidence gate open",
 ];
 
 export function LivePill() {
