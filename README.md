@@ -8,8 +8,7 @@
 
 This repository is the DansLab website: a Next.js 15 app that shows the agent
 fleet, the products it ships, the SemeClaw war room, the OpenPoker roadmap and
-the DanGG admin guide. It also keeps the older video-pipeline package under
-`packages/`.
+the DanGG admin guide.
 
 **The lab behind it:** [STORY.md](STORY.md) is the factual build log (the fleet,
 the overnight runs, the method, with real log times). The literary telling lives
@@ -51,7 +50,6 @@ src/
 └── lib/                  Site data, nav, guide content, live-data fetchers
 tests/site/               node:test suites for pages, metadata, links and data
 packages/
-├── video-pipeline/       Python video pipeline (see its README-pipeline.md)
 └── openclaw-logger/      Optional fleet logger (TypeScript)
 ```
 

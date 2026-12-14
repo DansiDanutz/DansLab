@@ -6,19 +6,54 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Documentation
+### Removed
+- `src/_deprecated/` (old pipeline dashboard, studio and unauthed API routes;
+  already excluded from the build and type check)
+- `packages/video-pipeline/` (Python video pipeline). It is no longer used by
+  the site; the code stays recoverable from git history (last present at
+  `6db35a7`) and can be split into its own repo if it is ever revived
+- `docker-compose.yml` (Redis for the commented-out pipeline worker only)
+- Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
+
+### Changed
+- Renamed the npm package `youtube-pipeline` → `danslab` and rewrote its description
+- README and tsconfig no longer mention the removed folders
+
+## Site rebuild — 2026-05-21 to 2026-12-14
+
+The repo went back to being the DansLab website. Highlights from `main`:
+
+- **May**: Full redesign porting the DansLab design system into Next.js 15
+  (`/`, `/ecosystem`, `/lab`, `/semeclaw`, `/story`, `/contact`), per-route
+  metadata and OG image
+- **July**: Site audit fixes, showcase page and build-log story, hero avatar
+  star, live YouTube subscriber count, fail-closed release gate in CI
+- **October**: Production dependency audit fixes
+- **November**: Flagship projects, product cover art, ecosystem redesign, mobile
+  nav fixes, JEV intelligence viewer, DanGG admin guide (`/GGPokerAdmin`),
+  OpenPoker roadmap, `/tasks` newsroom, trading tips history (`/history`, read
+  from the `data/trading-tips` branch)
+- **December**: `/videos`, live site data and weekly site refreshes
+
+## [2.0.0-pipeline] — 2026-05-16 (retired)
+
+The short-lived "YouTube Pipeline" product. Everything below was later
+superseded by the site rebuild above, and the pipeline code itself is removed
+in [Unreleased].
+
+#### Documentation
 - Rewrote README for YouTube Pipeline product focus
 - Added LICENSE (MIT), CHANGELOG, CONTRIBUTING
 - Aligned `packages/video-pipeline/pyproject.toml` version with `package.json`
 
-### CI / Ops
+#### CI / Ops
 - Added `.github/workflows/ci.yml` (Node 20, lint + build + test, advisory audit)
 - Added `.github/dependabot.yml` (weekly npm, monthly GitHub Actions, grouped minor/patch)
 - Bumped `actions/checkout@v4 → v6`, `actions/setup-node@v4 → v6`
 - Bumped npm minor/patch group: `@supabase/supabase-js`, `framer-motion`,
   `lucide-react`, `@types/node`, `autoprefixer`, `tsx`
 
-### Security
+#### Security
 - **API auth**: bearer-token middleware on `/api/pipeline/:path*`,
   constant-time compare, fail-closed if `PIPELINE_API_TOKEN` is unset
 - **Rate limiting**: 60 req/min per (token, IP) composite key with
@@ -37,7 +72,7 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `picomatch`; total vulns 13 → 2 (remaining 2 are postcss-via-Next.js
   transitives, blocked by an absurd Next.js → 9.x downgrade)
 
-### Tests
+#### Tests
 - Added `tests/api/auth-middleware.test.ts` (10 cases — fail-closed,
   missing/malformed/wrong/empty bearer, valid pass-through, lowercase
   scheme, JSON shape)
@@ -48,7 +83,7 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   key independence, remaining countdown, reset window, time-based expiry)
 - Added `npm test` script using built-in `node:test` runner (zero new deps)
 
-### Product
+#### Product
 - Renamed package `danslab → youtube-pipeline` (v2.0.0)
 - Stripped homepage + navbar to Dashboard + Studio only
 - Moved non-pipeline pages and components to `src/_deprecated/`
