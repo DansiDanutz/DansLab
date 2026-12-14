@@ -16,6 +16,13 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
 
 ### Changed
+- Tailwind CSS 3 → 4: CSS-first config in `globals.css` (`@import "tailwindcss"` and `@theme`),
+  `@tailwindcss/postcss` replaces the `tailwindcss` + `autoprefixer` PostCSS plugins,
+  `tailwind.config.ts` and the unused `tailwindcss-animate` plugin removed. v3 preflight
+  defaults (border colour, placeholder colour, button cursor, system mono for `font-mono`) are
+  kept so pages render the same
+- ESLint 8 → 10 with a flat `eslint.config.mjs` built on `eslint-config-next` 16;
+  `npm run lint` now runs `eslint .` instead of the deprecated `next lint`
 - Renamed the npm package `youtube-pipeline` → `danslab` and rewrote its description
 - README and tsconfig no longer mention the removed folders
 

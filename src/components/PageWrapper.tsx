@@ -21,8 +21,8 @@ export default function PageWrapper({
       {showGrid && <div className="section-grid" />}
 
       {/* Glow orbs */}
-      <div className="pointer-events-none absolute top-[10%] left-[30%] h-[400px] w-[400px] rounded-full bg-[#c0392b]/[0.06] blur-[150px]" />
-      <div className="pointer-events-none absolute bottom-[20%] right-[20%] h-[300px] w-[300px] rounded-full bg-[#d4a017]/[0.05] blur-[120px]" />
+      <div className="pointer-events-none absolute top-[10%] left-[30%] h-[400px] w-[400px] rounded-full bg-[#c0392b]/6 blur-[150px]" />
+      <div className="pointer-events-none absolute bottom-[20%] right-[20%] h-[300px] w-[300px] rounded-full bg-[#d4a017]/5 blur-[120px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Navbar />

@@ -70,7 +70,7 @@ function relative(iso: string): string {
 
 function Stat({ label, value, hint }: { label: string; value: number | string; hint: string }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+    <div className="rounded-xl border border-white/10 bg-white/3 p-4">
       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">{label}</p>
       <p className="mt-2 text-3xl font-semibold tabular-nums text-white">{value}</p>
       <p className="mt-1 text-xs text-zinc-500">{hint}</p>
@@ -170,7 +170,7 @@ export default async function OpenPokerRoadmapPage() {
             </div>
 
             <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_1fr]">
-              <section className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+              <section className="rounded-xl border border-white/10 bg-white/2 p-5">
                 <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
                   Today
                 </h2>
@@ -181,7 +181,7 @@ export default async function OpenPokerRoadmapPage() {
                 ) : (
                   <ol className="mt-3 space-y-3">
                     {roadmap.focus.map((item) => (
-                      <li key={item.label} className="rounded-lg border border-emerald-400/15 bg-emerald-400/[0.04] p-3">
+                      <li key={item.label} className="rounded-lg border border-emerald-400/15 bg-emerald-400/4 p-3">
                         {item.url ? (
                           <a
                             href={item.url}
@@ -201,7 +201,7 @@ export default async function OpenPokerRoadmapPage() {
                 )}
               </section>
 
-              <section className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+              <section className="rounded-xl border border-white/10 bg-white/2 p-5">
                 <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
                   Awaiting approval
                 </h2>
@@ -230,7 +230,7 @@ export default async function OpenPokerRoadmapPage() {
               </section>
             </div>
 
-            <section className="mt-6 rounded-xl border border-white/10 bg-white/[0.02] p-5">
+            <section className="mt-6 rounded-xl border border-white/10 bg-white/2 p-5">
               <div className="flex items-baseline justify-between">
                 <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
                   Shipped this week

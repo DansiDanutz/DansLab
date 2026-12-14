@@ -5,7 +5,7 @@ Guidance for Claude (and any other coding agent) working in this repository.
 ## What this is
 
 The public website for Dan's Lab, deployed on Vercel at https://danslab.vercel.app.
-Next.js 15 App Router, React 18, TypeScript (strict), Tailwind CSS 3, Node 22.
+Next.js 15 App Router, React 18, TypeScript (strict), Tailwind CSS 4, ESLint 10, Node 22.
 
 It is a mostly static showcase site: the agent fleet, products, YouTube episodes,
 the lab story, a live ship log and a product status board. A few pages read live
@@ -16,7 +16,7 @@ data at request time (GitHub, YouTube RSS, the trading-tips feed, Supabase).
 ```bash
 npm ci            # install (engine-strict: Node >= 22, see .nvmrc)
 npm run dev       # local dev server
-npm run lint      # next lint
+npm run lint      # eslint . (flat config in eslint.config.mjs)
 npm run build     # production build (what Vercel runs)
 npm test          # node:test suite in tests/, run through tsx
 npx tsc --noEmit -p .   # type check
@@ -92,7 +92,12 @@ and never commit `.env*` files.
 - Prefer immutable data (`readonly`, `as const`, `Readonly<…>`), as the existing `src/lib` modules do.
 - Content facts on the site (versions, stats, activity, episodes) should be verified, not guessed.
   The weekly refresh PRs run `npm run freshness` first and only change facts that drifted.
-- Tailwind is on v3 on purpose; a v4 bump breaks the build and needs a planned migration.
+- Tailwind 4 is configured CSS-first: the theme lives in `@theme` blocks at the top of
+  `src/app/globals.css` and there is no `tailwind.config.*`. PostCSS uses `@tailwindcss/postcss`.
+  `fonts.css` owns `--font-sans/serif/mono`, so don't redefine those in `@theme` without checking
+  the site's `--sans/--serif/--mono` stacks.
+- ESLint 10 uses the flat config in `eslint.config.mjs` (from `eslint-config-next` 16); `.eslintrc*`
+  files are not read any more. `tests/site/tooling.test.ts` guards both setups.
 
 ## Docs in this repo
 
