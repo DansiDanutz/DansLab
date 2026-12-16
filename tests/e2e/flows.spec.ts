@@ -1,3 +1,4 @@
+import { samplePayload } from "../site/helpers/history-sample";
 import { expect, test } from "./fixtures";
 
 test("an episode plays only after a press, inside the content policy", async ({ page }) => {
@@ -10,26 +11,37 @@ test("an episode plays only after a press, inside the content policy", async ({ 
   await expect(player).toBeFocused();
 });
 
-test("the history archive opens short, extends, filters and prints in full", async ({ page }) => {
-  await page.goto("/history");
-  const tips = page.locator(".th-tip-card");
-  const more = page.getByRole("button", { name: /^Show \d+ more$/ });
-  // The feed is read from GitHub while serving; when it does not answer there is nothing to page.
-  test.skip((await more.count()) === 0, "the live feed is empty right now");
+/** 25 short and 15 long tips, served in place of the live feed. */
+function archive() {
+  const [sample] = samplePayload.briefs[0].setups;
+  const tips = Array.from({ length: 40 }, (_, i) => ({ ...sample, id: `tip-${i}`, direction: i < 25 ? "SHORT" : "LONG" }));
+  return { payload: { ...samplePayload, tips }, feedSource: "github-api", fetchedAt: "2026-12-16T06:00:00.000Z", error: null };
+}
 
+test("the history archive extends from the first new tip, filters and prints in full", async ({ page }) => {
+  await page.route("**/api/trading-tips", (route) => route.fulfill({ json: archive() }));
+  await page.goto("/history");
+  await page.getByRole("button", { name: "Refresh Feed" }).click();
+
+  const tips = page.locator(".th-tip-card");
+  await expect(page.getByRole("button", { name: "Show all 40" })).toBeVisible();
   await expect(tips).toHaveCount(12);
-  await more.press("Enter");
-  expect(await tips.count()).toBeGreaterThan(12);
+  await page.getByRole("button", { name: "Show 12 more" }).press("Enter");
+  await expect(tips).toHaveCount(24);
   await expect(tips.nth(12)).toBeFocused();
 
-  const archive = Number(/\d+/.exec((await page.getByRole("button", { name: /^Show all/ }).textContent()) ?? "")?.[0] ?? 0);
-  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
-  if (archive) await expect(tips).toHaveCount(archive);
-  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
-
+  // A filter starts from its own first page, also when the visitor comes back to it.
   await page.getByRole("button", { name: "SHORT", exact: true }).click();
-  expect(await tips.count()).toBeLessThanOrEqual(12);
-  await expect(page.locator(".th-tip-card.is-long")).toHaveCount(0);
+  await expect(tips).toHaveCount(12);
+  await expect(page.getByRole("button", { name: "Show all 25" })).toBeVisible();
+  await page.getByRole("button", { name: "All Sides" }).click();
+  await expect(page.getByRole("button", { name: "Show all 40" })).toBeVisible();
+  await expect(tips).toHaveCount(12);
+
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect(tips).toHaveCount(40);
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await expect(tips).toHaveCount(12);
 });
 
 test("the skip link is first and moves focus to the content", async ({ page }) => {

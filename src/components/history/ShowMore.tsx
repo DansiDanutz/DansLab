@@ -27,6 +27,8 @@ function usePrinting(): boolean {
 export function usePaged<T>(items: readonly T[], filterKey: string): Paged<T> {
   const [shown, setShown] = useState({ filterKey, limit: PAGE_SIZE });
   const printing = usePrinting();
+  // Adjusted while rendering, so a new filter never shows the old length for a moment.
+  if (shown.filterKey !== filterKey) setShown({ filterKey, limit: PAGE_SIZE });
   const limit = shown.filterKey === filterKey ? shown.limit : PAGE_SIZE;
 
   return {

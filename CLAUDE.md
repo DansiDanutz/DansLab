@@ -26,7 +26,8 @@ npm run freshness # live check of danslab.vercel.app (network; exits 1 if anythi
 
 CI (`.github/workflows/ci.yml`) runs two required checks on every PR to `main`:
 **"Lint, build, test"** (`npm ci`, lint, build, test) and **"Production dependency audit"**
-(`npm audit --omit=dev --audit-level=high`). **"Browser checks"** runs the Playwright suite.
+(`npm audit --omit=dev --audit-level=high`). A third job, **"Browser checks"**,
+runs the Playwright suite; it is not a required check yet.
 Run lint, build and test before pushing.
 
 ## Where things live
