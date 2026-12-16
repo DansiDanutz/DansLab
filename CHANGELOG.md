@@ -6,16 +6,62 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Content-Security-Policy on every response, and no more `X-Powered-By` header
+- Error pages: a crashed page offers "Try again" and a way home instead of a blank screen, and
+  the 404 page has its own title and heading
+- Canonical URL and a correct link preview on every public page. Before, sharing any inner page
+  showed the homepage's title, and two titles read "DansLab | DansLab"
+- `favicon.ico`, Apple touch icon and web manifest (both URLs returned 404)
+- "Skip to content" link for keyboard users
+- Browser tests (`npm run test:e2e`, also in CI): every page loads without console errors, fits a
+  phone and passes the axe accessibility checks, plus the main flows, among them the signed-in
+  `/tasks` page against a stand-in for its database
+
 ### Removed
+- The hand-written `ACTIVITY` list and `LIVE_MSGS` on the homepage (see Changed)
 - `src/_deprecated/` (old pipeline dashboard, studio and unauthed API routes;
   already excluded from the build and type check)
 - `packages/video-pipeline/` (Python video pipeline). It is no longer used by
   the site; the code stays recoverable from git history (last present at
   `6db35a7`) and can be split into its own repo if it is ever revived
+- Seven files no page used (an old navbar, page wrapper, refresh button and UI kit) and the seven
+  packages only they needed, among them framer-motion
 - `docker-compose.yml` (Redis for the commented-out pipeline worker only)
 - Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
 
 ### Changed
+- The homepage terminal and "LIVE" pill now show real merges and releases from GitHub, with a real
+  UTC clock and the real agent count
+- The menu collapses to the button below 1360px; with 13 links it used to wrap and stick out
+- Muted greys are lighter and footer links taller, so every page passes the axe WCAG 2.2 AA checks
+- No paragraph is smaller than 12px. The footer, the contact note and the poker guide went down to 9px
+- Nothing is cut off on a 320px screen: `/lab` lost the edge of its agent cards there. The poker guide's
+  skip link now opens below the header instead of behind it
+- The sitemap is derived from `SITE_PAGES`, which adds the missing `/OpenPoker-roadmap`; the private
+  `/tasks` page stays out
+- `/audit` checks the login in the page itself as well as in the middleware, so a request that skips
+  the middleware is still refused
+- `/history` says its win rate and R totals are simulated, as the feed itself does; it used to call
+  them realized. A malformed entry in that feed is skipped and logged instead of crashing the page
+- Node is capped at 26, the version production already runs, and CI now tests that version. The open
+  range let Vercel move the site to a new major by itself while CI tested Node 22
+- The YouTube feed is retried once when YouTube answers 5xx
+- `/lab`: the build log shows real merges and releases from GitHub. The benches and the board are
+  labelled as examples, and trend lines drawn from invented numbers are gone
+- Zmarty cover art no longer shows a win rate and a profit that nobody measured
+- An agent's details on the homepage list who that agent really works with. Before, all 17 showed the
+  same invented "last 30m" activity and two buttons that did nothing. The panel is now a real dialog:
+  it has a name, keeps the keyboard focus inside and gives it back
+- The comment toolbar works on Vercel previews; production still blocks it
+- Every page downloads about 110 KB less: the background animation used a full-size portrait for a
+  120px circle. Phones also get a smaller poster for the newest episode
+- Browsers keep the font files instead of asking for them again on every visit
+- The rotating homepage log stands still for visitors who ask for reduced motion
+- `/videos` shows a poster per episode and loads the YouTube player only when a visitor presses play
+- `/history` opens with the newest 12 tips and a "Show more" button; printing still prints them all
+- Titles and descriptions of dynamic pages are in `<head>` instead of being streamed into `<body>`
+- `/history` filters are called "Wins" and "Losses", because they include expired trades
 - Fixed the five components that set React state inside an effect (contact form, nav, GGPoker
   guide progress and active section, tasks list reset) and put `react-hooks/set-state-in-effect`
   back to an error
@@ -28,6 +74,27 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `npm run lint` now runs `eslint .` instead of the deprecated `next lint`
 - Renamed the npm package `youtube-pipeline` → `danslab` and rewrote its description
 - README and tsconfig no longer mention the removed folders
+
+### Fixed
+- `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
+- `/OpenPoker-roadmap` failed to hydrate on about one in eight first loads after a server start; it
+  is now rebuilt every five minutes instead of on each visit
+- "Last deploy" in the footer is the date of the build. Pages that refresh themselves showed the day
+  the server last started
+- `/tasks` and the Romanian briefings on `/history` are marked as Romanian, so screen readers
+  pronounce them right
+- GrokBot is described by the work it does now, research for Fake / Real. Paper trading was retired
+  in October
+- A roadmap feed with an unexpected shape shows "not published yet" instead of failing the page and,
+  because the page is rendered during the build, every deploy. Its links are used only when https
+- Every live feed has an 8 second limit. A server that never answered kept `/history` waiting without end
+- The dialog on `/semeclaw` is labelled as an example
+- White text on the main buttons stays readable while the mouse is over them
+- `/showcase.html` works with screen readers: page landmark, headings in order, a real roster table
+  and a build log that the keyboard can scroll
+- Voice control: episode posters and the `/ecosystem` map answer to the words shown on them
+- Counters no longer start at 0 without JavaScript or with reduced motion
+- Three ship log tests no longer fail on Node 22.18 (they passed on the newer 22.x that CI uses)
 
 ## Site rebuild — 2026-05-21 to 2026-12-14
 

@@ -3,8 +3,10 @@ import "./fonts.css";
 import "./globals.css";
 import { Nav } from "@/components/danslab/Nav";
 import { Footer } from "@/components/danslab/Footer";
+import { SkipLink } from "@/components/danslab/SkipLink";
 import { SpaceBackground } from "@/components/danslab/SpaceBackground";
 import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
+import { SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const productionSurfaceCount = PRODUCTS.length;
 const flagshipProjectCount = PRODUCTS.filter((product) => product.id !== "youtube").length;
@@ -12,9 +14,9 @@ const flagshipProjectCount = PRODUCTS.filter((product) => product.id !== "youtub
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "DansLab",
-  url: "https://danslab.vercel.app",
-  logo: "https://danslab.vercel.app/icon.svg",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon.svg`,
   description:
     `A human-led autonomous AI lab: a fleet of ${AGENTS.length} AI agents behind ${productionSurfaceCount} live apps and channels.`,
   founder: { "@type": "Person", name: "Dan Semenescu", url: "https://github.com/DansiDanutz" },
@@ -30,10 +32,10 @@ const JSON_LD = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://danslab.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "DansLab - A human-led autonomous AI lab",
-    template: "%s | DansLab",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     `A fleet of ${AGENTS.length} AI agents with ${flagshipProjectCount} flagship projects and live YouTube channels.`,
@@ -52,17 +54,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Dan Semenescu", url: "https://github.com/DansiDanutz" }],
   openGraph: {
-    title: "DansLab - A human-led autonomous AI lab",
+    title: SITE_TITLE,
     description:
       `${AGENTS.length} agents, ${flagshipProjectCount} flagship projects, and live YouTube channels.`,
     type: "website",
-    url: "https://danslab.vercel.app",
-    siteName: "DansLab",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DansLab - A human-led autonomous AI lab",
+    title: SITE_TITLE,
     description:
       `${AGENTS.length} agents, ${flagshipProjectCount} flagship projects, and live YouTube channels. Built by Dan Semenescu.`,
     creator: "@dansemenescu",
@@ -91,8 +93,9 @@ export default function RootLayout({
         <SpaceBackground />
         <div className="dl-app">
           <div className="dl-grid-overlay" />
+          <SkipLink />
           <Nav />
-          <main className="dl-wrap">{children}</main>
+          <main id="main" tabIndex={-1} className="dl-wrap">{children}</main>
           <Footer />
         </div>
       </body>

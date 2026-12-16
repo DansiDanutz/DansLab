@@ -5,7 +5,7 @@ import { formatDate, newestFirst, type Video } from "./videos";
 export const NEXT_UP_COUNT = 3;
 const TITLE_KICKER_SEPARATOR = " | ";
 
-export type ThumbnailQuality = "maxresdefault" | "hqdefault" | "mqdefault";
+export type ThumbnailQuality = "maxresdefault" | "sddefault" | "hqdefault" | "mqdefault";
 
 export function latestVideo(videos: readonly Video[]): Video | undefined {
   return newestFirst(videos)[0];

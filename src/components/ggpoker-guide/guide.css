@@ -31,7 +31,8 @@
 .gg-guide h1:focus, .gg-guide h2:focus { outline: none; }
 .gg-guide .gg-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .gg-guide .gg-skip { position: fixed; top: -100px; left: 20px; z-index: 100; background: var(--gg-gold); color: #17120c; padding: 10px 16px; border-radius: 6px; }
-.gg-guide .gg-skip:focus { top: 10px; }
+/* Below the 65px site header, which sits above the guide. */
+.gg-guide .gg-skip:focus { top: 76px; }
 .gg-guide .gg-masthead { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding: 28px 0 24px; border-bottom: 1px solid var(--gg-line); }
 .gg-guide .gg-guide-brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; letter-spacing: -.03em; }
 .gg-guide .gg-guide-brand b { display: block; font-size: 10px; line-height: 1.5; letter-spacing: .04em; color: var(--gg-dim); font-weight: 400; }
@@ -65,7 +66,7 @@
 .gg-guide .gg-nav-number { color: #736960; font: 9px var(--mono), monospace; min-width: 15px; flex-shrink: 0; }
 .gg-guide .is-current .gg-nav-number { color: #c6a46e; }
 .gg-guide .gg-nav-read { color: #8dba9b; margin-left: auto; align-self: center; }
-.gg-guide .gg-search-results > p { font-size: 11px; color: var(--gg-muted); margin: -8px 0 13px; }
+.gg-guide .gg-search-results > p { font-size: 12px; color: var(--gg-muted); margin: -8px 0 13px; }
 .gg-guide .gg-search-results > a { display: block; position: relative; padding: 10px 22px 10px 9px; border-bottom: 1px solid var(--gg-line); }
 .gg-guide .gg-search-results > a:hover { background: #d8b77b0c; }
 .gg-guide .gg-search-results small { font-size: 9px; color: var(--gg-gold); display: block; margin-bottom: 4px; line-height: 1.4; }
@@ -80,7 +81,7 @@
 .gg-guide .gg-progress progress::-webkit-progress-bar { background: #302924; }
 .gg-guide .gg-progress progress::-webkit-progress-value { background: var(--gg-gold); }
 .gg-guide .gg-progress progress::-moz-progress-bar { background: var(--gg-gold); }
-.gg-guide .gg-progress p { font-size: 9px; color: var(--gg-dim); margin: 9px 0 0; line-height: 1.5; }
+.gg-guide .gg-progress p { font-size: 12px; color: var(--gg-dim); margin: 9px 0 0; line-height: 1.5; }
 .gg-guide .gg-private-hint { display: flex; align-items: flex-start; gap: 8px; font-size: 9px; line-height: 1.55; color: #8e8580; padding: 18px 8px 0; }
 .gg-guide .gg-private-hint svg { flex-shrink: 0; color: #ae9374; margin-top: 1px; }
 .gg-guide .gg-article { min-width: 0; scroll-margin-top: 90px; }
@@ -109,7 +110,7 @@
 .gg-guide .gg-quick-paths > a > div > svg:last-child { color: #7a6a5c; }
 .gg-guide .gg-quick-paths > a > span { font: 8px var(--mono), monospace; color: #9c8265; letter-spacing: .08em; }
 .gg-guide .gg-quick-paths h2 { font-size: 12px; line-height: 1.5; font-weight: 500; color: #e7ded3; margin: 5px 0 6px; }
-.gg-guide .gg-quick-paths p { font-size: 10px; line-height: 1.6; color: #a39689; margin: 0; }
+.gg-guide .gg-quick-paths p { font-size: 12px; line-height: 1.6; color: #a39689; margin: 0; }
 .gg-guide .gg-chapter-header { padding: 9px 0 32px; border-bottom: 1px solid var(--gg-line); margin-bottom: 33px; }
 .gg-guide .gg-chapter-kicker { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .gg-guide .gg-chapter-number { font: 26px var(--serif), Georgia, serif; color: #ae8e65; white-space: nowrap; }
@@ -162,14 +163,14 @@
 .gg-guide .gg-sources summary > svg { flex-shrink: 0; }
 .gg-guide .gg-sources summary > svg:last-child { margin-left: auto; transition: transform .2s; }
 .gg-guide .gg-sources[open] summary > svg:last-child { transform: rotate(180deg); }
-.gg-guide .gg-sources > p { font-size: 11px; line-height: 1.7; color: #92877d; margin: 16px 0 10px; }
+.gg-guide .gg-sources > p { font-size: 12px; line-height: 1.7; color: #92877d; margin: 16px 0 10px; }
 .gg-guide .gg-sources ul { list-style: none; margin: 0; padding: 0; }
-.gg-guide .gg-sources a { font-size: 11px; color: #c5aa83; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 7px 0; }
+.gg-guide .gg-sources a { font-size: 12px; color: #c5aa83; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 7px 0; }
 .gg-guide .gg-sources a:hover { text-decoration: underline; }
 .gg-guide .gg-sources a svg { flex-shrink: 0; align-self: center; }
 .gg-guide .gg-finish { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 22px; background: linear-gradient(120deg, #2b201677, #19151377); border: 1px solid #d8b77b26; border-radius: 7px; }
 .gg-guide .gg-finish h2 { font: 25px/1.2 var(--serif), Georgia, serif; margin: 6px 0 8px; }
-.gg-guide .gg-finish p { margin: 0; color: #a89a8b; font-size: 11px; }
+.gg-guide .gg-finish p { margin: 0; color: #a89a8b; font-size: 12px; }
 .gg-guide .gg-read-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 11px; font-weight: 500; color: #d7ba8a; border: 1px solid #d8b77b55; padding: 10px 13px; border-radius: 5px; background: #d8b77b09; white-space: nowrap; }
 .gg-guide .gg-read-button:hover { background: #d8b77b19; }
 .gg-guide .gg-read-button.is-read { color: #bdd1ab; border-color: #8bac6d66; background: #8bac6d0d; }
@@ -180,7 +181,7 @@
 .gg-guide .gg-pagination strong { display: block; font-size: 11px; line-height: 1.6; color: #cfc0ad; font-weight: 500; margin-top: 7px; }
 .gg-guide .gg-pagination .gg-next { text-align: right; justify-content: flex-end; }
 .gg-guide .gg-pagination > a:hover strong { color: var(--gg-gold); }
-.gg-guide .gg-article-footnote { font-size: 10px; color: #83776d; line-height: 1.8; border-top: 1px solid var(--gg-line); padding-top: 19px; margin-top: 24px; }
+.gg-guide .gg-article-footnote { font-size: 12px; color: #83776d; line-height: 1.8; border-top: 1px solid var(--gg-line); padding-top: 19px; margin-top: 24px; }
 .gg-guide .gg-toc { position: sticky; top: 102px; padding-top: 1px; max-height: calc(100dvh - 125px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4d4034 transparent; }
 .gg-guide .gg-toc > .gg-eyebrow { font-size: 8px; color: #968371; letter-spacing: .06em; }
 .gg-guide .gg-toc nav { border-left: 1px solid #705a423b; padding-left: 12px; margin: 18px 0 28px; display: grid; gap: 13px; }
@@ -189,7 +190,7 @@
 .gg-guide .gg-toc nav a[aria-current="location"] { color: #d8b77b; }
 .gg-guide .gg-toc nav a[aria-current="location"]::before { content: ""; position: absolute; left: -13px; width: 2px; top: 1px; bottom: 1px; background: #d8b77b; }
 .gg-guide .gg-toc-note { border-top: 1px solid var(--gg-line); padding-top: 20px; color: #a48c70; }
-.gg-guide .gg-toc-note p { color: #b7a794; font-size: 11px; margin: 10px 0 4px; }
+.gg-guide .gg-toc-note p { color: #b7a794; font-size: 12px; margin: 10px 0 4px; }
 .gg-guide .gg-toc-note span { color: #897c70; display: block; font-size: 10px; line-height: 1.7; }
 .gg-guide .gg-print-link { background: none; border: none; color: #a58d6e; display: flex; gap: 7px; align-items: center; font-size: 10px; padding: 20px 0 0; }
 .gg-guide .gg-tools { border: 1px solid #d8b77b30; border-radius: 8px; background: #1b151280; padding: 25px; margin-bottom: 38px; }
@@ -199,12 +200,12 @@
 .gg-guide .gg-tool-title > span { color: #ba9a70; font: 10px var(--mono), monospace; }
 .gg-guide .gg-tool-title h3 { color: #dbcdba; font-weight: 500; font-size: 14px; margin: 0; }
 .gg-guide .gg-converter { padding-bottom: 25px; border-bottom: 1px solid var(--gg-line); margin-bottom: 26px; }
-.gg-guide .gg-converter label { font-size: 11px; color: #bdad99; display: block; margin: 0 0 6px; }
+.gg-guide .gg-converter label { font-size: 12px; color: #bdad99; display: block; margin: 0 0 6px; }
 .gg-guide .gg-amount-field { display: flex; align-items: center; border: 1px solid #d8b77b47; border-radius: 5px; background: #110e0c; max-width: 260px; padding: 10px 13px; gap: 8px; }
 .gg-guide .gg-amount-field input { width: 100%; min-width: 0; background: none; border: 0; outline: none; color: #f2e4cc; font: 23px var(--mono), monospace; }
 .gg-guide .gg-amount-field:focus-within { outline: 2px solid #d8b77b77; outline-offset: 2px; }
 .gg-guide .gg-amount-field > span { color: #a18b71; font-size: 11px; }
-.gg-guide .gg-small { color: #9a8b7b; font-size: 10px; line-height: 1.8; margin: 9px 0; }
+.gg-guide .gg-small { color: #9a8b7b; font-size: 12px; line-height: 1.8; margin: 9px 0; }
 .gg-guide .gg-conversions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 15px; }
 .gg-guide .gg-conversions > div { padding: 15px; border: 1px solid #d8b77b20; border-radius: 5px; background: #d8b77b05; min-width: 0; }
 .gg-guide .gg-conversions > div:last-child { border-color: #ac5c4738; background: #8a39250c; }
@@ -212,12 +213,12 @@
 .gg-guide .gg-conversions strong { color: #e5c08c; font: 27px/1.7 var(--serif), Georgia, serif; display: block; overflow-wrap: anywhere; }
 .gg-guide .gg-conversions em { font: 10px var(--mono), monospace; color: #aa9478; margin-left: 6px; }
 .gg-guide .gg-conversions small { color: #998774; font-size: 9px; line-height: 1.7; display: block; }
-.gg-guide .gg-input-error { color: #e4a18a; font-size: 11px; margin: 10px 0; }
+.gg-guide .gg-input-error { color: #e4a18a; font-size: 12px; margin: 10px 0; }
 .gg-guide .gg-flow-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 17px 0 12px; }
 .gg-guide .gg-flow-stages button { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 9px; align-items: center; color: #b8a18a; background: #17110e; border: 1px solid #d8b77b25; border-radius: 5px; padding: 22px 7px 12px; font-size: 10px; }
 .gg-guide .gg-flow-stages button.is-active { color: #ecd2a7; border-color: #d8b77b88; background: #d8b77b14; }
 .gg-guide .gg-flow-stages button:hover { border-color: #d8b77b66; }
-.gg-guide .gg-flow-index { position: absolute; top: 5px; left: 7px; color: #8d7054; font: 8px var(--mono), monospace; }
+.gg-guide .gg-flow-index { position: absolute; top: 5px; left: 7px; color: #a88a6b; font: 8px var(--mono), monospace; }
 .gg-guide .gg-flow-detail { padding: 18px; border: 1px solid #d8b77b2c; background: #120e0c; border-radius: 5px; }
 .gg-guide .gg-flow-detail h4 { font-size: 14px; color: #e6d1b1; margin: 8px 0; font-weight: 500; }
 .gg-guide .gg-flow-detail > p { font-size: 12px; line-height: 1.8; margin: 0; color: #b7a28b; }
@@ -278,7 +279,6 @@
   .gg-guide .gg-quick-paths > a > div { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; }
   .gg-guide .gg-quick-paths > a > span, .gg-guide .gg-quick-paths h2, .gg-guide .gg-quick-paths p { grid-column: 1; }
   .gg-guide .gg-quick-paths h2 { font-size: 13px; margin: 4px 0; }
-  .gg-guide .gg-quick-paths p { font-size: 11px; }
   .gg-guide .gg-chapter-header { padding-top: 0; margin-bottom: 27px; }
   .gg-guide .gg-chapter-header h1 { font-size: 35px; margin-top: 15px; }
   .gg-guide .gg-chapter-header > p { font-size: 13px; }
@@ -294,8 +294,6 @@
   .gg-guide .gg-steps > li:not(:last-child)::after { left: 13px; }
   .gg-guide .gg-steps h3 { margin-top: 1px; }
   .gg-guide .gg-callout { padding: 15px 13px; gap: 10px; }
-  .gg-guide .gg-callout h3 { font-size: 12px; }
-  .gg-guide .gg-callout p { font-size: 11px; }
   .gg-guide tbody th, .gg-guide td, .gg-guide thead th { padding: 12px; }
   .gg-guide .gg-finish { align-items: flex-start; flex-direction: column; padding: 20px; gap: 16px; }
   .gg-guide .gg-finish h2 { font-size: 26px; }

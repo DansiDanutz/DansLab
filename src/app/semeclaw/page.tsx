@@ -1,13 +1,15 @@
 import { SectionLabel } from "@/components/danslab/atoms";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/semeclaw",
   title: "SemeClaw — Open-Source AI War Room",
   description:
     "Every task in your stack becomes a multi-agent meeting you can join, interrupt, and steer — until the orchestrator commits a final decision back to source.",
-};
+});
 
 // ────────────────────────────────────────────
-// Data — from seme-data.jsx
+// Data. The dialog below is an example, written for this page.
 // ────────────────────────────────────────────
 const SEMECLAW = {
   name: "SemeClaw",
@@ -257,7 +259,7 @@ export default function SemeClawPage() {
       </section>
 
       <section className="seme-section">
-        <SectionLabel n={3} title="A REAL DIALOG · TASK_2A81F" />
+        <SectionLabel n={3} title="AN EXAMPLE DIALOG · TASK_2A81F" />
         <h2 className="dl-h2" style={{ marginBottom: 24 }}>
           One task, six lines, three turns, one decision <span className="dl-h2-dim">— end to end.</span>
         </h2>
@@ -330,7 +332,7 @@ export default function SemeClawPage() {
               </div>
               <div className="seme-surface-name">{s.name}</div>
               <p className="seme-surface-blurb">{s.blurb}</p>
-              <pre className="seme-surface-snippet">{s.snippet}</pre>
+              <pre className="seme-surface-snippet" tabIndex={0}>{s.snippet}</pre>
             </article>
           ))}
         </div>

@@ -5,7 +5,7 @@ Guidance for Claude (and any other coding agent) working in this repository.
 ## What this is
 
 The public website for Dan's Lab, deployed on Vercel at https://danslab.vercel.app.
-Next.js 15 App Router, React 18, TypeScript (strict), Tailwind CSS 4, ESLint 10, Node 22.
+Next.js 15 App Router, React 18, TypeScript (strict), Tailwind CSS 4, ESLint 10, Node 26.
 
 It is a mostly static showcase site: the agent fleet, products, YouTube episodes,
 the lab story, a live ship log and a product status board. A few pages read live
@@ -14,33 +14,42 @@ data at request time (GitHub, YouTube RSS, the trading-tips feed, Supabase).
 ## Commands
 
 ```bash
-npm ci            # install (engine-strict: Node >= 22, see .nvmrc)
+npm ci            # install (engine-strict: Node 22 to 26; CI and production run 26, see .nvmrc)
 npm run dev       # local dev server
 npm run lint      # eslint . (flat config in eslint.config.mjs)
 npm run build     # production build (what Vercel runs)
-npm test          # node:test suite in tests/, run through tsx
+npm test          # node:test suite in tests/site, run through tsx
+npm run test:e2e  # Playwright in the installed Chrome; run `npm run build` first
 npx tsc --noEmit -p .   # type check
 npm run freshness # live check of danslab.vercel.app (network; exits 1 if anything is stale)
 ```
 
 CI (`.github/workflows/ci.yml`) runs two required checks on every PR to `main`:
 **"Lint, build, test"** (`npm ci`, lint, build, test) and **"Production dependency audit"**
-(`npm audit --omit=dev --audit-level=high`). Run lint, build and test before pushing.
+(`npm audit --omit=dev --audit-level=high`). A third job, **"Browser checks"**,
+runs the Playwright suite; it is not a required check yet.
+Run lint, build and test before pushing.
 
 ## Where things live
 
 | Path | What |
 |------|------|
 | `src/app/` | One folder per route (`page.tsx`), plus `layout.tsx`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `api/trading-tips/route.ts` |
-| `src/lib/danslab-data.ts` | Agents, products, activity feed, stats: most of the homepage content |
+| `src/lib/danslab-data.ts` | Agents, products, stats: most of the homepage content |
+| `src/lib/hero-feed.ts` | Turns the GitHub ship log into the homepage terminal rows and "LIVE" pill |
+| `src/lib/lab-data.ts` | Benches, board, recipe and facts shown on `/lab` |
+| `src/lib/site.ts`, `page-metadata.ts` | Site URL and name; `pageMetadata()` builds each page's title, canonical URL and link preview |
 | `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it |
 | `src/lib/videos.ts` | Hand-written YouTube episode list (newest first) and Skool links |
 | `src/lib/shiplog.ts`, `status.ts`, `spotlight.ts`, `youtube-*.ts` | Live data for `/shipped`, `/status` and the episode spotlight |
-| `src/lib/trading-tips-history.ts` | Reader for the trading-tips feed used by `/history` |
+| `src/lib/roadmap.ts` | Checks and reads the OpenPoker roadmap feed for `/OpenPoker-roadmap` |
+| `src/lib/feed-timeout.ts` | `feedTimeout()`: pass it as `signal` to every fetch of another server |
+| `src/lib/trading-tips-history.ts`, `trading-tips-guards.ts` | Reader for the trading-tips feed used by `/history`; the guards skip malformed entries |
 | `src/lib/tasks/` | Model and Supabase store for the private `/tasks` page |
 | `src/lib/ggpoker-guide/` | JSON content for `/GGPokerAdmin` (Romanian) |
-| `src/components/danslab/` | Site components; `src/components/ui/` holds small shadcn-style primitives |
-| `tests/site/` | All tests (`*.test.ts`, `node:test` + `node:assert/strict`) |
+| `src/components/danslab/` | Site components; `src/components/{lab,history,tasks,ggpoker-guide}/` belong to those pages |
+| `tests/site/` | Unit and integration tests (`*.test.ts`, `node:test` + `node:assert/strict`) |
+| `tests/e2e/` | Browser tests (`*.spec.ts`, Playwright): every page in `SITE_PAGES` loads without console errors, fits the screen and passes axe, plus the main flows |
 | `scripts/site-freshness.ts` | The weekly freshness check behind `npm run freshness` |
 | `scripts/task.mjs` | CLI that writes to `/tasks`; runs on Dan's Mac with the Supabase CLI sign-in |
 | `supabase/tasks/` | Schema and row-level-security policies for `/tasks` |
@@ -55,6 +64,13 @@ Imports use the `@/` alias for `src/`.
   list, or the list has a page that does not exist. Labels must be unique.
 - **Products:** every product card needs cover art (`ProductArt`/`ProductCovers`), HTTPS or
   same-site links, no placeholders, no duplicates, and flagship products keep their canonical URLs.
+- **Page metadata:** export `metadata = pageMetadata({ path, title, description })`. Leave the site
+  name out of the title, because the layout appends it. The sitemap follows `SITE_PAGES` by itself.
+- **Security policy:** the Content-Security-Policy lives in `next.config.mjs`. A new external image,
+  video, API or embed must be added there or the browser blocks it.
+- **Accessibility:** text greys in `globals.css` keep at least 4.5:1 contrast, paragraphs
+  are never below 12px (only labels in capitals may be), and pages never
+  render their own `<main>` (the layout does; `global-error.tsx` is a separate document).
 - **Videos:** the list in `videos.ts` stays newest first with unique ids; the test pins the
   expected count, so update it when you add an episode.
 - **No real IP addresses** anywhere in shipped source (`no-real-ips.test.ts`).
@@ -63,6 +79,7 @@ Imports use the `@/` alias for `src/`.
 
 When you change behaviour, add or update a test in `tests/site/`. `tests/tsconfig.json` compiles
 JSX, so tests can render components with `react-dom/server` instead of reading source text.
+A test that imports a component with a CSS import starts with `import "./helpers/stub-css"`.
 
 ## Data branch: keep it off `main`
 

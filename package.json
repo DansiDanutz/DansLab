@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=22 <27"
   },
   "description": "DansLab website: the agent fleet, its products and live lab data. Next.js 15 on Vercel.",
   "scripts": {
@@ -12,23 +12,19 @@
     "start": "next start",
     "lint": "eslint .",
     "freshness": "TSX_TSCONFIG_PATH=tests/tsconfig.json tsx scripts/site-freshness.ts",
-    "test": "TSX_TSCONFIG_PATH=tests/tsconfig.json tsx --test tests/**/*.test.ts"
+    "test": "TSX_TSCONFIG_PATH=tests/tsconfig.json tsx --test tests/**/*.test.ts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@radix-ui/react-avatar": "^1.2.1",
-    "@radix-ui/react-slot": "^1.1.1",
     "@supabase/supabase-js": "^2.110.0",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.42.2",
     "lucide-react": "^0.577.0",
-    "nanoid": "^3.3.18",
-    "next": "^15.5.29",
+    "next": "^15.5.31",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwind-merge": "^2.6.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^18",

@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+# The jobs only read the code, so the token needs nothing more.
+permissions:
+  contents: read
+
 # Cancel in-progress runs for the same ref (saves CI minutes on rapid pushes)
 concurrency:
   group: ci-${{ github.ref }}
@@ -21,10 +25,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node 22
+      - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version-file: ".nvmrc"
           cache: "npm"
 
       - name: Install dependencies
@@ -39,6 +43,29 @@ jobs:
       - name: Test
         run: npm test
 
+  browser:
+    name: Browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Pages and flows in Chrome
+        run: npm run test:e2e
+
   audit:
     name: Production dependency audit
     runs-on: ubuntu-latest
@@ -47,10 +74,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node 22
+      - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version-file: ".nvmrc"
           cache: "npm"
 
       - name: Install dependencies

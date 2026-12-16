@@ -1,45 +1,46 @@
 "use client";
 
-import { useEffect } from "react";
-import type { Agent } from "@/lib/danslab-data";
+import Link from "next/link";
+import { useEffect, useId, useRef } from "react";
+import { CONN_TYPES, connectionsOf } from "@/app/ecosystem/data";
+import { PRODUCTS, type Agent } from "@/lib/danslab-data";
 import { Monogram, StatusDot } from "./atoms";
 
-const RECENT_TASKS = [
-  { t: "02m", line: "DM → Dexter · status report", ok: true },
-  { t: "08m", line: "cron · 30min droplet health sync", ok: true },
-  { t: "17m", line: "pull · moltbot-db chat_history", ok: true },
-  { t: "24m", line: "branch · feat/webhook-retry", ok: false },
-];
+const productUrl = (project: string): string | undefined =>
+  PRODUCTS.find(({ href }) => href === `https://${project}`)?.href;
 
-const WIRED = ["supabase", "telegram", "github", "vercel"];
+/** Details of one agent. Mounting it opens it; every way of closing it ends in `onClose`. */
+export function Drawer({ agent, onClose }: { agent: Agent; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
-export function Drawer({ agent, onClose }: { agent: Agent | null; onClose: () => void }) {
+  // A modal <dialog> keeps the focus inside, closes on Escape and gives the focus back.
   useEffect(() => {
-    if (!agent) return;
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", handler);
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", handler);
       document.body.style.overflow = "";
     };
-  }, [agent, onClose]);
+  }, []);
+  const close = () => dialogRef.current?.close();
 
-  if (!agent) return null;
+  const connections = connectionsOf(agent.id);
+  const projectUrl = agent.project && productUrl(agent.project);
 
   return (
-    <div className="dl-drawer-root" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="dl-drawer-scrim" />
-      <aside className="dl-drawer" onClick={(e) => e.stopPropagation()}>
+    <dialog ref={dialogRef} className="dl-drawer-root" aria-labelledby={titleId} onClose={onClose}>
+      <div className="dl-drawer-scrim" onClick={close} />
+      <div className="dl-drawer">
         <header className="dl-drawer-head">
           <div className="dl-drawer-head-left">
             <Monogram agent={agent} size={56} />
             <div>
-              <div className="dl-drawer-name">{agent.name}</div>
+              <h2 id={titleId} className="dl-drawer-name">{agent.name}</h2>
               <div className="dl-drawer-role">{agent.role}</div>
             </div>
           </div>
-          <button type="button" className="dl-drawer-close" onClick={onClose} aria-label="Close">×</button>
+          <button type="button" className="dl-drawer-close" onClick={close} aria-label="Close">×</button>
         </header>
 
         <div className="dl-drawer-statusrow">
@@ -52,45 +53,34 @@ export function Drawer({ agent, onClose }: { agent: Agent | null; onClose: () =>
           </span>
           {agent.model && <span className="dl-drawer-tag">{agent.model}</span>}
           {agent.droplet && <span className="dl-drawer-tag mono">{agent.droplet}</span>}
-          {agent.project && (
-            <span className="dl-drawer-tag link" style={{ color: agent.color }}>
+          {projectUrl ? (
+            <a className="dl-drawer-tag link" style={{ color: agent.color }} href={projectUrl} target="_blank" rel="noreferrer">
               ↗ {agent.project}
-            </span>
+            </a>
+          ) : (
+            agent.project && <span className="dl-drawer-tag">{agent.project}</span>
           )}
         </div>
 
         <p className="dl-drawer-desc">{agent.desc}</p>
 
-        <div>
-          <div className="dl-drawer-block-title">RECENT · last 30m</div>
-          <ul className="dl-drawer-tasks">
-            {RECENT_TASKS.map((x, i) => (
-              <li key={i}>
-                <span className="dl-drawer-task-t">{x.t}</span>
-                <span
-                  className="dl-drawer-task-dot"
-                  style={{ background: x.ok ? "#22c55e" : "#d4a017" }}
-                />
-                <span>{x.line}</span>
+        <section>
+          <h3 className="dl-drawer-block-title">WORKS WITH · {connections.length}</h3>
+          <ul className="dl-drawer-conns">
+            {connections.map(({ id, name, label, type }) => (
+              <li key={id}>
+                <span className="dl-drawer-conn-dot" style={{ background: CONN_TYPES[type].color }} aria-hidden />
+                <span>{name}</span>
+                <span className="dl-drawer-conn-label">{label ?? CONN_TYPES[type].label}</span>
               </li>
             ))}
           </ul>
-        </div>
-
-        <div>
-          <div className="dl-drawer-block-title">WIRED TO</div>
-          <div className="dl-drawer-wires">
-            {WIRED.map((k) => (
-              <span key={k} className="dl-drawer-wire">↔ {k}</span>
-            ))}
-          </div>
-        </div>
+        </section>
 
         <footer className="dl-drawer-foot">
-          <button type="button" className="dl-btn-primary dl-btn-sm">Open agent console</button>
-          <button type="button" className="dl-btn-ghost dl-btn-sm">DM via Telegram</button>
+          <Link className="dl-btn-primary dl-btn-sm" href="/ecosystem">See the whole map</Link>
         </footer>
-      </aside>
-    </div>
+      </div>
+    </dialog>
   );
 }

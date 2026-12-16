@@ -113,7 +113,7 @@ test("a wrong command is refused before anything is sent", () => {
     ["finish", "k"], ["finish", "k", "--result", "x", "--status", "working"], ["open", "k", "--title", "x", "--source", "x"],
     ["open", "k", "--title", "x", "--at", "soon"], ["open", "k", "extra", "--title", "x"], ["open", "..", "--title", "x"], ["update", "k", "--text", "x", "--file", "a.txt"],
   ];
-  for (const argv of wrong) assert.throws(() => readCommand(argv), undefined, argv.join(" "));
+  for (const argv of wrong) assert.throws(() => readCommand(argv), Error, argv.join(" "));
   const { files, task: finished } = readCommand(["finish", "k", "--result", "ok", "--video", "a.mp4", "--skill-file", "s.json", "--file", "b.txt", "--at", "2026-11-25T10:00:00+02:00"]);
   assert.deepEqual([files.map((file) => file.kind), finished.at], [["video", "skill", "file"], "2026-11-25T08:00:00.000Z"]);
 });
@@ -143,5 +143,5 @@ test("only plain, visible files of a known kind are sent", async () => {
   mkdirSync(join(dir, ".ssh"));
   for (const name of ["ok.md", ".env", "id_rsa", "key.pem", ".ssh/a.txt"]) writeFileSync(join(dir, name), "x");
   assert.equal(await checkedPath(join(dir, "ok.md")), join(dir, "ok.md"));
-  for (const name of [".env", "id_rsa", "key.pem", ".ssh/a.txt", "missing.md"]) await assert.rejects(checkedPath(join(dir, name)), undefined, name);
+  for (const name of [".env", "id_rsa", "key.pem", ".ssh/a.txt", "missing.md"]) await assert.rejects(checkedPath(join(dir, name)), Error, name);
 });

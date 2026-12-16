@@ -1,10 +1,13 @@
 "use client";
 
-import { useMemo } from "react";
-import { ACTIVITY, AGENTS, PRODUCTS } from "@/lib/danslab-data";
-import { LivePill, SectionLabel, TickerRow, useTicker } from "./atoms";
+import { AGENTS, PRODUCTS } from "@/lib/danslab-data";
+import type { HeroFeed } from "@/lib/hero-feed";
+import { LivePill, SectionLabel, TickerRow, useTicker, useUtcClock } from "./atoms";
 
-export function Hero({ onEnterLab, onViewEcosystem }: {
+const VISIBLE_ROWS = 6;
+
+export function Hero({ feed, onEnterLab, onViewEcosystem }: {
+  feed: HeroFeed;
   onEnterLab?: () => void;
   onViewEcosystem?: () => void;
 }) {
@@ -14,7 +17,7 @@ export function Hero({ onEnterLab, onViewEcosystem }: {
 
       <div className="dl-hero-grid">
         <div className="dl-hero-left">
-          <LivePill />
+          <LivePill messages={feed.headlines} />
 
           <h1 className="dl-hero-title">
             A human-led<br />
@@ -52,19 +55,18 @@ export function Hero({ onEnterLab, onViewEcosystem }: {
           </div>
         </div>
 
-        <HeroTerminal />
+        <HeroTerminal feed={feed} />
       </div>
     </section>
   );
 }
 
-function HeroTerminal() {
+function HeroTerminal({ feed }: { feed: HeroFeed }) {
+  const { activity, emptyNote } = feed;
   const t = useTicker(1800);
-  const visible = useMemo(() => {
-    const n = ACTIVITY.length;
-    const start = t % n;
-    return Array.from({ length: 6 }, (_, i) => ACTIVITY[(start + i) % n]);
-  }, [t]);
+  const clock = useUtcClock();
+  const rows = Math.min(VISIBLE_ROWS, activity.length);
+  const visible = Array.from({ length: rows }, (_, i) => activity[(t + i) % activity.length]);
 
   return (
     <div className="dl-terminal">
@@ -75,18 +77,18 @@ function HeroTerminal() {
           <span style={{ background: "#22c55e" }} />
         </div>
         <div className="dl-terminal-title">dan@danslab ~ % tail -f fleet.log</div>
-        <div className="dl-terminal-meta">UTC 23:14:{String(10 + (t % 50)).padStart(2, "0")}</div>
+        <div className="dl-terminal-meta">{`UTC ${clock ?? "--:--:--"}`}</div>
       </div>
       <div className="dl-terminal-body">
-        <div className="dl-terminal-ascii">
-{`┌─ DANS / LAB ───────────────────────────┐
-│  two droplets · one mac · one boss     │
-│  sixteen agents · no sleep             │
-└────────────────────────────────────────┘`}
+        <div className="dl-terminal-box">
+          <span className="dl-terminal-box-title">DANS / LAB</span>
+          <p>two droplets · one mac · one boss</p>
+          <p>{`${AGENTS.length} agents · no sleep`}</p>
         </div>
-        {visible.map((item, i) => (
-          <TickerRow key={`${t}-${i}`} item={item} agents={AGENTS} />
+        {visible.map((item) => (
+          <TickerRow key={`${t}-${item.id}`} item={item} agents={AGENTS} />
         ))}
+        {rows === 0 ? <p className="dl-ticker-empty">{emptyNote}</p> : null}
         <div className="dl-terminal-prompt">
           <span className="dl-prompt-glyph">dexter@fleet ▸</span>
           <span className="dl-caret" />

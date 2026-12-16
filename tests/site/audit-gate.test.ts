@@ -25,22 +25,24 @@ const DATA = JSON.stringify({
   ],
 });
 
+// @types/node marks NODE_ENV read-only; these tests set it on purpose.
+const env = process.env as Record<string, string | undefined>;
 const ENV_KEYS = ["AUDIT_USER", "AUDIT_PASS", "AUDIT_DATA", "NODE_ENV"] as const;
-const savedEnv = Object.fromEntries(ENV_KEYS.map((k) => [k, process.env[k]]));
+const savedEnv = Object.fromEntries(ENV_KEYS.map((k) => [k, env[k]]));
 
 function setEnv(values: Partial<Record<(typeof ENV_KEYS)[number], string>>): void {
   for (const k of ENV_KEYS) {
     const v = values[k];
-    if (v === undefined) delete process.env[k];
-    else process.env[k] = v;
+    if (v === undefined) delete env[k];
+    else env[k] = v;
   }
 }
 
 afterEach(() => {
   for (const k of ENV_KEYS) {
     const v = savedEnv[k];
-    if (v === undefined) delete process.env[k];
-    else process.env[k] = v;
+    if (v === undefined) delete env[k];
+    else env[k] = v;
   }
 });
 
@@ -141,8 +143,8 @@ test("middleware passes through on valid credentials, including non-ASCII", () =
 });
 
 test("/audit route handler serves private data with no-store, noindex headers", async () => {
-  setEnv({ AUDIT_DATA: DATA });
-  const res = GET();
+  setEnv({ AUDIT_USER: "dan", AUDIT_PASS: "secret", AUDIT_DATA: DATA });
+  const res = GET(auditRequest(basic("dan:secret")));
   assert.equal(res.status, 200);
   assert.match(res.headers.get("content-type") ?? "", /text\/html/);
   assert.match(res.headers.get("cache-control") ?? "", /no-store/);
@@ -153,7 +155,21 @@ test("/audit route handler serves private data with no-store, noindex headers", 
 });
 
 test("/audit route handler renders an empty table when AUDIT_DATA is unset", async () => {
-  setEnv({});
-  const html = await GET().text();
+  setEnv({ AUDIT_USER: "dan", AUDIT_PASS: "secret" });
+  const html = await GET(auditRequest(basic("dan:secret"))).text();
   assert.match(html, /No audit data configured/);
+});
+
+// Next.js has had bugs that let a request skip middleware, so the route checks the login too.
+test("/audit route handler refuses by itself when the middleware was skipped", async () => {
+  setEnv({ AUDIT_USER: "dan", AUDIT_PASS: "secret", AUDIT_DATA: DATA });
+  for (const header of [undefined, basic("dan:wrong"), "Bearer x"]) {
+    const res = GET(auditRequest(header));
+    assert.equal(res.status, 401, `header=${header}`);
+    assert.match(res.headers.get("www-authenticate") ?? "", /^Basic realm=/);
+    assert.match(res.headers.get("cache-control") ?? "", /no-store/);
+    assert.doesNotMatch(await res.text(), /Alpha|Audit Dashboard/);
+  }
+  setEnv({ AUDIT_DATA: DATA });
+  assert.equal(GET(auditRequest(basic("dan:secret"))).status, 503);
 });

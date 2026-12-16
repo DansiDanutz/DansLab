@@ -2,14 +2,17 @@ import { SectionLabel } from "@/components/danslab/atoms";
 import { VideoCard } from "@/components/danslab/VideoCard";
 import { SKOOL_URL, VIDEOS, YOUTUBE_CHANNEL_URL, mergeVideos } from "@/lib/videos";
 import { fetchChannelVideos } from "@/lib/youtube-feed";
+import { pageMetadata } from "@/lib/page-metadata";
+import "@/styles/spotlight.css";
 
 // Rebuilt at most once an hour, so a new upload appears without a deploy.
 export const revalidate = 3600;
 
-export const metadata = {
-  title: "Videos · DansLab",
+export const metadata = pageMetadata({
+  path: "/videos",
+  title: "Videos",
   description: "Every Dan's Lab video in one place, newest first, with a summary and links to watch and discuss on Skool.",
-};
+});
 
 export default async function VideosPage() {
   const videos = mergeVideos(VIDEOS, await fetchChannelVideos());

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type CSSProperties } from "react";
-import type { Agent, AgentStatus, ActivityItem } from "@/lib/danslab-data";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
+import type { Agent, AgentStatus } from "@/lib/danslab-data";
+import type { ActivityItem } from "@/lib/hero-feed";
 import { AVATAR_PATHS } from "@/lib/danslab-data";
 
 // ────────────────────────────────────────────
@@ -11,30 +12,64 @@ import { AVATAR_PATHS } from "@/lib/danslab-data";
 export function useTicker(intervalMs = 1000) {
   const [t, setT] = useState(0);
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setT((x) => x + 1), intervalMs);
     return () => clearInterval(id);
   }, [intervalMs]);
   return t;
 }
 
-export function useCountUp(target: number, durationMs = 1400) {
-  const [v, setV] = useState(0);
+const SECOND_MS = 1000;
+
+function subscribeToSeconds(onTick: () => void): () => void {
+  const id = setInterval(onTick, SECOND_MS);
+  return () => clearInterval(id);
+}
+
+/** The current UTC time as HH:MM:SS, or null while rendering on the server. */
+export function useUtcClock(): string | null {
+  return useSyncExternalStore(
+    subscribeToSeconds,
+    () => new Date().toISOString().slice(11, 19),
+    () => null,
+  );
+}
+
+/**
+ * Counts up to the target when the element scrolls into view. It shows the target itself on the
+ * server and when it is already on screen at load, so a visible number never drops to 0.
+ */
+export function useCountUp<T extends Element>(target: number, durationMs = 1400): readonly [number, RefObject<T>] {
+  const ref = useRef<T>(null);
+  const [value, setValue] = useState(target);
   useEffect(() => {
-    let raf: number | undefined;
-    let start: number | undefined;
-    const step = (ts: number) => {
-      if (start === undefined) start = ts;
-      const p = Math.min(1, (ts - start) / durationMs);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setV(target * eased);
-      if (p < 1) raf = requestAnimationFrame(step);
+    const element = ref.current;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    let wasOffScreen = false;
+    const run = (startedAt: number) => {
+      const step = (now: number) => {
+        const progress = Math.min(1, Math.max(0, now - startedAt) / durationMs);
+        setValue(target * (1 - (1 - progress) ** 3));
+        if (progress < 1) frame = requestAnimationFrame(step);
+      };
+      step(startedAt);
     };
-    raf = requestAnimationFrame(step);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        wasOffScreen = true;
+        return;
+      }
+      observer.disconnect();
+      if (wasOffScreen) run(performance.now());
+    });
+    observer.observe(element);
     return () => {
-      if (raf !== undefined) cancelAnimationFrame(raf);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
   }, [target, durationMs]);
-  return v;
+  return [value, ref];
 }
 
 // ────────────────────────────────────────────
@@ -71,18 +106,9 @@ export function StatusDot({ status = "online", size = 6 }: { status?: AgentStatu
 // ────────────────────────────────────────────
 // Live status badge pill (hero)
 // ────────────────────────────────────────────
-const LIVE_MSGS = [
-  "Hermes scoped the day · 06:30",
-  "Doctor watchdog · every 15 min",
-  "NervixPay desktop 2.1.2 shipped",
-  "Every episode at /videos",
-  "Nano onboarding NERVIX agents",
-  "David: evidence gate open",
-];
-
-export function LivePill() {
+export function LivePill({ messages }: { messages: readonly string[] }) {
   const t = useTicker(2200);
-  const msg = LIVE_MSGS[t % LIVE_MSGS.length];
+  const msg = messages[t % messages.length];
   return (
     <div className="dl-live-pill">
       <StatusDot status="busy" size={7} />
@@ -150,7 +176,7 @@ export function TickerRow({ item, agents }: { item: ActivityItem; agents: Agent[
   const a = agents.find((x) => x.id === item.agent) ?? { name: item.agent, color: "#999" };
   return (
     <div className="dl-ticker-row">
-      <span className="dl-ticker-time">{item.t < 60 ? `${item.t}m` : `${Math.floor(item.t / 60)}h`}</span>
+      <span className="dl-ticker-time">{item.age}</span>
       <span className="dl-ticker-icon" style={{ color: a.color }}>{item.icon}</span>
       <span className="dl-ticker-agent" style={{ color: a.color }}>{a.name}</span>
       <span className="dl-ticker-verb">{item.verb}</span>

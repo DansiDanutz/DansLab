@@ -1,3 +1,6 @@
+import { feedTimeout } from "./feed-timeout";
+import { validBriefs, validScorecard, validTips } from "./trading-tips-guards";
+
 export type SetupOutcomeStatus =
   | "TP2_HIT"
   | "TP1_HIT"
@@ -47,11 +50,11 @@ export interface TradingTipItem {
   riskReward: number;
   maxLeverage: number;
   invalidation: string;
-  thesis: string;
-  risks: string;
-  zmartyConfirm: string;
+  thesis?: string | null;
+  risks?: string | null;
+  zmartyConfirm?: string | null;
   snapshotPrice: number;
-  outcome: TradingTipOutcome | null;
+  outcome?: TradingTipOutcome | null;
 }
 
 export interface TradingBriefItem {
@@ -69,12 +72,12 @@ export interface TradingBriefItem {
   avoidList: Array<{ symbol: string; reason: string }>;
   next12hChecklist: string[];
   sourcesUsed: string[];
-  samanthaBriefing: {
-    status: "queued" | "spoken" | "pending";
-    announcedAt: string | null;
-    en: string;
-    ro: string;
-  };
+  samanthaBriefing?: {
+    status?: "queued" | "spoken" | "pending" | null;
+    announcedAt?: string | null;
+    en?: string | null;
+    ro?: string | null;
+  } | null;
   setups: TradingTipItem[];
 }
 
@@ -182,6 +185,8 @@ export function parseTradingHistoryPayload(raw: unknown): TradingHistoryPayload 
   const obj = raw as Partial<TradingHistoryPayload>;
   if (!Array.isArray(obj.briefs) || !Array.isArray(obj.tips)) return null;
   const fallback = emptyTradingHistoryPayload();
+  const briefs = validBriefs(obj.briefs);
+  const tips = validTips(obj.tips);
   return {
     version: 1,
     updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt : null,
@@ -189,16 +194,16 @@ export function parseTradingHistoryPayload(raw: unknown): TradingHistoryPayload 
     scheduleHours: typeof obj.scheduleHours === "number" && obj.scheduleHours > 0 ? obj.scheduleHours : 12,
     siteUrl: typeof obj.siteUrl === "string" && obj.siteUrl ? obj.siteUrl : fallback.siteUrl,
     summary: {
-      totalBriefs: typeof obj.summary?.totalBriefs === "number" ? obj.summary.totalBriefs : obj.briefs.length,
-      totalTips: typeof obj.summary?.totalTips === "number" ? obj.summary.totalTips : obj.tips.length,
+      totalBriefs: typeof obj.summary?.totalBriefs === "number" ? obj.summary.totalBriefs : briefs.length,
+      totalTips: typeof obj.summary?.totalTips === "number" ? obj.summary.totalTips : tips.length,
       actionableTips:
         typeof obj.summary?.actionableTips === "number"
           ? obj.summary.actionableTips
-          : obj.tips.filter((t) => t.direction === "LONG" || t.direction === "SHORT").length,
+          : tips.filter((t) => t.direction === "LONG" || t.direction === "SHORT").length,
       samanthaSpokenCount:
         typeof obj.summary?.samanthaSpokenCount === "number"
           ? obj.summary.samanthaSpokenCount
-          : obj.briefs.filter((b) => b.samanthaBriefing?.status === "spoken").length,
+          : briefs.filter((b) => b.samanthaBriefing?.status === "spoken").length,
       winRatePct: typeof obj.summary?.winRatePct === "number" ? obj.summary.winRatePct : null,
       avgR: typeof obj.summary?.avgR === "number" ? obj.summary.avgR : null,
       totalR: typeof obj.summary?.totalR === "number" ? obj.summary.totalR : 0,
@@ -206,9 +211,9 @@ export function parseTradingHistoryPayload(raw: unknown): TradingHistoryPayload 
       openCount: typeof obj.summary?.openCount === "number" ? obj.summary.openCount : 0,
       bestProvider: typeof obj.summary?.bestProvider === "string" ? obj.summary.bestProvider : null,
     },
-    scorecard: obj.scorecard ?? null,
-    briefs: obj.briefs,
-    tips: obj.tips,
+    scorecard: validScorecard(obj.scorecard),
+    briefs,
+    tips,
   };
 }
 
@@ -226,6 +231,7 @@ export async function fetchTradingTipsHistory(
         "user-agent": "DansLab-Trading-History",
       },
       next: { revalidate: 30 },
+      signal: feedTimeout(),
     } as RequestInit);
     if (res.ok) {
       const parsed = parseTradingHistoryPayload(await res.json());
@@ -244,6 +250,7 @@ export async function fetchTradingTipsHistory(
   try {
     const res = await fetchImpl(DANSLAB_HISTORY_RAW_URL, {
       cache: "no-store",
+      signal: feedTimeout(),
       headers: { "user-agent": "DansLab-Trading-History" },
     });
     if (res.ok) {
@@ -298,7 +305,7 @@ export function filterTradingTips(
       if (filters.outcome === "UNGRADED" && st !== null && st !== "NO_DATA") return false;
     }
     if (q) {
-      const hay = `${tip.symbol} ${tip.direction} ${tip.providerUsed} ${tip.modelUsed} ${tip.thesis} ${tip.zmartyConfirm}`.toLowerCase();
+      const hay = `${tip.symbol} ${tip.direction} ${tip.providerUsed} ${tip.modelUsed} ${tip.thesis ?? ""} ${tip.zmartyConfirm ?? ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -313,7 +320,7 @@ export function formatTipPrice(value: number | null | undefined): string {
   return `$${value.toFixed(5)}`;
 }
 
-export function formatOutcomeBadge(outcome: TradingTipOutcome | null): { label: string; tone: "win" | "loss" | "open" | "muted" } {
+export function formatOutcomeBadge(outcome: TradingTipOutcome | null | undefined): { label: string; tone: "win" | "loss" | "open" | "muted" } {
   if (!outcome) return { label: "PENDING 12H", tone: "muted" };
   const rText =
     typeof outcome.realizedR === "number" && Number.isFinite(outcome.realizedR)

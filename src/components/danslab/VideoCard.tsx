@@ -1,17 +1,12 @@
 import { CopySkoolPost } from "@/components/danslab/CopySkoolPost";
+import { EpisodePlayer } from "@/components/danslab/EpisodePlayer";
 import { SKOOL_URL, formatDate, skoolPost, youtubeUrl, type Video } from "@/lib/videos";
 
 export function VideoCard({ video, latest = false }: { video: Video; latest?: boolean }) {
   return (
     <article className={latest ? "video-card video-card-latest" : "video-card"}>
       <div className="video-frame">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-          title={video.title}
-          loading="lazy"
-          allow="encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
+        <EpisodePlayer id={video.id} title={video.title} size={latest ? "feature" : "card"} priority={latest} />
         {latest ? <span className="video-badge">Latest</span> : null}
       </div>
       <div className="video-info">

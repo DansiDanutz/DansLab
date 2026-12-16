@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import * as nodeModule from "node:module";
 import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import "./helpers/stub-css";
 import {
   buildShipLog,
   dayCounts,
@@ -18,12 +18,6 @@ import {
   type ShipLog,
 } from "../../src/lib/shiplog";
 
-// The ship components import their stylesheet, which Node cannot load. Stub .css files.
-type LoadHook = (url: string, context: unknown, next: (url: string, context: unknown) => unknown) => unknown;
-const { registerHooks } = nodeModule as unknown as { registerHooks: (hooks: { load: LoadHook }) => void };
-registerHooks({
-  load: (url, context, next) => (url.endsWith(".css") ? { format: "module", source: "", shortCircuit: true } : next(url, context)),
-});
 const loadComponents = () => import("../../src/components/danslab/ShipPulse");
 
 const NOW = new Date("2026-12-08T12:00:00Z");
