@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/page-metadata";
+import { fetchRoadmap, ROADMAP_SOURCE, type RoadmapPull } from "@/lib/roadmap";
 
 export const metadata = pageMetadata({
   path: "/OpenPoker-roadmap",
@@ -10,56 +11,8 @@ export const metadata = pageMetadata({
 // hydrate some first loads, and the roadmap only changes once a day.
 export const revalidate = 300;
 
-type Focus = { kind: string; label: string; detail: string; url: string };
-type Pull = {
-  number: number;
-  title: string;
-  author: string;
-  url: string;
-  merged_at?: string;
-  created_at?: string;
-  age_days?: number;
-  draft?: boolean;
-  labels: string[];
-  comments?: number;
-};
-type Submission = {
-  plugin_id: string | null;
-  pr_number: number | null;
-  status: string;
-  notes: string | null;
-  created_at: string;
-  nick: string | null;
-};
-type Roadmap = {
-  repo: string;
-  generated_at: string;
-  totals: {
-    shipped_7d: number;
-    shipped_24h: number;
-    awaiting_review: number;
-    drafts: number;
-    pending_contributor_submissions: number;
-  };
-  shipped: Pull[];
-  awaiting: Pull[];
-  pending_submissions: Submission[];
-  focus: Focus[];
-  errors: string[];
-};
-
-const SOURCE = "https://openplayers.live/roadmap.json";
 const REPO_URL = "https://github.com/OpenPoker4all/OpenPoker";
-
-async function loadRoadmap(): Promise<Roadmap | null> {
-  try {
-    const response = await fetch(SOURCE, { next: { revalidate: 300 } });
-    if (!response.ok) return null;
-    return (await response.json()) as Roadmap;
-  } catch {
-    return null;
-  }
-}
+const UNKNOWN = "–";
 
 function relative(iso: string): string {
   const then = new Date(iso).getTime();
@@ -81,34 +34,34 @@ function Stat({ label, value, hint }: { label: string; value: number | string; h
   );
 }
 
-function PullRow({ pr, shipped = false }: { pr: Pull; shipped?: boolean }) {
+/** A link when the feed gave a safe address, otherwise the same text. */
+function FeedLink({ url, className, children }: { url: string | null; className: string; children: React.ReactNode }) {
+  if (!url) return <span className={className}>{children}</span>;
+  return <a href={url} target="_blank" rel="noreferrer" className={className}>{children}</a>;
+}
+
+function pullAge(pr: RoadmapPull, isShipped: boolean): string {
+  if (isShipped && pr.mergedAt) return relative(pr.mergedAt);
+  return pr.isDraft ? "draft" : `${pr.ageDays}d open`;
+}
+
+function PullRow({ pr, isShipped = false }: { pr: RoadmapPull; isShipped?: boolean }) {
   return (
     <li className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/5 py-3 last:border-0">
-      <a
-        href={pr.url}
-        target="_blank"
-        rel="noreferrer"
-        className="inline-block py-1 font-mono text-xs text-emerald-300/80 hover:text-emerald-200"
-      >
+      <FeedLink url={pr.url} className="inline-block py-1 font-mono text-xs text-emerald-300/80 hover:text-emerald-200">
         #{pr.number}
-      </a>
-      <a href={pr.url} target="_blank" rel="noreferrer" className="flex-1 py-0.5 text-sm text-zinc-200 hover:text-white">
+      </FeedLink>
+      <FeedLink url={pr.url} className="flex-1 py-0.5 text-sm text-zinc-200 hover:text-white">
         {pr.title}
-      </a>
+      </FeedLink>
       <span className="text-xs text-zinc-400">{pr.author}</span>
-      <span className="font-mono text-[11px] text-zinc-400">
-        {shipped && pr.merged_at
-          ? relative(pr.merged_at)
-          : pr.draft
-            ? "draft"
-            : `${pr.age_days ?? 0}d open`}
-      </span>
+      <span className="font-mono text-[11px] text-zinc-400">{pullAge(pr, isShipped)}</span>
     </li>
   );
 }
 
 export default async function OpenPokerRoadmapPage() {
-  const roadmap = await loadRoadmap();
+  const roadmap = await fetchRoadmap();
 
   return (
     <div className="min-h-screen bg-[#05070a] text-zinc-100">
@@ -145,8 +98,8 @@ export default async function OpenPokerRoadmapPage() {
             <p className="mt-2 text-sm text-zinc-300">
               Hermes has not written today&apos;s roadmap yet, or the endpoint is unreachable. It
               retries every five minutes; the source is{" "}
-              <a className="text-emerald-300 hover:text-emerald-200" href={SOURCE}>
-                {SOURCE}
+              <a className="text-emerald-300 hover:text-emerald-200" href={ROADMAP_SOURCE}>
+                {ROADMAP_SOURCE}
               </a>
               .
             </p>
@@ -156,20 +109,20 @@ export default async function OpenPokerRoadmapPage() {
             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <Stat
                 label="Shipped 24h"
-                value={roadmap.totals.shipped_24h}
-                hint={`${roadmap.totals.shipped_7d} merged this week`}
+                value={roadmap.totals.shippedDay ?? UNKNOWN}
+                hint={`${roadmap.totals.shippedWeek ?? UNKNOWN} merged this week`}
               />
               <Stat
                 label="Awaiting review"
-                value={roadmap.totals.awaiting_review}
-                hint={`${roadmap.totals.drafts} drafts in progress`}
+                value={roadmap.totals.awaitingReview ?? UNKNOWN}
+                hint={`${roadmap.totals.drafts ?? UNKNOWN} drafts in progress`}
               />
               <Stat
                 label="Contributor queue"
-                value={roadmap.totals.pending_contributor_submissions}
+                value={roadmap.totals.submissions ?? UNKNOWN}
                 hint="plugin submissions pending"
               />
-              <Stat label="Updated" value={relative(roadmap.generated_at)} hint="Hermes daily routine" />
+              <Stat label="Updated" value={relative(roadmap.generatedAt)} hint="Hermes daily routine" />
             </div>
 
             <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_1fr]">
@@ -185,18 +138,12 @@ export default async function OpenPokerRoadmapPage() {
                   <ol className="mt-3 space-y-3">
                     {roadmap.focus.map((item) => (
                       <li key={item.label} className="rounded-lg border border-emerald-400/15 bg-emerald-400/4 p-3">
-                        {item.url ? (
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-block py-0.5 text-sm font-medium text-emerald-200 hover:text-emerald-100"
-                          >
-                            {item.label}
-                          </a>
-                        ) : (
-                          <span className="text-sm font-medium text-emerald-200">{item.label}</span>
-                        )}
+                        <FeedLink
+                          url={item.url}
+                          className="inline-block py-0.5 text-sm font-medium text-emerald-200 hover:text-emerald-100"
+                        >
+                          {item.label}
+                        </FeedLink>
                         <p className="mt-1 text-xs text-zinc-400">{item.detail}</p>
                       </li>
                     ))}
@@ -215,16 +162,16 @@ export default async function OpenPokerRoadmapPage() {
                     roadmap.awaiting.map((pr) => <PullRow key={pr.number} pr={pr} />)
                   )}
                 </ul>
-                {roadmap.pending_submissions.length > 0 && (
+                {roadmap.submissions.length > 0 && (
                   <div className="mt-4 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3">
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-300">
                       Contributor submissions
                     </p>
                     <ul className="mt-2 space-y-1 text-xs text-zinc-300">
-                      {roadmap.pending_submissions.slice(0, 5).map((submission) => (
-                        <li key={`${submission.plugin_id}-${submission.created_at}`}>
-                          {submission.plugin_id ?? "plugin"} · {submission.nick ?? "unknown"} ·{" "}
-                          {submission.created_at.slice(0, 10)}
+                      {roadmap.submissions.slice(0, 5).map((submission) => (
+                        <li key={`${submission.pluginId}-${submission.createdAt}`}>
+                          {submission.pluginId ?? "plugin"} · {submission.nick ?? "unknown"} ·{" "}
+                          {submission.createdAt.slice(0, 10)}
                         </li>
                       ))}
                     </ul>
@@ -238,11 +185,11 @@ export default async function OpenPokerRoadmapPage() {
                 <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                   Shipped this week
                 </h2>
-                <span className="text-xs text-zinc-400">{roadmap.totals.shipped_7d} merged</span>
+                <span className="text-xs text-zinc-400">{roadmap.totals.shippedWeek ?? UNKNOWN} merged</span>
               </div>
               <ul className="mt-2">
                 {roadmap.shipped.slice(0, 24).map((pr) => (
-                  <PullRow key={pr.number} pr={pr} shipped />
+                  <PullRow key={pr.number} pr={pr} isShipped />
                 ))}
               </ul>
             </section>

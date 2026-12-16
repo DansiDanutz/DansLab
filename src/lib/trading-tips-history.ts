@@ -1,3 +1,5 @@
+import { feedTimeout } from "./feed-timeout";
+
 export type SetupOutcomeStatus =
   | "TP2_HIT"
   | "TP1_HIT"
@@ -226,6 +228,7 @@ export async function fetchTradingTipsHistory(
         "user-agent": "DansLab-Trading-History",
       },
       next: { revalidate: 30 },
+      signal: feedTimeout(),
     } as RequestInit);
     if (res.ok) {
       const parsed = parseTradingHistoryPayload(await res.json());
@@ -244,6 +247,7 @@ export async function fetchTradingTipsHistory(
   try {
     const res = await fetchImpl(DANSLAB_HISTORY_RAW_URL, {
       cache: "no-store",
+      signal: feedTimeout(),
       headers: { "user-agent": "DansLab-Trading-History" },
     });
     if (res.ok) {

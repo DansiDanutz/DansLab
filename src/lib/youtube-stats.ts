@@ -1,6 +1,7 @@
 // Server-only: fetch live channel stats from the public YouTube page.
 // Falls back to null on any failure — callers keep the static KPI.
 import { YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
+import { feedTimeout } from "@/lib/feed-timeout";
 
 const REVALIDATE_SECONDS = 60 * 60 * 24; // daily
 
@@ -18,6 +19,7 @@ export async function getYoutubeStats(): Promise<YoutubeStats | null> {
         "User-Agent": "Mozilla/5.0 (compatible; DansLabBot/1.0)",
       },
       next: { revalidate: REVALIDATE_SECONDS },
+      signal: feedTimeout(),
     });
     if (!res.ok) return null;
     const html = await res.text();

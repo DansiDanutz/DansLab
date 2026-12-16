@@ -42,6 +42,8 @@ Run lint, build and test before pushing.
 | `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it |
 | `src/lib/videos.ts` | Hand-written YouTube episode list (newest first) and Skool links |
 | `src/lib/shiplog.ts`, `status.ts`, `spotlight.ts`, `youtube-*.ts` | Live data for `/shipped`, `/status` and the episode spotlight |
+| `src/lib/roadmap.ts` | Checks and reads the OpenPoker roadmap feed for `/OpenPoker-roadmap` |
+| `src/lib/feed-timeout.ts` | `feedTimeout()`: pass it as `signal` to every fetch of another server |
 | `src/lib/trading-tips-history.ts` | Reader for the trading-tips feed used by `/history` |
 | `src/lib/tasks/` | Model and Supabase store for the private `/tasks` page |
 | `src/lib/ggpoker-guide/` | JSON content for `/GGPokerAdmin` (Romanian) |

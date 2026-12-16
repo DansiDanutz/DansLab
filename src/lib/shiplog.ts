@@ -3,6 +3,8 @@
 // components or route handlers. Every failure is logged and turned into an "unavailable"
 // value the UI can render; nothing here throws into a page.
 
+import { feedTimeout } from "./feed-timeout";
+
 export const SHIP_OWNER = "DansiDanutz";
 // Every account whose public repos count as the lab's work: Dan's own, plus the OpenPoker4all
 // organisation that holds OpenPoker (the code behind OpenPlayers.live).
@@ -233,7 +235,7 @@ function headers(token: string | undefined): Record<string, string> {
 class GithubError extends Error {}
 
 async function getJson(fetchImpl: Fetcher, url: string, token: string | undefined): Promise<unknown> {
-  const response = await fetchImpl(url, { headers: headers(token), next: { revalidate: SHIP_REFRESH_SECONDS } });
+  const response = await fetchImpl(url, { headers: headers(token), next: { revalidate: SHIP_REFRESH_SECONDS }, signal: feedTimeout() });
   if (!response.ok) throw new GithubError(`GitHub ${response.status} for ${url.split("?")[0]}`);
   return response.json();
 }
@@ -273,6 +275,7 @@ async function fetchReleases(fetchImpl: Fetcher, repos: readonly string[], now: 
         const response = await fetchImpl(`${API_ROOT}/repos/${repo}/releases/latest`, {
           headers: headers(token),
           next: { revalidate: SHIP_REFRESH_SECONDS },
+          signal: feedTimeout(),
         });
         if (response.status === 404) return [];
         if (!response.ok) {

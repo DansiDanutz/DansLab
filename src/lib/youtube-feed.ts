@@ -1,3 +1,4 @@
+import { feedTimeout } from "./feed-timeout";
 import { YOUTUBE_CHANNEL_ID, type Video } from "./videos";
 
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
@@ -48,7 +49,7 @@ type FeedOptions = Readonly<{ fetchImpl?: FeedFetcher; retryDelayMs?: number }>;
 
 // YouTube answers 5xx for a moment now and then; one more try usually succeeds.
 async function readFeed(fetchImpl: FeedFetcher, retryDelayMs: number): Promise<Response> {
-  const request = () => fetchImpl(FEED_URL, { next: { revalidate: FEED_REFRESH_SECONDS } });
+  const request = () => fetchImpl(FEED_URL, { next: { revalidate: FEED_REFRESH_SECONDS }, signal: feedTimeout() });
   const response = await request();
   if (response.status < 500) return response;
   await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
