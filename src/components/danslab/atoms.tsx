@@ -12,6 +12,7 @@ import { AVATAR_PATHS } from "@/lib/danslab-data";
 export function useTicker(intervalMs = 1000) {
   const [t, setT] = useState(0);
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setT((x) => x + 1), intervalMs);
     return () => clearInterval(id);
   }, [intervalMs]);

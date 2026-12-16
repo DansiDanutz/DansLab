@@ -49,8 +49,8 @@ const SECURITY_HEADERS = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  // Keep titles and descriptions in <head> on dynamic pages too. Next streams them into <body>
-  // by default, where simple crawlers and link previews do not look.
+  // Keep titles and descriptions in <head> on dynamic pages, for every visitor. Next streams them
+  // into <body> by default, where simple crawlers and link previews do not look.
   htmlLimitedBots: /.*/,
   // Pin the file-tracing root to this directory so Next.js does not infer
   // it from the parent monorepo's pnpm-lock.yaml. Without this, dev/build
