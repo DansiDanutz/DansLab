@@ -76,3 +76,9 @@ test("only Vercel previews allow the Vercel toolbar", async () => {
 test("the server does not advertise its framework", async () => {
   assert.equal((await loadConfig()).poweredByHeader, false);
 });
+
+test("only font files are cached for good, because only their names change with the content", async () => {
+  const rules = await (await loadConfig()).headers();
+  const cached = rules.filter((rule) => rule.headers.some((header) => /immutable/.test(header.value)));
+  assert.deepEqual(cached.map((rule) => rule.source), ["/fonts/:file(.*\\.woff2)"]);
+});

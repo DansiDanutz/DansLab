@@ -46,6 +46,10 @@ const SECURITY_HEADERS = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// A changed font gets a new file name (see public/fonts/README.md), so browsers may keep the old
+// one for good instead of asking again on every visit.
+const FONT_HEADERS = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
@@ -57,7 +61,10 @@ const nextConfig = {
   // emit a workspace-root warning on every run.
   outputFileTracingRoot: __dirname,
   async headers() {
-    return [{ source: "/(.*)", headers: SECURITY_HEADERS }];
+    return [
+      { source: "/(.*)", headers: SECURITY_HEADERS },
+      { source: "/fonts/:file(.*\\.woff2)", headers: FONT_HEADERS },
+    ];
   },
 };
 

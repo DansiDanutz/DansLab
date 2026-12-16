@@ -43,6 +43,7 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The comment toolbar works on Vercel previews; production still blocks it
 - Every page downloads about 110 KB less: the background animation used a full-size portrait for a
   120px circle. Phones also get a smaller poster for the newest episode
+- Browsers keep the font files instead of asking for them again on every visit
 - The rotating homepage log stands still for visitors who ask for reduced motion
 - `/videos` shows a poster per episode and loads the YouTube player only when a visitor presses play
 - `/history` opens with the newest 12 tips and a "Show more" button; printing still prints them all
