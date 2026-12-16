@@ -2,8 +2,8 @@ import { ShippedView } from "@/components/danslab/ShipPulse";
 import { fetchShipLog } from "@/lib/shiplog";
 import { pageMetadata } from "@/lib/page-metadata";
 
-// Rebuilt at most once an hour, so new merges appear without a deploy.
-export const revalidate = 3600;
+// GitHub is read once an hour; the page is rebuilt more often so a failed read does not stick.
+export const revalidate = 300;
 
 export const metadata = pageMetadata({
   path: "/shipped",

@@ -5,8 +5,9 @@ import { heroFeed } from "@/lib/hero-feed";
 import { pageMetadata } from "@/lib/page-metadata";
 import { fetchShipLog } from "@/lib/shiplog";
 
-// Rebuilt at most once an hour, so the build log follows GitHub without a deploy.
-export const revalidate = 3600;
+// GitHub is read once an hour; the page is rebuilt more often so the ages in the build log stay
+// true and a failed read does not stick.
+export const revalidate = 300;
 
 export const metadata = pageMetadata({
   path: "/lab",
