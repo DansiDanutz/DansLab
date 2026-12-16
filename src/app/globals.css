@@ -1144,6 +1144,7 @@ html, body {
 }
 .lab-section-title em { font-style: italic; color: var(--dl-accent-hot); font-weight: 500; }
 .lab-section-sub { font-size: 14px; color: var(--ink-mute); line-height: 1.6; text-wrap: pretty; }
+.lab-section-sub a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* hero */
 .lab-hero { padding: 48px 0 32px; }
@@ -1236,7 +1237,7 @@ html, body {
 .lab-hero-card-dot.is-yellow { background: #d4a017; }
 .lab-hero-card-dot.is-green { background: #22c55e; }
 .lab-hero-card-body { padding: 14px 16px; font-family: var(--mono); font-size: 11.5px; line-height: 1.6; color: var(--ink-dim); min-height: 280px; }
-.lab-hero-card-line { display: grid; grid-template-columns: 44px 14px 110px 1fr; gap: 6px; padding: 1px 0; transition: opacity .35s; }
+.lab-hero-card-line { display: grid; grid-template-columns: 32px 14px 62px minmax(0, 1fr); gap: 6px; padding: 3px 0; overflow-wrap: anywhere; }
 .lab-hero-card-line-time { color: var(--ink-faint); }
 .lab-hero-card-line-mark { color: var(--dl-accent-hot); text-align: center; }
 .lab-hero-card-blink { color: var(--dl-accent-hot); margin-top: 10px; font-family: var(--mono); font-size: 11.5px; }
@@ -1370,9 +1371,10 @@ html, body {
 /* instruments */
 .lab-instruments {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
+@media (min-width: 900px) { .lab-instruments { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .lab-inst {
   padding: 16px;
   background: var(--bg-2);
@@ -1382,8 +1384,6 @@ html, body {
 .lab-inst-label { font-family: var(--mono); font-size: 10px; color: var(--ink-mute); letter-spacing: 0.16em; margin-bottom: 8px; }
 .lab-inst-value { font-family: var(--serif); font-size: 32px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
 .lab-inst-unit { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--dl-accent-hot); margin-left: 4px; }
-.lab-inst-spark { margin-top: 14px; height: 36px; }
-.lab-inst-spark svg { width: 100%; height: 100%; }
 
 /* team */
 .lab-team-founder { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; margin-bottom: 32px; }
