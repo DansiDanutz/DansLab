@@ -53,10 +53,10 @@ export function EcoNode({ agent, at, state, onSelect, onHover }: {
       onMouseLeave={() => onHover(null)}
       onFocus={() => onHover(agent.id)}
       onBlur={() => onHover(null)}
-      aria-label={`${agent.name}, ${agent.role}`}
     >
       <span
         className="eco-node-disc"
+        aria-hidden="true"
         style={{
           width: size, height: size,
           boxShadow: lit ? `0 0 0 3px ${agent.color}33, 0 0 22px ${agent.color}88` : undefined,

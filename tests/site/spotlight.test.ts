@@ -76,7 +76,7 @@ test("the spotlight renders the newest episode, its actions and the next three",
   assert.match(html, /Latest episode · 2 Dec 2026 · 8:38/);
   assert.match(html, /The Boy Who Lied<em class="spot-kicker">Animated AI Short Film<\/em>/);
   assert.match(html, /A fixture summary for the spotlight\./);
-  assert.match(html, /aria-label="Play The Boy Who Lied \| Animated AI Short Film"/);
+  assert.match(html, /aria-label="Play episode: The Boy Who Lied \| Animated AI Short Film"/);
   assert.match(html, /https:\/\/i\.ytimg\.com\/vi\/newest00001\/maxresdefault\.jpg/);
   assert.doesNotMatch(html, /fetchpriority/i, "below the fold on the homepage, so it must not compete with the hero");
   assert.match(html, /href="https:\/\/www\.youtube\.com\/watch\?v=newest00001"[^>]*>Watch now/);

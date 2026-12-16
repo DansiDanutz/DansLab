@@ -62,7 +62,7 @@ export function EpisodePlayer({ id, title, size = "feature", priority = false }:
 
   return (
     <div className="spot-frame">
-      <button type="button" className="spot-poster" onClick={() => setPlaying(true)} aria-label={`Play ${title}`}>
+      <button type="button" className="spot-poster" onClick={() => setPlaying(true)} aria-label={`Play episode: ${title}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- remote YouTube poster with a client-side fallback */}
         <img
           ref={imgRef}

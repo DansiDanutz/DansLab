@@ -71,7 +71,7 @@ test("a long description is cut at a sentence", () => {
 
 test("a card shows a poster to play, date, summary and the YouTube and Skool links", () => {
   const html = renderCard(SAMPLE);
-  assert.match(html, /<button[^>]*aria-label="Play The Sample"/);
+  assert.match(html, /<button[^>]*aria-label="Play episode: The Sample"/);
   assert.match(html, /<img[^>]*src="https:\/\/i\.ytimg\.com\/vi\/abc123DEF45\/sddefault\.jpg"/);
   assert.match(html, /<img[^>]*loading="lazy"/);
   assert.match(html, /1 Dec 2026/);
