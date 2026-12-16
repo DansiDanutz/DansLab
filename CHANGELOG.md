@@ -53,7 +53,7 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 - `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
 - Counters no longer start at 0 without JavaScript or with reduced motion
-- The test suite passes on Node 22.15 and later (three ship log tests failed there)
+- Three ship log tests no longer fail on Node 22.18 (they passed on the newer 22.x that CI uses)
 
 ## Site rebuild — 2026-05-21 to 2026-12-14
 
