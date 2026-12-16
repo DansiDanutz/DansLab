@@ -1,3 +1,4 @@
+import { GUIDE_CHAPTERS } from "../../src/lib/ggpoker-guide/data";
 import { SITE_PAGES } from "../../src/lib/site-nav";
 import { expect, test, violationsOf } from "./fixtures";
 
@@ -15,6 +16,22 @@ for (const { href } of SITE_PAGES) {
     expect(await violationsOf(page)).toEqual([]);
   });
 }
+
+test("the showcase page outside the app is accessible too", async ({ page }) => {
+  await page.goto("/showcase.html");
+  expect(await violationsOf(page)).toEqual([]);
+});
+
+test("every chapter of the poker guide is accessible, sources opened", async ({ page }) => {
+  test.slow();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const { id } of GUIDE_CHAPTERS) {
+    await page.goto(`/GGPokerAdmin#${id}`);
+    await expect(page.locator(`#gg-chapter-${id}`)).toBeVisible();
+    await page.evaluate(() => document.querySelectorAll("details").forEach((details) => details.setAttribute("open", "")));
+    expect(await violationsOf(page), id).toEqual([]);
+  }
+});
 
 test("an unknown address shows the 404 page", async ({ page, problems }) => {
   const response = await page.goto("/no-such-page");

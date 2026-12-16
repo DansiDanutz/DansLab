@@ -69,6 +69,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
 - `/OpenPoker-roadmap` failed to hydrate on about one in eight first loads after a server start; it
   is now rebuilt every five minutes instead of on each visit
+- White text on the main buttons stays readable while the mouse is over them
+- `/showcase.html` works with screen readers: page landmark, headings in order, a real roster table
+  and a build log that the keyboard can scroll
 - Voice control: episode posters and the `/ecosystem` map answer to the words shown on them
 - Counters no longer start at 0 without JavaScript or with reduced motion
 - Three ship log tests no longer fail on Node 22.18 (they passed on the newer 22.x that CI uses)

@@ -38,6 +38,13 @@ test("every grey used for text is readable on every page background", () => {
   }
 });
 
+test("white button text stays readable, also while the mouse is over the button", () => {
+  for (const background of ["dl-accent", "dl-accent-hover"]) {
+    const ratio = contrast("#ffffff", token(background));
+    assert.ok(ratio >= MIN_TEXT_CONTRAST, `white on --${background} is ${ratio.toFixed(2)}:1`);
+  }
+});
+
 test("the greys keep their order, so muted text still looks quieter", () => {
   const levels = ["ink", "ink-dim", "ink-mute", "ink-faint"].map((name) => luminance(token(name)));
   assert.deepEqual(levels, [...levels].sort((a, b) => b - a));

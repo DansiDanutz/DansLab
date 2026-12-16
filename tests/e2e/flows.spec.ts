@@ -74,6 +74,19 @@ test("an agent card opens its details, keeps the focus there and gives it back",
   await expect(dialog).toHaveCount(0);
 });
 
+test("an agent on the ecosystem map shows who it works with", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/ecosystem");
+  await page.locator(".eco-node", { hasText: "Doctor" }).click();
+  const details = page.locator(".eco-agent");
+  await expect(details).toContainText("DansLabDoctor");
+  await expect(details).toContainText("Spend + revenue");
+  expect(await violationsOf(page)).toEqual([]);
+
+  await details.getByRole("button", { name: "Close agent details" }).click();
+  await expect(details).toHaveCount(0);
+});
+
 test("a contact topic fills in the message", async ({ page }) => {
   await page.goto("/contact");
   const topic = page.locator(".contact-intent").nth(1);

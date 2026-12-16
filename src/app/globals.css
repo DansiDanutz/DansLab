@@ -132,6 +132,7 @@
 
   --dl-accent:        #c0392b;
   --dl-accent-hot:    #e74c3c;
+  --dl-accent-hover:  #d04332; /* buttons with white text; accent-hot is too light for that */
   --dl-accent-soft:   rgba(192,57,43,0.10);
   --dl-accent-softer: rgba(192,57,43,0.04);
   --dl-accent-line:   rgba(192,57,43,0.18);
@@ -275,7 +276,7 @@ html, body {
   box-shadow: 0 0 18px var(--dl-accent-glow);
   transition: all .15s;
 }
-.dl-nav-cta:hover { background: var(--dl-accent-hot); box-shadow: 0 0 26px var(--dl-accent-glow); }
+.dl-nav-cta:hover { background: var(--dl-accent-hover); box-shadow: 0 0 26px var(--dl-accent-glow); }
 .dl-nav-actions { display: flex; align-items: center; gap: 8px; }
 .dl-nav-toggle {
   display: none; align-items: center; justify-content: center;
@@ -373,7 +374,7 @@ html, body {
   text-decoration: none;
   transition: all .18s;
 }
-.dl-btn-primary:hover { background: var(--dl-accent-hot); box-shadow: 0 0 36px rgba(231,76,60,0.5); transform: translateY(-1px); }
+.dl-btn-primary:hover { background: var(--dl-accent-hover); box-shadow: 0 0 36px rgba(231,76,60,0.5); transform: translateY(-1px); }
 .dl-btn-sm { padding: 9px 14px; font-size: 12px; }
 .dl-btn-arrow { transition: transform .18s; }
 .dl-btn-primary:hover .dl-btn-arrow { transform: translateX(3px); }
@@ -1198,7 +1199,7 @@ html, body {
   color: #fff;
   box-shadow: 0 0 20px var(--dl-accent-glow);
 }
-.lab-btn-primary:hover { background: var(--dl-accent-hot); transform: translateY(-1px); }
+.lab-btn-primary:hover { background: var(--dl-accent-hover); transform: translateY(-1px); }
 .lab-btn-ghost {
   background: transparent;
   color: var(--ink-dim);

@@ -217,7 +217,7 @@
 .gg-guide .gg-flow-stages button { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 9px; align-items: center; color: #b8a18a; background: #17110e; border: 1px solid #d8b77b25; border-radius: 5px; padding: 22px 7px 12px; font-size: 10px; }
 .gg-guide .gg-flow-stages button.is-active { color: #ecd2a7; border-color: #d8b77b88; background: #d8b77b14; }
 .gg-guide .gg-flow-stages button:hover { border-color: #d8b77b66; }
-.gg-guide .gg-flow-index { position: absolute; top: 5px; left: 7px; color: #8d7054; font: 8px var(--mono), monospace; }
+.gg-guide .gg-flow-index { position: absolute; top: 5px; left: 7px; color: #a88a6b; font: 8px var(--mono), monospace; }
 .gg-guide .gg-flow-detail { padding: 18px; border: 1px solid #d8b77b2c; background: #120e0c; border-radius: 5px; }
 .gg-guide .gg-flow-detail h4 { font-size: 14px; color: #e6d1b1; margin: 8px 0; font-weight: 500; }
 .gg-guide .gg-flow-detail > p { font-size: 12px; line-height: 1.8; margin: 0; color: #b7a28b; }

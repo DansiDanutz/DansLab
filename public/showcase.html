@@ -129,7 +129,7 @@
     color: var(--muted);
     overflow-x: auto;
   }
-  .nightlog .t { color: #71717a; }
+  .nightlog .t { color: #8e8e97; }
   .nightlog .ok { color: #79c98f; }
   .nightlog .hi { color: var(--paper); }
   .nightlog .am { color: var(--amber); }
@@ -192,7 +192,7 @@
   @media (max-width: 480px) { .roster-row { grid-template-columns: 1fr; gap: 2px; } }
 
   .fleet-notes { display: flex; flex-direction: column; gap: 26px; }
-  .fleet-note h4 { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; margin: 0 0 6px; }
+  .fleet-note h3 { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; margin: 0 0 6px; }
   .fleet-note p { color: var(--muted); margin: 0; font-size: 0.95rem; }
   .fleet-note p b { color: var(--paper); }
 
@@ -200,7 +200,7 @@
   .method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
   @media (max-width: 720px) { .method-grid { grid-template-columns: 1fr; } }
   .rule { background: var(--ink-1); padding: 26px 26px 28px; }
-  .rule h4 { font-family: var(--serif); font-weight: 400; font-size: 1.22rem; margin: 12px 0 8px; }
+  .rule h3 { font-family: var(--serif); font-weight: 400; font-size: 1.22rem; margin: 12px 0 8px; }
   .rule p { color: var(--muted); font-size: 0.95rem; margin: 0; max-width: 52ch; }
   .rule .eyebrow { color: var(--cyan); }
 
@@ -222,7 +222,7 @@
   .btn:hover { text-decoration: none; background: var(--amber-dim); }
   .btn.primary:hover { background: #f1c40f; }
 
-  footer { padding: 26px 0 40px; font-family: var(--mono); font-size: 11.5px; color: #71717a; letter-spacing: 0.08em; }
+  footer { padding: 26px 0 40px; font-family: var(--mono); font-size: 11.5px; color: #8e8e97; letter-spacing: 0.08em; }
 </style>
 </head>
 <body>
@@ -245,7 +245,8 @@
   </div>
 </header>
 
-<div class="stats" aria-label="Lab statistics">
+<main>
+<div class="stats">
   <div class="wrap">
     <div class="stat"><b>8</b><span>AI harnesses</span></div>
     <div class="stat"><b>5</b><span>Machines in fleet</span></div>
@@ -262,9 +263,9 @@
       <p class="eyebrow quiet">Exhibit A — a real night at the lab</p>
       <h2 id="nightlog-h">Eleven pull requests merged.<br>The human was asleep for all of them.</h2>
     </div>
-    <div class="nightlog" role="img" aria-label="Overnight build log: eleven pull requests merged autonomously into the Reality game">
+    <div class="nightlog">
       <div class="nightlog-bar"><i class="a"></i><i class="b"></i><i class="c"></i>&nbsp; danslab — overnight run · Reality (life-sim on a 3D Earth)</div>
-      <pre>
+      <pre tabindex="0" role="group" aria-label="Overnight build log: eleven pull requests merged autonomously into the Reality game">
 <span class="t">02:14</span>  <span class="ok">✓ merged</span>  feat(street): dynamic light budget + additive glow fallback
 <span class="t">02:51</span>  <span class="ok">✓ merged</span>  feat(street): ambient NPC pedestrians — one InstancedMesh
 <span class="t">03:22</span>  <span class="ok">✓ merged</span>  feat(audio): jump landing thud + live sound-setting reads
@@ -404,30 +405,30 @@
     <div class="fleet-grid">
       <div class="roster" role="table" aria-label="AI harness roster">
         <div class="roster-row head" role="row"><b role="columnheader">Harness</b><span role="columnheader">Role in the fleet</span></div>
-        <div class="roster-row" role="row"><b>claude·fable-5</b><span>Lead engineer &amp; reviewer — deepest reasoning on staff</span></div>
-        <div class="roster-row" role="row"><b>hermes</b><span>Strategic brain — plans the fleet's day, audits its own work</span></div>
-        <div class="roster-row" role="row"><b>paperclip</b><span>Control plane — tasks, governance, who's doing what</span></div>
-        <div class="roster-row" role="row"><b>codex</b><span>Parallel build lane — grinds through the feature backlog</span></div>
-        <div class="roster-row" role="row"><b>zcode·glm-5.2</b><span>Overnight shift — trained to the lab's operating standard</span></div>
-        <div class="roster-row" role="row"><b>openclaw fleet</b><span>Four droplets — dexter, memo, sienna, nano — always on</span></div>
-        <div class="roster-row" role="row"><b>kimi + opencode</b><span>Specialist lanes for research and utility work</span></div>
-        <div class="roster-row" role="row"><b>nanoclaw</b><span>Zero-dependency REPL the lab built for itself</span></div>
+        <div class="roster-row" role="row"><b role="cell">claude·fable-5</b><span role="cell">Lead engineer &amp; reviewer — deepest reasoning on staff</span></div>
+        <div class="roster-row" role="row"><b role="cell">hermes</b><span role="cell">Strategic brain — plans the fleet's day, audits its own work</span></div>
+        <div class="roster-row" role="row"><b role="cell">paperclip</b><span role="cell">Control plane — tasks, governance, who's doing what</span></div>
+        <div class="roster-row" role="row"><b role="cell">codex</b><span role="cell">Parallel build lane — grinds through the feature backlog</span></div>
+        <div class="roster-row" role="row"><b role="cell">zcode·glm-5.2</b><span role="cell">Overnight shift — trained to the lab's operating standard</span></div>
+        <div class="roster-row" role="row"><b role="cell">openclaw fleet</b><span role="cell">Four droplets — dexter, memo, sienna, nano — always on</span></div>
+        <div class="roster-row" role="row"><b role="cell">kimi + opencode</b><span role="cell">Specialist lanes for research and utility work</span></div>
+        <div class="roster-row" role="row"><b role="cell">nanoclaw</b><span role="cell">Zero-dependency REPL the lab built for itself</span></div>
       </div>
       <div class="fleet-notes">
         <div class="fleet-note">
-          <h4>One operating contract</h4>
+          <h3>One operating contract</h3>
           <p>Every harness — regardless of which company's model powers it — is trained to the same standard:
           <b>think before acting, verify before claiming, lead with the outcome.</b> The contract ships as
           skills installed into each harness, so a GLM-powered agent works the way the lab's best agent works.</p>
         </div>
         <div class="fleet-note">
-          <h4>Lanes, not chaos</h4>
+          <h3>Lanes, not chaos</h3>
           <p>One checkout per agent. Protected main branches. Claim the issue before touching code.
           The rules exist because the lab learned them the hard way — and wrote them down so no agent
           learns them twice.</p>
         </div>
         <div class="fleet-note">
-          <h4>Self-healing by morning</h4>
+          <h3>Self-healing by morning</h3>
           <p>Daily fleet health checks at 7am, a CEO brief compiled by the agents about the agents,
           and error guards that wake the right harness when something drifts overnight.</p>
         </div>
@@ -446,22 +447,22 @@
     <div class="method-grid">
       <div class="rule">
         <p class="eyebrow">RULE 01</p>
-        <h4>Design is decided before code exists</h4>
+        <h3>Design is decided before code exists</h3>
         <p>Features start as written RFCs — formulas, invariants, open questions. The human amends and signs off. Only then does any agent write a line.</p>
       </div>
       <div class="rule">
         <p class="eyebrow">RULE 02</p>
-        <h4>Green gates or it didn't happen</h4>
+        <h3>Green gates or it didn't happen</h3>
         <p>"Done" means the test suite output is pasted in the report. Claims without command output are treated as unverified — by policy.</p>
       </div>
       <div class="rule">
         <p class="eyebrow">RULE 03</p>
-        <h4>The night crew gets audited</h4>
+        <h3>The night crew gets audited</h3>
         <p>Everything merged autonomously faces a second, adversarial review the next day. Defects found become fixes and new tests — the same day.</p>
       </div>
       <div class="rule">
         <p class="eyebrow">RULE 04</p>
-        <h4>Every lesson becomes a rule</h4>
+        <h3>Every lesson becomes a rule</h3>
         <p>Incidents turn into written operating rules; repeated workflows turn into graded, reusable skills. The lab compounds — it doesn't just run.</p>
       </div>
     </div>
@@ -482,6 +483,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">DANSLAB · MAC STUDIO · EST. IN THE TERMINAL · ALL LOG TIMES REAL</div>

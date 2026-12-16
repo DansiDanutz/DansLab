@@ -104,7 +104,7 @@
   box-shadow: 0 0 22px rgba(192, 57, 43, 0.35);
 }
 .th-btn-primary:hover:not(:disabled) {
-  background: var(--dl-accent-hot);
+  background: var(--dl-accent-hover);
 }
 
 .th-spin {
