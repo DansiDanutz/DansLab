@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 
+import { feedTimeout } from "../../src/lib/feed-timeout";
 import { fetchShipLog } from "../../src/lib/shiplog";
 import { fetchTradingTipsHistory } from "../../src/lib/trading-tips-history";
 import { fetchChannelVideos } from "../../src/lib/youtube-feed";
@@ -13,6 +14,14 @@ const realError = console.error;
 afterEach(() => {
   globalThis.fetch = realFetch;
   console.error = realError;
+  requested.length = 0;
+});
+
+test("the limit ends a request that is never answered", async () => {
+  const signal = feedTimeout(5);
+  assert.equal(signal.aborted, false);
+  await new Promise((resolve) => setTimeout(resolve, 60));
+  assert.equal(signal.reason?.name, "TimeoutError");
 });
 
 const requested: string[] = [];

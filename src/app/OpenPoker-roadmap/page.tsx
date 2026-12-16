@@ -42,7 +42,7 @@ function FeedLink({ url, className, children }: { url: string | null; className:
 
 function pullAge(pr: RoadmapPull, isShipped: boolean): string {
   if (isShipped && pr.mergedAt) return relative(pr.mergedAt);
-  return pr.isDraft ? "draft" : `${pr.ageDays}d open`;
+  return pr.isDraft ? "draft" : `${pr.ageDays ?? UNKNOWN}d open`;
 }
 
 function PullRow({ pr, isShipped = false }: { pr: RoadmapPull; isShipped?: boolean }) {

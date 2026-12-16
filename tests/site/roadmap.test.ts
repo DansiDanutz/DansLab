@@ -44,13 +44,13 @@ test("broken entries are dropped and missing numbers are shown as unknown, not a
     ...feed,
     totals: { shipped_7d: "many" },
     shipped: [null, { title: "no number" }, pull],
-    awaiting: "none",
+    awaiting: [{ ...pull, title: "Age not given" }],
     pending_submissions: [{ plugin_id: 4 }],
     focus: undefined,
     errors: undefined,
   });
   assert.ok(html.includes("Unify club websites"));
-  assert.ok(html.includes("No open pull requests."));
+  assert.ok(html.includes("–d open"), "an age the feed did not give");
   assert.ok(html.includes("– merged this week"));
   assert.ok(!html.includes("no number"));
 });

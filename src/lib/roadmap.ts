@@ -13,7 +13,7 @@ export type RoadmapPull = Readonly<{
   author: string;
   url: string | null;
   mergedAt: string | null;
-  ageDays: number;
+  ageDays: number | null;
   isDraft: boolean;
 }>;
 export type RoadmapSubmission = Readonly<{ pluginId: string | null; nick: string | null; createdAt: string }>;
@@ -60,7 +60,7 @@ function parsePull(entry: Fields): RoadmapPull | null {
     author: textOrNull(entry.author) ?? "",
     url: httpsOrNull(entry.url),
     mergedAt: dateOrNull(entry.merged_at),
-    ageDays: numberOrNull(entry.age_days) ?? 0,
+    ageDays: numberOrNull(entry.age_days),
     isDraft: entry.draft === true,
   };
 }
