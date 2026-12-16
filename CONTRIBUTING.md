@@ -42,8 +42,7 @@ npm test
 
 ## Security
 
-Found a vulnerability? **Do not open a public issue.** Reach Dan through
-https://danslab.vercel.app/contact instead.
+Found a vulnerability? **Do not open a public issue.** [SECURITY.md](SECURITY.md) says how to report it.
 
 ## Adding a new env var
 
