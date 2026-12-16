@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
 });
 
 // ────────────────────────────────────────────
-// Data — from seme-data.jsx
+// Data. The dialog below is an example, written for this page.
 // ────────────────────────────────────────────
 const SEMECLAW = {
   name: "SemeClaw",
@@ -259,7 +259,7 @@ export default function SemeClawPage() {
       </section>
 
       <section className="seme-section">
-        <SectionLabel n={3} title="A REAL DIALOG · TASK_2A81F" />
+        <SectionLabel n={3} title="AN EXAMPLE DIALOG · TASK_2A81F" />
         <h2 className="dl-h2" style={{ marginBottom: 24 }}>
           One task, six lines, three turns, one decision <span className="dl-h2-dim">— end to end.</span>
         </h2>

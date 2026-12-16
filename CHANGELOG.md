@@ -79,6 +79,7 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A roadmap feed with an unexpected shape shows "not published yet" instead of failing the page and,
   because the page is rendered during the build, every deploy. Its links are used only when https
 - Every live feed has an 8 second limit. A server that never answered kept `/history` waiting without end
+- The dialog on `/semeclaw` is labelled as an example
 - White text on the main buttons stays readable while the mouse is over them
 - `/showcase.html` works with screen readers: page landmark, headings in order, a real roster table
   and a build log that the keyboard can scroll
