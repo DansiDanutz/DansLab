@@ -18,9 +18,9 @@ export const CONN_TYPES: Record<ConnType, { color: string; label: string; dash: 
 };
 
 export const EXTRA_AGENTS: EcoAgent[] = [
-  { id: "dan",         name: "Dan",        role: "Human Boss",    type: "main",    color: "#f8fafc", initials: "DN", status: "online", desc: "Founder. Reads the 07:00 CEO Brief, talks to David, sets the priorities and approves every paid or risky move." },
-  { id: "mac-studio",  name: "Mac Studio", role: "Central Hub",   type: "infra",   color: "#a1a1aa", initials: "MS", status: "online", desc: "Dan's Mac Studio in Cluj: runs David, Hermes, Codex and Claude Code, and watches the two Frankfurt droplets over the tailnet." },
-  { id: "telegram",    name: "Telegram",   role: "Primary Comms", type: "channel", color: "#0ea5e9", initials: "TG", status: "online", desc: "Primary human-agent channel: the 07:00 CEO Brief, the 22:00 closure report and Dan's direct line to David." },
+  { id: "dan",         name: "Dan",        role: "Human Boss",    type: "main",    color: "#f8fafc", initials: "DN", desc: "Founder. Reads the 07:00 CEO Brief, talks to David, sets the priorities and approves every paid or risky move." },
+  { id: "mac-studio",  name: "Mac Studio", role: "Central Hub",   type: "infra",   color: "#a1a1aa", initials: "MS", desc: "Dan's Mac Studio in Cluj: runs David, Hermes, Codex and Claude Code, and watches the two Frankfurt droplets over the tailnet." },
+  { id: "telegram",    name: "Telegram",   role: "Primary Comms", type: "channel", color: "#0ea5e9", initials: "TG", desc: "Primary human-agent channel: the 07:00 CEO Brief, the 22:00 closure report and Dan's direct line to David." },
 ];
 
 export const ALL_AGENTS: EcoAgent[] = [...(AGENTS as EcoAgent[]), ...EXTRA_AGENTS];

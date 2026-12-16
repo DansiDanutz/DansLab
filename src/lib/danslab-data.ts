@@ -1,7 +1,6 @@
 // DansLab — canonical agent + product data
 // Ported from design-system data.jsx
 
-export type AgentStatus = "online" | "busy" | "trading" | "thinking" | "idle" | "off";
 export type AgentType = "main" | "support" | "slack";
 
 export type Agent = {
@@ -11,7 +10,6 @@ export type Agent = {
   type: AgentType;
   color: string;
   initials: string;
-  status: AgentStatus;
   desc: string;
   project?: string;
   product?: string;
@@ -38,43 +36,43 @@ export type Stat = {
 
 export const AGENTS: Agent[] = [
   // MAIN AGENTS — two droplets + the Mac Studio
-  { id: "dexter", name: "Dexter", role: "Senior Developer", type: "main", color: "#3b82f6", initials: "DX", project: "nervix.ai", product: "Nervix", droplet: "46.101.•.•", status: "online",
+  { id: "dexter", name: "Dexter", role: "Senior Developer", type: "main", color: "#3b82f6", initials: "DX", project: "nervix.ai", product: "Nervix", droplet: "46.101.•.•",
     desc: "Senior dev on the Dexter droplet. Owns the NERVIX backend, CrawdBot and DevOps. Target: 10 verified closures a day." },
-  { id: "david", name: "David", role: "Fleet Orchestrator", type: "main", color: "#22c55e", initials: "DV", project: "nervix.ai", product: "Nervix", droplet: "Mac Studio", model: "OmniRoute → GPT-5.4", status: "online",
+  { id: "david", name: "David", role: "Fleet Orchestrator", type: "main", color: "#22c55e", initials: "DV", project: "nervix.ai", product: "Nervix", droplet: "Mac Studio", model: "OmniRoute → GPT-5.4",
     desc: "Mac Studio orchestrator. Assigns the work, verifies the evidence, closes or escalates, hand-in-hand with Hermes. Bridges Supabase, Vercel and GitHub." },
-  { id: "nano", name: "Nano", role: "Agent Creator", type: "main", color: "#a855f7", initials: "NN", project: "nervix.ai", product: "Nervix", droplet: "157.230.•.•", status: "online",
+  { id: "nano", name: "Nano", role: "Agent Creator", type: "main", color: "#a855f7", initials: "NN", project: "nervix.ai", product: "Nervix", droplet: "157.230.•.•",
     desc: "NERVIX agent supply: enrollment, nervix-cli and onboarding. Target: 10 verified closures a day." },
 
   // HERMES — the brain
-  { id: "hermes", name: "Hermes", role: "The Brain", type: "main", color: "#d4a017", initials: "HM", project: "danslab", product: "Hermes", droplet: "Mac Studio", model: "Z.AI GLM-5.4", status: "thinking",
+  { id: "hermes", name: "Hermes", role: "The Brain", type: "main", color: "#d4a017", initials: "HM", project: "danslab", product: "Hermes", droplet: "Mac Studio", model: "Z.AI GLM-5.4",
     desc: "The brain of DansLab. Scopes every droplet's day at 06:30, runs the Sunday strategy review, and replaced OpenClaw on the droplets in October." },
 
   // MAC STUDIO SUPPORT AGENTS
-  { id: "doctor", name: "DansLabDoctor", role: "System Fixer", type: "support", color: "#ef4444", initials: "DR", status: "online",
+  { id: "doctor", name: "DansLabDoctor", role: "System Fixer", type: "support", color: "#ef4444", initials: "DR",
     desc: "Owns the 15-minute watchdog and auto-repair. Restarts what fails, pages Dan only when repair can't fix it, and sends the 07:00 CEO Brief." },
-  { id: "finance", name: "DansLabFinance", role: "Finance", type: "support", color: "#84cc16", initials: "FI", status: "online",
+  { id: "finance", name: "DansLabFinance", role: "Finance", type: "support", color: "#84cc16", initials: "FI",
     desc: "Tracks cost and revenue. Puts the daily spend and revenue line in the CEO Brief." },
-  { id: "monitor", name: "DansLabMonitor", role: "System Monitor", type: "support", color: "#eab308", initials: "MO", status: "online",
+  { id: "monitor", name: "DansLabMonitor", role: "System Monitor", type: "support", color: "#eab308", initials: "MO",
     desc: "Fleet health from the Mac Studio. Tailnet audit every 15 minutes across Dexter, Nano and Hermes." },
-  { id: "model", name: "DansLabModel", role: "LLM Optimizer", type: "support", color: "#f472b6", initials: "ML", status: "online",
+  { id: "model", name: "DansLabModel", role: "LLM Optimizer", type: "support", color: "#f472b6", initials: "ML",
     desc: "Runs the daily model-routing loop: probes every provider adapter and keeps the free-first routing policy current." },
-  { id: "vercel", name: "DansLabVercel", role: "Deployments", type: "support", color: "#f5f5f5", initials: "VC", status: "online",
+  { id: "vercel", name: "DansLabVercel", role: "Deployments", type: "support", color: "#f5f5f5", initials: "VC",
     desc: "Vercel deployments across the lab's sites, from DansLab to the live JEV dashboard." },
-  { id: "github", name: "DansLabGithub", role: "Code Org", type: "support", color: "#c084fc", initials: "GH", status: "online",
+  { id: "github", name: "DansLabGithub", role: "Code Org", type: "support", color: "#c084fc", initials: "GH",
     desc: "150+ active repos under DansiDanutz. Hundreds of PRs merged a month across NervixPay, Nervix World, OpenPlayers and SemeOS." },
-  { id: "pope", name: "ThePopeBot", role: "Async Worker", type: "support", color: "#fb923c", initials: "PP", status: "busy",
+  { id: "pope", name: "ThePopeBot", role: "Async Worker", type: "support", color: "#fb923c", initials: "PP",
     desc: "CI/CD and PR automation." },
-  { id: "autoforge", name: "DansLabAutoForge", role: "Auto Coder", type: "support", color: "#38bdf8", initials: "AF", status: "idle",
+  { id: "autoforge", name: "DansLabAutoForge", role: "Auto Coder", type: "support", color: "#38bdf8", initials: "AF",
     desc: "Autonomous coding agent, run on demand." },
-  { id: "gsd", name: "DansLabGSD", role: "GSD Framework", type: "support", color: "#4ade80", initials: "GS", status: "online",
+  { id: "gsd", name: "DansLabGSD", role: "GSD Framework", type: "support", color: "#4ade80", initials: "GS",
     desc: "Sprint and task tracking. Breaks the day into issues small enough to close." },
-  { id: "vector", name: "DansLabVector", role: "Vector Memory", type: "support", color: "#818cf8", initials: "VE", status: "online",
+  { id: "vector", name: "DansLabVector", role: "Vector Memory", type: "support", color: "#818cf8", initials: "VE",
     desc: "Curates agent memory twice a week so every agent wakes with the team's context." },
-  { id: "ssh", name: "DansLabSSH", role: "Connections", type: "support", color: "#06b6d4", initials: "SH", status: "online",
+  { id: "ssh", name: "DansLabSSH", role: "Connections", type: "support", color: "#06b6d4", initials: "SH",
     desc: "Tailscale SSH from the Mac Studio to the Dexter and Nano droplets." },
-  { id: "grokbot", name: "GrokBot", role: "Research Reviewer", type: "support", color: "#e5e7eb", initials: "GB", status: "online",
+  { id: "grokbot", name: "GrokBot", role: "Research Reviewer", type: "support", color: "#e5e7eb", initials: "GB",
     desc: "Grok-powered researcher for Fake / Real. Looks for extra sources on recent scans and sends them back through GitHub, where a second model checks each claim before it is shown." },
-  { id: "supabase", name: "DansLabSupabase", role: "Database", type: "support", color: "#34d399", initials: "SB", status: "online",
+  { id: "supabase", name: "DansLabSupabase", role: "Database", type: "support", color: "#34d399", initials: "SB",
     desc: "Database operations across the lab's Supabase projects." },
 ];
 

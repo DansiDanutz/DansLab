@@ -326,6 +326,11 @@ html, body {
   margin-bottom: 32px;
   letter-spacing: 0.04em;
 }
+.dl-live-dot {
+  width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0;
+  background: #d4a017; box-shadow: 0 0 8px rgba(212, 160, 23, 0.6);
+  animation: dl-pulse 2.4s ease-in-out infinite;
+}
 .dl-live-label { color: var(--dl-accent-hot); font-weight: 700; letter-spacing: 0.12em; }
 .dl-live-sep   { color: var(--ink-faint); }
 .dl-live-msg   { animation: dl-fadein .4s ease-out; color: var(--ink); }
@@ -1074,7 +1079,6 @@ html, body {
   border: 1px solid var(--dl-accent-line); border-radius: 999px;
   font-family: var(--mono); font-size: 10.5px; color: var(--ink-dim); letter-spacing: 0.04em;
 }
-.eco-chip-dot { width: 6px; height: 6px; border-radius: 999px; }
 .eco-agent-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-dim); }
 .eco-panel-block-title {
   font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;

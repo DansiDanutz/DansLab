@@ -4,7 +4,9 @@ import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { CONNECTIONS, connectionsOf } from "../../src/app/ecosystem/data";
+import { AgentCard } from "../../src/app/ecosystem/components";
+import { ALL_AGENTS, CONNECTIONS, connectionsOf } from "../../src/app/ecosystem/data";
+import { AgentGrid } from "../../src/components/danslab/AgentGrid";
 import { Drawer } from "../../src/components/danslab/Drawer";
 import { AGENTS, type Agent } from "../../src/lib/danslab-data";
 
@@ -49,4 +51,21 @@ test("the drawer is a dialog named after the agent, and a project on the site is
 test("no agent is shown doing paper trading, which the lab retired in October 2026", () => {
   const shown = [...AGENTS.map((a) => `${a.role} ${a.desc}`), ...CONNECTIONS.map((c) => c.label ?? "")];
   assert.deepEqual(shown.filter((text) => /paper[- ]trad/i.test(text)), []);
+});
+
+test("no agent is shown as online, busy or thinking, because nothing on the site measures that", () => {
+  const claim = />(online|busy|trading|thinking|idle|off)</i;
+  const grid = renderToStaticMarkup(createElement(AgentGrid, { onOpen: () => {} }));
+  assert.doesNotMatch(grid, /dl-pulse/, "a pulsing dot reads as live");
+  for (const a of AGENTS) assert.doesNotMatch(render(a), claim, a.name);
+  for (const { id, name } of ALL_AGENTS) {
+    const card = renderToStaticMarkup(createElement(AgentCard, { id, onClose: () => {} }));
+    assert.doesNotMatch(card, claim, name);
+  }
+  assert.deepEqual(ALL_AGENTS.filter((a) => "status" in a).map((a) => a.name), []);
+});
+
+test("the drawer says whether an agent is a main or a support agent", () => {
+  assert.match(render(agent("dexter")), />MAIN AGENT</);
+  assert.match(render(agent("doctor")), />SUPPORT AGENT</);
 });

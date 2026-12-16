@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef } from "react";
 import { CONN_TYPES, connectionsOf } from "@/app/ecosystem/data";
 import { PRODUCTS, type Agent } from "@/lib/danslab-data";
-import { Monogram, StatusDot } from "./atoms";
+import { Monogram } from "./atoms";
 
 const productUrl = (project: string): string | undefined =>
   PRODUCTS.find(({ href }) => href === `https://${project}`)?.href;
@@ -48,8 +48,7 @@ export function Drawer({ agent, onClose }: { agent: Agent; onClose: () => void }
             className="dl-drawer-statuschip"
             style={{ color: agent.color, borderColor: `${agent.color}44` }}
           >
-            <StatusDot status={agent.status} size={7} />
-            {agent.status.toUpperCase()}
+            {agent.type === "main" ? "MAIN AGENT" : "SUPPORT AGENT"}
           </span>
           {agent.model && <span className="dl-drawer-tag">{agent.model}</span>}
           {agent.droplet && <span className="dl-drawer-tag mono">{agent.droplet}</span>}
