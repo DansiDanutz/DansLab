@@ -20,6 +20,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 - The hand-written `ACTIVITY` list and `LIVE_MSGS` on the homepage (see Changed)
+- The hand-written "online", "busy" and "thinking" states of the agents on the homepage and
+  `/ecosystem`. Nothing measured them. An agent's drawer now says "main agent" or "support agent"
 - `src/_deprecated/` (old pipeline dashboard, studio and unauthed API routes;
   already excluded from the build and type check)
 - `packages/video-pipeline/` (Python video pipeline). It is no longer used by

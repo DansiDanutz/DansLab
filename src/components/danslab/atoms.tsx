@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
-import type { Agent, AgentStatus } from "@/lib/danslab-data";
+import type { Agent } from "@/lib/danslab-data";
 import type { ActivityItem } from "@/lib/hero-feed";
 import { AVATAR_PATHS } from "@/lib/danslab-data";
 
@@ -73,37 +73,6 @@ export function useCountUp<T extends Element>(target: number, durationMs = 1400)
 }
 
 // ────────────────────────────────────────────
-// Status dot
-// ────────────────────────────────────────────
-const STATUS_MAP: Record<AgentStatus, { c: string; g: string }> = {
-  online:   { c: "#22c55e", g: "rgba(34,197,94,.6)" },
-  busy:     { c: "#d4a017", g: "rgba(212,160,23,.6)" },
-  trading:  { c: "#ec4899", g: "rgba(236,72,153,.6)" },
-  thinking: { c: "#facc15", g: "rgba(250,204,21,.6)" },
-  idle:     { c: "#52525b", g: "rgba(82,82,91,.2)" },
-  off:      { c: "#3f3f46", g: "transparent" },
-};
-
-export function StatusDot({ status = "online", size = 6 }: { status?: AgentStatus; size?: number }) {
-  const s = STATUS_MAP[status] ?? STATUS_MAP.idle;
-  const pulse = status === "online" || status === "busy" || status === "trading" || status === "thinking";
-  return (
-    <span
-      style={{
-        display: "inline-block",
-        width: size,
-        height: size,
-        borderRadius: 999,
-        background: s.c,
-        boxShadow: `0 0 8px ${s.g}`,
-        animation: pulse ? "dl-pulse 2.4s ease-in-out infinite" : "none",
-        flexShrink: 0,
-      }}
-    />
-  );
-}
-
-// ────────────────────────────────────────────
 // Live status badge pill (hero)
 // ────────────────────────────────────────────
 export function LivePill({ messages }: { messages: readonly string[] }) {
@@ -111,7 +80,7 @@ export function LivePill({ messages }: { messages: readonly string[] }) {
   const msg = messages[t % messages.length];
   return (
     <div className="dl-live-pill">
-      <StatusDot status="busy" size={7} />
+      <span className="dl-live-dot" aria-hidden />
       <span className="dl-live-label">LIVE</span>
       <span className="dl-live-sep">/</span>
       <span className="dl-live-msg" key={msg}>{msg}</span>

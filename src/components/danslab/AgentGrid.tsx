@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type CSSProperties } from "react";
 import { AGENTS, type Agent } from "@/lib/danslab-data";
-import { Monogram, SectionLabel, StatusDot, cssVar } from "./atoms";
+import { Monogram, SectionLabel, cssVar } from "./atoms";
 
 type FilterId = "all" | "main" | "support";
 
@@ -76,7 +76,6 @@ function AgentCard({ a, i, onOpen }: { a: Agent; i: number; onOpen: (a: Agent) =
         <Monogram agent={a} size={44} />
         <div className="dl-card-bench-meta">
           <span className="dl-card-idx">AGT · {idx}</span>
-          <StatusDot status={a.status} />
         </div>
       </div>
       <div className="dl-card-bench-body">

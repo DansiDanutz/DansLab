@@ -198,11 +198,7 @@ function EdgeList({ title, items, direction }: { title: string; items: Connectio
 export function AgentCard({ id, onClose }: { id: string; onClose: () => void }) {
   const a = AGENT_MAP.get(id);
   if (!a) return null;
-  const chips: ReactNode[] = [
-    <span key="status" className="eco-chip" style={{ color: a.color }}>
-      <span className="eco-chip-dot" style={{ background: a.color }} />{(a.status || "online").toUpperCase()}
-    </span>,
-  ];
+  const chips: ReactNode[] = [];
   if (a.model) chips.push(<span key="model" className="eco-chip">{a.model}</span>);
   if (a.droplet) chips.push(<span key="host" className="eco-chip">{a.droplet}</span>);
   if (a.project) chips.push(<span key="project" className="eco-chip">↗ {a.project}</span>);
@@ -218,7 +214,7 @@ export function AgentCard({ id, onClose }: { id: string; onClose: () => void }) 
         </div>
         <button type="button" className="eco-agent-close" onClick={onClose} aria-label="Close agent details">×</button>
       </header>
-      <div className="eco-chips">{chips}</div>
+      {chips.length > 0 && <div className="eco-chips">{chips}</div>}
       <p className="eco-agent-desc">{a.desc}</p>
       <EdgeList title="Talks to" items={CONNECTIONS.filter((c) => c.from === id)} direction="out" />
       <EdgeList title="Hears from" items={CONNECTIONS.filter((c) => c.to === id)} direction="in" />
