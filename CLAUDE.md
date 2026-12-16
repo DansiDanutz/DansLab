@@ -32,7 +32,9 @@ CI (`.github/workflows/ci.yml`) runs two required checks on every PR to `main`:
 | Path | What |
 |------|------|
 | `src/app/` | One folder per route (`page.tsx`), plus `layout.tsx`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `api/trading-tips/route.ts` |
-| `src/lib/danslab-data.ts` | Agents, products, activity feed, stats: most of the homepage content |
+| `src/lib/danslab-data.ts` | Agents, products, stats: most of the homepage content |
+| `src/lib/hero-feed.ts` | Turns the GitHub ship log into the homepage terminal rows and "LIVE" pill |
+| `src/lib/site.ts`, `page-metadata.ts` | Site URL and name; `pageMetadata()` builds each page's title, canonical URL and link preview |
 | `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it |
 | `src/lib/videos.ts` | Hand-written YouTube episode list (newest first) and Skool links |
 | `src/lib/shiplog.ts`, `status.ts`, `spotlight.ts`, `youtube-*.ts` | Live data for `/shipped`, `/status` and the episode spotlight |
@@ -55,6 +57,12 @@ Imports use the `@/` alias for `src/`.
   list, or the list has a page that does not exist. Labels must be unique.
 - **Products:** every product card needs cover art (`ProductArt`/`ProductCovers`), HTTPS or
   same-site links, no placeholders, no duplicates, and flagship products keep their canonical URLs.
+- **Page metadata:** export `metadata = pageMetadata({ path, title, description })`. Leave the site
+  name out of the title, because the layout appends it. The sitemap follows `SITE_PAGES` by itself.
+- **Security policy:** the Content-Security-Policy lives in `next.config.mjs`. A new external image,
+  video, API or embed must be added there or the browser blocks it.
+- **Accessibility:** text greys in `globals.css` keep at least 4.5:1 contrast, and pages never
+  render their own `<main>` (the layout does; `global-error.tsx` is a separate document).
 - **Videos:** the list in `videos.ts` stays newest first with unique ids; the test pins the
   expected count, so update it when you add an episode.
 - **No real IP addresses** anywhere in shipped source (`no-real-ips.test.ts`).
@@ -63,6 +71,7 @@ Imports use the `@/` alias for `src/`.
 
 When you change behaviour, add or update a test in `tests/site/`. `tests/tsconfig.json` compiles
 JSX, so tests can render components with `react-dom/server` instead of reading source text.
+A test that imports a component with a CSS import starts with `import "./helpers/stub-css"`.
 
 ## Data branch: keep it off `main`
 

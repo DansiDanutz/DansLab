@@ -6,7 +6,17 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Content-Security-Policy on every response, and no more `X-Powered-By` header
+- Error pages: a crashed page offers "Try again" and a way home instead of a blank screen, and
+  the 404 page has its own title and heading
+- Canonical URL and a correct link preview on every public page. Before, sharing any inner page
+  showed the homepage's title, and two titles read "DansLab | DansLab"
+- `favicon.ico`, Apple touch icon and web manifest (both URLs returned 404)
+- "Skip to content" link for keyboard users
+
 ### Removed
+- The hand-written `ACTIVITY` list and `LIVE_MSGS` on the homepage (see Changed)
 - `src/_deprecated/` (old pipeline dashboard, studio and unauthed API routes;
   already excluded from the build and type check)
 - `packages/video-pipeline/` (Python video pipeline). It is no longer used by
@@ -16,6 +26,14 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
 
 ### Changed
+- The homepage terminal and "LIVE" pill now show real merges and releases from GitHub, with a real
+  UTC clock and the real agent count
+- The menu collapses to the button below 1360px; with 13 links it used to wrap and stick out
+- Muted greys are lighter and footer links taller, so every page passes the axe WCAG 2.2 AA checks
+- The sitemap is derived from `SITE_PAGES`, which adds the missing `/OpenPoker-roadmap`; the private
+  `/tasks` page stays out
+- The YouTube feed is retried once when YouTube answers 5xx
+- `/history` filters are called "Wins" and "Losses", because they include expired trades
 - Fixed the five components that set React state inside an effect (contact form, nav, GGPoker
   guide progress and active section, tasks list reset) and put `react-hooks/set-state-in-effect`
   back to an error
@@ -28,6 +46,11 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `npm run lint` now runs `eslint .` instead of the deprecated `next lint`
 - Renamed the npm package `youtube-pipeline` → `danslab` and rewrote its description
 - README and tsconfig no longer mention the removed folders
+
+### Fixed
+- `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
+- Counters no longer start at 0 without JavaScript or with reduced motion
+- The test suite passes on Node 22.15 and later (three ship log tests failed there)
 
 ## Site rebuild — 2026-05-21 to 2026-12-14
 

@@ -8,7 +8,7 @@
 
 This repository is the DansLab website: a Next.js 15 app that shows the agent
 fleet, the products it ships, the SemeClaw war room, the OpenPoker roadmap and
-the DanGG admin guide.
+the OpenPlayers admin guide (in Romanian).
 
 **The lab behind it:** [STORY.md](STORY.md) is the factual build log (the fleet,
 the overnight runs, the method, with real log times). The literary telling lives
@@ -28,10 +28,13 @@ and in the [AiForAll community](https://www.skool.com/aiforall-2183) on Skool.
 | `/ecosystem` | Interactive map of every agent, channel and service, with playable workflows |
 | `/lab` | The lab |
 | `/semeclaw` | SemeClaw, the open-source AI war room |
-| `/OpenPoker-roadmap` | Daily OpenPoker delivery report, read live from `https://dangg.live/roadmap.json` |
-| `/GGPokerAdmin` | The complete DanGG admin guide, in Romanian |
+| `/OpenPoker-roadmap` | Daily OpenPoker delivery report, read live from `https://openplayers.live/roadmap.json` |
+| `/GGPokerAdmin` | The complete OpenPlayers admin guide, in Romanian |
 | `/story` | The story of the lab |
-| `/tasks` | Live task newsroom |
+| `/videos` | Every YouTube episode, newest first, with Skool links |
+| `/shipped` | Pull requests and releases of the last 7 days, read live from GitHub |
+| `/status` | Live up/slow/down check of every product |
+| `/tasks` | Private task newsroom (sign-in required, not indexed) |
 | `/history` | Trading tips history, read live from the `data/trading-tips` branch |
 | `/contact` | Structured contact by email or WhatsApp; nothing is stored on the site |
 
