@@ -50,11 +50,11 @@ export interface TradingTipItem {
   riskReward: number;
   maxLeverage: number;
   invalidation: string;
-  thesis: string;
-  risks: string;
-  zmartyConfirm: string;
+  thesis?: string | null;
+  risks?: string | null;
+  zmartyConfirm?: string | null;
   snapshotPrice: number;
-  outcome: TradingTipOutcome | null;
+  outcome?: TradingTipOutcome | null;
 }
 
 export interface TradingBriefItem {
@@ -72,12 +72,12 @@ export interface TradingBriefItem {
   avoidList: Array<{ symbol: string; reason: string }>;
   next12hChecklist: string[];
   sourcesUsed: string[];
-  samanthaBriefing: {
-    status: "queued" | "spoken" | "pending";
-    announcedAt: string | null;
-    en: string;
-    ro: string;
-  };
+  samanthaBriefing?: {
+    status?: "queued" | "spoken" | "pending" | null;
+    announcedAt?: string | null;
+    en?: string | null;
+    ro?: string | null;
+  } | null;
   setups: TradingTipItem[];
 }
 
@@ -305,7 +305,7 @@ export function filterTradingTips(
       if (filters.outcome === "UNGRADED" && st !== null && st !== "NO_DATA") return false;
     }
     if (q) {
-      const hay = `${tip.symbol} ${tip.direction} ${tip.providerUsed} ${tip.modelUsed} ${tip.thesis} ${tip.zmartyConfirm}`.toLowerCase();
+      const hay = `${tip.symbol} ${tip.direction} ${tip.providerUsed} ${tip.modelUsed} ${tip.thesis ?? ""} ${tip.zmartyConfirm ?? ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -320,7 +320,7 @@ export function formatTipPrice(value: number | null | undefined): string {
   return `$${value.toFixed(5)}`;
 }
 
-export function formatOutcomeBadge(outcome: TradingTipOutcome | null): { label: string; tone: "win" | "loss" | "open" | "muted" } {
+export function formatOutcomeBadge(outcome: TradingTipOutcome | null | undefined): { label: string; tone: "win" | "loss" | "open" | "muted" } {
   if (!outcome) return { label: "PENDING 12H", tone: "muted" };
   const rText =
     typeof outcome.realizedR === "number" && Number.isFinite(outcome.realizedR)

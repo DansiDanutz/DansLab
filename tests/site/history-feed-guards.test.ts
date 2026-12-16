@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { samplePayload } from "./helpers/history-sample";
 import { BriefCard } from "../../src/components/history/cards";
 import { TradingTipsHistoryView } from "../../src/components/history/TradingTipsHistoryView";
-import { parseTradingHistoryPayload, type TradingHistoryPayload } from "../../src/lib/trading-tips-history";
+import { filterTradingTips, parseTradingHistoryPayload, type TradingHistoryPayload } from "../../src/lib/trading-tips-history";
 
 // The feed is written by another machine, so one bad entry must not take the whole page down.
 const BAD_VALUES = [undefined, null, {}, [], "text", 5, true];
@@ -58,6 +58,7 @@ test("a brief with any field broken never crashes either tab", () => {
     renderBrief(broken);
   };
   withEveryFieldBroken(brief, check);
+  assert.ok(brief.samanthaBriefing);
   withEveryFieldBroken(brief.samanthaBriefing, (broken, label) => check({ ...brief, samanthaBriefing: broken }, label));
   for (const value of BAD_VALUES) {
     check({ ...brief, avoidList: [value] }, "avoidList entry");
@@ -74,6 +75,16 @@ test("entries that only miss what the page can do without are still shown", () =
     const note = { status: value, announcedAt: value, en: "Only English", ro: value };
     assert.match(renderBrief({ ...brief, samanthaBriefing: note }) ?? "", /Only English/);
   }
+});
+
+test("searching for a word never matches a text the tip does not have", () => {
+  const search = (query: string, missing: undefined | null) => {
+    const tips = parseTradingHistoryPayload({ ...good, tips: [{ ...tip, thesis: missing, zmartyConfirm: missing }] })!.tips;
+    return filterTradingTips(tips, { direction: "ALL", outcome: "ALL", provider: "ALL", query }).length;
+  };
+  assert.equal(search("undefined", undefined), 0);
+  assert.equal(search("null", null), 0);
+  assert.equal(search(tip.symbol, null), 1);
 });
 
 test("a brief keeps its good setups and loses the broken ones", () => {
