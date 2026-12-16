@@ -6,7 +6,7 @@ export function VideoCard({ video, latest = false }: { video: Video; latest?: bo
   return (
     <article className={latest ? "video-card video-card-latest" : "video-card"}>
       <div className="video-frame">
-        <EpisodePlayer id={video.id} title={video.title} size={latest ? "feature" : "card"} />
+        <EpisodePlayer id={video.id} title={video.title} size={latest ? "feature" : "card"} priority={latest} />
         {latest ? <span className="video-badge">Latest</span> : null}
       </div>
       <div className="video-info">

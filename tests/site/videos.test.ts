@@ -85,7 +85,8 @@ test("a card shows a poster to play, date, summary and the YouTube and Skool lin
 test("the newest card is marked Latest and loads a sharp poster at once", () => {
   const html = renderCard(SAMPLE, true);
   assert.match(html, /Latest/);
-  assert.match(html, /\/abc123DEF45\/maxresdefault\.jpg/);
+  assert.match(html, /\/abc123DEF45\/sddefault\.jpg 640w, [^"]*\/abc123DEF45\/maxresdefault\.jpg 1280w/);
+  assert.match(html, /fetchpriority="high"/i);
   assert.doesNotMatch(html, /loading="lazy"/);
 });
 

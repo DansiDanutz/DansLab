@@ -33,7 +33,7 @@ export function SpaceBackground() {
     const AV_FLY = 1.6, AV_MORPH = 0.8, AV_HOLD = 4.2, AV_FADE = 0.9;
     const AV_SIZE = 120;       // avatar diameter px
     const avatarImg = new Image();
-    avatarImg.src = "/avatars/dan.jpg";
+    avatarImg.src = "/avatars/dan-240.jpg"; // twice AV_SIZE, for sharp screens
     let avatarReady = false;
     avatarImg.onload = () => { avatarReady = true; };
     let avClock = AV_PERIOD - AV_FIRST_DELAY;
