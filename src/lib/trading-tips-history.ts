@@ -1,4 +1,5 @@
 import { feedTimeout } from "./feed-timeout";
+import { validBriefs, validScorecard, validTips } from "./trading-tips-guards";
 
 export type SetupOutcomeStatus =
   | "TP2_HIT"
@@ -184,6 +185,8 @@ export function parseTradingHistoryPayload(raw: unknown): TradingHistoryPayload 
   const obj = raw as Partial<TradingHistoryPayload>;
   if (!Array.isArray(obj.briefs) || !Array.isArray(obj.tips)) return null;
   const fallback = emptyTradingHistoryPayload();
+  const briefs = validBriefs(obj.briefs);
+  const tips = validTips(obj.tips);
   return {
     version: 1,
     updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt : null,
@@ -191,16 +194,16 @@ export function parseTradingHistoryPayload(raw: unknown): TradingHistoryPayload 
     scheduleHours: typeof obj.scheduleHours === "number" && obj.scheduleHours > 0 ? obj.scheduleHours : 12,
     siteUrl: typeof obj.siteUrl === "string" && obj.siteUrl ? obj.siteUrl : fallback.siteUrl,
     summary: {
-      totalBriefs: typeof obj.summary?.totalBriefs === "number" ? obj.summary.totalBriefs : obj.briefs.length,
-      totalTips: typeof obj.summary?.totalTips === "number" ? obj.summary.totalTips : obj.tips.length,
+      totalBriefs: typeof obj.summary?.totalBriefs === "number" ? obj.summary.totalBriefs : briefs.length,
+      totalTips: typeof obj.summary?.totalTips === "number" ? obj.summary.totalTips : tips.length,
       actionableTips:
         typeof obj.summary?.actionableTips === "number"
           ? obj.summary.actionableTips
-          : obj.tips.filter((t) => t.direction === "LONG" || t.direction === "SHORT").length,
+          : tips.filter((t) => t.direction === "LONG" || t.direction === "SHORT").length,
       samanthaSpokenCount:
         typeof obj.summary?.samanthaSpokenCount === "number"
           ? obj.summary.samanthaSpokenCount
-          : obj.briefs.filter((b) => b.samanthaBriefing?.status === "spoken").length,
+          : briefs.filter((b) => b.samanthaBriefing?.status === "spoken").length,
       winRatePct: typeof obj.summary?.winRatePct === "number" ? obj.summary.winRatePct : null,
       avgR: typeof obj.summary?.avgR === "number" ? obj.summary.avgR : null,
       totalR: typeof obj.summary?.totalR === "number" ? obj.summary.totalR : 0,
@@ -208,9 +211,9 @@ export function parseTradingHistoryPayload(raw: unknown): TradingHistoryPayload 
       openCount: typeof obj.summary?.openCount === "number" ? obj.summary.openCount : 0,
       bestProvider: typeof obj.summary?.bestProvider === "string" ? obj.summary.bestProvider : null,
     },
-    scorecard: obj.scorecard ?? null,
-    briefs: obj.briefs,
-    tips: obj.tips,
+    scorecard: validScorecard(obj.scorecard),
+    briefs,
+    tips,
   };
 }
 

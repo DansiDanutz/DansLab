@@ -1,0 +1,79 @@
+import assert from "node:assert/strict";
+import { afterEach, test } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { samplePayload } from "./helpers/history-sample";
+import { TradingTipsHistoryView } from "../../src/components/history/TradingTipsHistoryView";
+import { parseTradingHistoryPayload, type TradingHistoryPayload } from "../../src/lib/trading-tips-history";
+
+// The feed is written by another machine, so one bad entry must not take the whole page down.
+const BAD_VALUES = [undefined, null, {}, [], "text", 5, true];
+
+const realError = console.error;
+afterEach(() => {
+  console.error = realError;
+});
+
+const brief = samplePayload.briefs[0];
+const tip = brief.setups[0];
+const scorecard = samplePayload.scorecard!;
+const good: TradingHistoryPayload = { ...samplePayload, tips: brief.setups };
+
+function render(raw: unknown): string {
+  const payload = parseTradingHistoryPayload(raw);
+  assert.ok(payload);
+  const initial = { payload, feedSource: "github-api" as const, fetchedAt: "2026-12-01T00:00:00.000Z", error: null };
+  return renderToStaticMarkup(createElement(TradingTipsHistoryView, { initial }));
+}
+
+function withEveryFieldBroken(entry: object, check: (broken: object, label: string) => void): void {
+  for (const key of Object.keys(entry)) {
+    for (const value of BAD_VALUES) check({ ...entry, [key]: value }, `${key} = ${JSON.stringify(value)}`);
+  }
+}
+
+test("a tip with any field broken never crashes the page, and the other tips stay", () => {
+  console.error = () => {};
+  withEveryFieldBroken(tip, (broken, label) => {
+    const html = render({ ...good, tips: [broken, { ...tip, id: "kept", symbol: "KEPT" }] });
+    assert.ok(html.includes("KEPT/USDT"), label);
+  });
+});
+
+test("a brief with any field broken never crashes the page", () => {
+  console.error = () => {};
+  withEveryFieldBroken(brief, (broken, label) => {
+    assert.ok(render({ ...good, briefs: [broken, { ...brief, id: "kept" }] }).includes("/USDT"), label);
+  });
+});
+
+test("a brief keeps its good setups and loses the broken ones", () => {
+  console.error = () => {};
+  const payload = parseTradingHistoryPayload({ ...good, briefs: [{ ...brief, setups: [null, tip, { id: "x" }] }] });
+  assert.deepEqual(payload?.briefs[0].setups, [tip]);
+});
+
+test("a scorecard with any field broken never crashes the page", () => {
+  withEveryFieldBroken(scorecard, (broken) => render({ ...good, scorecard: broken }));
+  withEveryFieldBroken(scorecard.byProvider[0], (broken) =>
+    render({ ...good, scorecard: { ...scorecard, byProvider: [broken] } }),
+  );
+});
+
+test("skipped entries are logged, and a good feed logs nothing", () => {
+  const logged: string[] = [];
+  console.error = (message: string) => logged.push(message);
+  parseTradingHistoryPayload(good);
+  assert.deepEqual(logged, []);
+  const payload = parseTradingHistoryPayload({ ...good, tips: [null, ...good.tips] });
+  assert.deepEqual(payload?.tips, good.tips);
+  assert.match(logged.join("\n"), /skipped 1 malformed tips/);
+});
+
+test("results are labelled as simulated, never as realized", () => {
+  const html = render(good);
+  assert.match(html, /Simulated Win Rate/);
+  assert.match(html, /not real trades/);
+  assert.doesNotMatch(html, /Realized/i);
+});

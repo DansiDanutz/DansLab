@@ -44,7 +44,7 @@ Run lint, build and test before pushing.
 | `src/lib/shiplog.ts`, `status.ts`, `spotlight.ts`, `youtube-*.ts` | Live data for `/shipped`, `/status` and the episode spotlight |
 | `src/lib/roadmap.ts` | Checks and reads the OpenPoker roadmap feed for `/OpenPoker-roadmap` |
 | `src/lib/feed-timeout.ts` | `feedTimeout()`: pass it as `signal` to every fetch of another server |
-| `src/lib/trading-tips-history.ts` | Reader for the trading-tips feed used by `/history` |
+| `src/lib/trading-tips-history.ts`, `trading-tips-guards.ts` | Reader for the trading-tips feed used by `/history`; the guards skip malformed entries |
 | `src/lib/tasks/` | Model and Supabase store for the private `/tasks` page |
 | `src/lib/ggpoker-guide/` | JSON content for `/GGPokerAdmin` (Romanian) |
 | `src/components/danslab/` | Site components; `src/components/{lab,history,tasks,ggpoker-guide}/` belong to those pages |

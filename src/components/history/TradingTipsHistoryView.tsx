@@ -303,7 +303,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
 
         <div className="th-kpi-card">
           <div className="th-kpi-label">
-            <Trophy size={14} aria-hidden /> 12h Realized Win Rate
+            <Trophy size={14} aria-hidden /> 12h Simulated Win Rate
           </div>
           <div className="th-kpi-value">
             {summary.winRatePct !== null ? `${summary.winRatePct.toFixed(1)}%` : "Pending"}
@@ -317,7 +317,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
 
         <div className="th-kpi-card">
           <div className="th-kpi-label">
-            <Activity size={14} aria-hidden /> Cumulative / Avg R
+            <Activity size={14} aria-hidden /> Simulated Total / Avg R
           </div>
           <div
             className={`th-kpi-value ${
@@ -361,7 +361,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
         <section className="th-panel">
           <div className="th-panel-head">
             <div>
-              <div className="th-panel-eyebrow">1H BINANCE FUTURES CANDLE REPLAY · SL-FIRST TIE-BREAK</div>
+              <div className="th-panel-eyebrow">SIMULATED · 1H BINANCE FUTURES CANDLE REPLAY · SL-FIRST TIE-BREAK</div>
               <h2>AI Model Leaderboard</h2>
             </div>
             <span className="th-time">Evaluated {formatUtcTime(scorecard.evaluatedAt)}</span>
@@ -631,7 +631,8 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
       )}
 
       <footer className="th-disclaimer">
-        Advisory intelligence archive published from Dan&apos;s Mac Studio (SemeOS Trading Commander). Real-money execution
+        Results are simulated: each tip is replayed against past 1-hour candles. They are not real trades or real
+        profit, and nothing here is financial advice. Advisory intelligence archive published from Dan&apos;s Mac Studio (SemeOS Trading Commander). Real-money execution
         remains operator-controlled; no paper-trading feeds or private credentials are ever published here.
       </footer>
     </section>
