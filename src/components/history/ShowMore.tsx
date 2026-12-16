@@ -1,34 +1,62 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
 const PAGE_SIZE = 12;
 
 type Paged<T> = Readonly<{ visible: readonly T[]; total: number; showMore: () => void; showAll: () => void }>;
 
-/** Shows a long list a page at a time. Printing always prints the whole list. */
-export function usePaged<T>(items: readonly T[]): Paged<T> {
-  const [limit, setLimit] = useState(PAGE_SIZE);
-  const showAll = () => setLimit(Number.POSITIVE_INFINITY);
-
+/** True while the browser prints. It takes its snapshot right after beforeprint, so render at once. */
+function usePrinting(): boolean {
+  const [printing, setPrinting] = useState(false);
   useEffect(() => {
-    // The browser takes its print snapshot right after this event, so render before returning.
-    const expandForPrint = () => flushSync(() => setLimit(Number.POSITIVE_INFINITY));
-    window.addEventListener("beforeprint", expandForPrint);
-    return () => window.removeEventListener("beforeprint", expandForPrint);
+    const before = () => flushSync(() => setPrinting(true));
+    const after = () => setPrinting(false);
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => {
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+    };
   }, []);
-
-  return { visible: items.slice(0, limit), total: items.length, showMore: () => setLimit((shown) => shown + PAGE_SIZE), showAll };
+  return printing;
 }
 
+/** Shows a long list a page at a time; a new `filterKey` starts again from the first page. */
+export function usePaged<T>(items: readonly T[], filterKey: string): Paged<T> {
+  const [shown, setShown] = useState({ filterKey, limit: PAGE_SIZE });
+  const printing = usePrinting();
+  const limit = shown.filterKey === filterKey ? shown.limit : PAGE_SIZE;
+
+  return {
+    visible: printing ? items : items.slice(0, limit),
+    total: items.length,
+    showMore: () => setShown({ filterKey, limit: limit + PAGE_SIZE }),
+    showAll: () => setShown({ filterKey, limit: Number.POSITIVE_INFINITY }),
+  };
+}
+
+/** Goes last inside the list it extends. */
 export function ShowMore<T>({ visible, total, showMore, showAll }: Paged<T>) {
   const left = total - visible.length;
   if (left <= 0) return null;
+
+  // Continue from the first new item: the pressed button may be gone, and focus would fall back
+  // to the top of the page.
+  const revealWith = (reveal: () => void) => (event: MouseEvent<HTMLButtonElement>) => {
+    const list = event.currentTarget.parentElement?.parentElement;
+    flushSync(reveal);
+    const firstNew = list?.children[visible.length];
+    if (!(firstNew instanceof HTMLElement)) return;
+    firstNew.tabIndex = -1;
+    firstNew.focus({ preventScroll: true });
+  };
+
   return (
     <div className="th-more">
-      <button type="button" className="th-btn" onClick={showMore}>{`Show ${Math.min(PAGE_SIZE, left)} more`}</button>
-      <button type="button" className="th-btn" onClick={showAll}>{`Show all ${total}`}</button>
+      <button type="button" className="th-btn" onClick={revealWith(showMore)}>{`Show ${Math.min(PAGE_SIZE, left)} more`}</button>
+      <button type="button" className="th-btn" onClick={revealWith(showAll)}>{`Show all ${total}`}</button>
     </div>
   );
 }

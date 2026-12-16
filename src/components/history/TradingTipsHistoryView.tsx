@@ -221,8 +221,9 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
     [payload.briefs, filteredTips, hasActiveFilter],
   );
 
-  const pagedTips = usePaged(filteredTips);
-  const pagedBriefs = usePaged(filteredBriefs);
+  const filterKey = [direction, outcome, provider, query].join("|");
+  const pagedTips = usePaged(filteredTips, filterKey);
+  const pagedBriefs = usePaged(filteredBriefs, filterKey);
 
   const summary = payload.summary;
   const scorecard = payload.scorecard;
