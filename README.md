@@ -52,6 +52,7 @@ src/
 ├── components/           danslab/ (site sections), ggpoker-guide/, tasks/, history/, ui/
 └── lib/                  Site data, nav, guide content, live-data fetchers
 tests/site/               node:test suites for pages, metadata, links and data
+tests/e2e/                Playwright checks in a real browser
 packages/
 └── openclaw-logger/      Optional fleet logger (TypeScript)
 ```
@@ -69,6 +70,7 @@ npm run dev            # http://localhost:3000
 npm run lint
 npm run build          # production build, includes the type check
 npm test               # node:test suites in tests/site
+npm run test:e2e       # every page and the main flows in Chrome (build first)
 ```
 
 CI runs lint, build and tests on every push and pull request, plus a production

@@ -18,14 +18,16 @@ npm ci            # install (engine-strict: Node >= 22, see .nvmrc)
 npm run dev       # local dev server
 npm run lint      # eslint . (flat config in eslint.config.mjs)
 npm run build     # production build (what Vercel runs)
-npm test          # node:test suite in tests/, run through tsx
+npm test          # node:test suite in tests/site, run through tsx
+npm run test:e2e  # Playwright in the installed Chrome; run `npm run build` first
 npx tsc --noEmit -p .   # type check
 npm run freshness # live check of danslab.vercel.app (network; exits 1 if anything is stale)
 ```
 
 CI (`.github/workflows/ci.yml`) runs two required checks on every PR to `main`:
 **"Lint, build, test"** (`npm ci`, lint, build, test) and **"Production dependency audit"**
-(`npm audit --omit=dev --audit-level=high`). Run lint, build and test before pushing.
+(`npm audit --omit=dev --audit-level=high`). **"Browser checks"** runs the Playwright suite.
+Run lint, build and test before pushing.
 
 ## Where things live
 
@@ -41,8 +43,9 @@ CI (`.github/workflows/ci.yml`) runs two required checks on every PR to `main`:
 | `src/lib/trading-tips-history.ts` | Reader for the trading-tips feed used by `/history` |
 | `src/lib/tasks/` | Model and Supabase store for the private `/tasks` page |
 | `src/lib/ggpoker-guide/` | JSON content for `/GGPokerAdmin` (Romanian) |
-| `src/components/danslab/` | Site components; `src/components/ui/` holds small shadcn-style primitives |
-| `tests/site/` | All tests (`*.test.ts`, `node:test` + `node:assert/strict`) |
+| `src/components/danslab/` | Site components; `src/components/{lab,history,tasks,ggpoker-guide}/` belong to those pages |
+| `tests/site/` | Unit and integration tests (`*.test.ts`, `node:test` + `node:assert/strict`) |
+| `tests/e2e/` | Browser tests (`*.spec.ts`, Playwright): every page in `SITE_PAGES` loads without console errors, fits the screen and passes axe, plus the main flows |
 | `scripts/site-freshness.ts` | The weekly freshness check behind `npm run freshness` |
 | `scripts/task.mjs` | CLI that writes to `/tasks`; runs on Dan's Mac with the Supabase CLI sign-in |
 | `supabase/tasks/` | Schema and row-level-security policies for `/tasks` |

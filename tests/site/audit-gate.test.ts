@@ -25,22 +25,24 @@ const DATA = JSON.stringify({
   ],
 });
 
+// @types/node marks NODE_ENV read-only; these tests set it on purpose.
+const env = process.env as Record<string, string | undefined>;
 const ENV_KEYS = ["AUDIT_USER", "AUDIT_PASS", "AUDIT_DATA", "NODE_ENV"] as const;
-const savedEnv = Object.fromEntries(ENV_KEYS.map((k) => [k, process.env[k]]));
+const savedEnv = Object.fromEntries(ENV_KEYS.map((k) => [k, env[k]]));
 
 function setEnv(values: Partial<Record<(typeof ENV_KEYS)[number], string>>): void {
   for (const k of ENV_KEYS) {
     const v = values[k];
-    if (v === undefined) delete process.env[k];
-    else process.env[k] = v;
+    if (v === undefined) delete env[k];
+    else env[k] = v;
   }
 }
 
 afterEach(() => {
   for (const k of ENV_KEYS) {
     const v = savedEnv[k];
-    if (v === undefined) delete process.env[k];
-    else process.env[k] = v;
+    if (v === undefined) delete env[k];
+    else env[k] = v;
   }
 });
 

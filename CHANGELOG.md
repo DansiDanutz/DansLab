@@ -14,6 +14,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   showed the homepage's title, and two titles read "DansLab | DansLab"
 - `favicon.ico`, Apple touch icon and web manifest (both URLs returned 404)
 - "Skip to content" link for keyboard users
+- Browser tests (`npm run test:e2e`, also in CI): every page loads without console errors, fits a
+  phone and passes the axe accessibility checks, plus the video, history, contact and menu flows
 
 ### Removed
 - The hand-written `ACTIVITY` list and `LIVE_MSGS` on the homepage (see Changed)
@@ -22,6 +24,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `packages/video-pipeline/` (Python video pipeline). It is no longer used by
   the site; the code stays recoverable from git history (last present at
   `6db35a7`) and can be split into its own repo if it is ever revived
+- Seven files no page used (an old navbar, page wrapper, refresh button and UI kit) and the seven
+  packages only they needed, among them framer-motion
 - `docker-compose.yml` (Redis for the commented-out pipeline worker only)
 - Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
 
@@ -59,6 +63,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 - `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
+- `/OpenPoker-roadmap` failed to hydrate on about one in eight first loads after a server start; it
+  is now rebuilt every five minutes instead of on each visit
+- Voice control: episode posters and the `/ecosystem` map answer to the words shown on them
 - Counters no longer start at 0 without JavaScript or with reduced motion
 - Three ship log tests no longer fail on Node 22.18 (they passed on the newer 22.x that CI uses)
 
