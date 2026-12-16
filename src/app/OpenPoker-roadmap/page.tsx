@@ -6,7 +6,9 @@ export const metadata = pageMetadata({
   description: "Daily OpenPoker delivery report: what shipped, what is waiting for review, and what to do today.",
 });
 
-export const dynamic = "force-dynamic";
+// Rebuilt every five minutes rather than per visit: streaming this page made React fail to
+// hydrate some first loads, and the roadmap only changes once a day.
+export const revalidate = 300;
 
 type Focus = { kind: string; label: string; detail: string; url: string };
 type Pull = {
