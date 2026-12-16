@@ -33,6 +33,10 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The sitemap is derived from `SITE_PAGES`, which adds the missing `/OpenPoker-roadmap`; the private
   `/tasks` page stays out
 - The YouTube feed is retried once when YouTube answers 5xx
+- `/lab`: the build log shows real merges and releases from GitHub. The benches and the board are
+  labelled as examples, and trend lines drawn from invented numbers are gone
+- Zmarty cover art no longer shows a win rate and a profit that nobody measured
+- The comment toolbar works on Vercel previews; production still blocks it
 - `/videos` shows a poster per episode and loads the YouTube player only when a visitor presses play
 - `/history` opens with the newest 12 tips and a "Show more" button; printing still prints them all
 - Titles and descriptions of dynamic pages are in `<head>` instead of being streamed into `<body>`
