@@ -1,12 +1,14 @@
 # Contributing
 
-Quick start for working on YouTube Pipeline.
+How to change the DansLab website. `CLAUDE.md` has the map of the code and the rules the tests
+enforce.
 
 ## Branching
 
-- Work on a feature branch, not `main`. Branch names: `feat/...`, `fix/...`,
-  `chore/...`, `docs/...`, `security/...`.
-- Open a PR against `main`. CI runs lint + build + test on every PR.
+- Work on a feature branch, not `main`. Branch names: `feat/...`, `fix/...`, `chore/...`,
+  `docs/...`, `security/...`.
+- Open a PR against `main`. CI runs lint, build, tests and a dependency audit on every PR.
+- Merging to `main` deploys the site.
 
 ## Commits
 
@@ -18,24 +20,21 @@ Conventional commit format:
 <optional body explaining why, not what>
 ```
 
-Types in use: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`,
-`ci`, `security`.
+Types in use: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`, `security`.
 
 ## Code style
 
-- TypeScript: strict mode is on. No `any` without justification.
-- Python: target 3.13. Run `ruff` and `mypy` before pushing once those are wired.
-- React/Next.js: App Router only (no Pages Router). Client components opt in
-  with `"use client"`.
-- Immutable patterns. Avoid in-place mutation of arrays/objects you didn't create.
+- TypeScript strict mode is on. No `any` without justification.
+- App Router only. Client components opt in with `"use client"`.
+- Immutable patterns. Avoid in-place mutation of arrays and objects you didn't create.
 
 ## Tests
 
-- New behavior gets new tests. `node:test` for TS/middleware, `pytest` for Python.
-- Aim for >= 80% coverage on changed modules.
-- Run locally before pushing:
+- New behavior gets new tests in `tests/site/` (`node:test`).
+- Run locally before pushing (Node 22 or newer):
 
 ```bash
+npm ci
 npm run lint
 npm run build
 npm test
@@ -43,27 +42,20 @@ npm test
 
 ## Security
 
-If you find a vulnerability:
-
-- **Do not open a public issue.**
-- Email the maintainer privately or open a private security advisory on GitHub.
-- See `AUDIT_REPORT_2026-05-16.md` for the current threat model.
+Found a vulnerability? **Do not open a public issue.** [SECURITY.md](SECURITY.md) says how to report it.
 
 ## Adding a new env var
 
-1. Reference it in code via `process.env.X` (TS) or `os.environ["X"]` (Python).
-2. Document it in `.env.example` with:
-   - A comment explaining what it's for
-   - A safe placeholder or generation hint (e.g. `openssl rand -hex 32`)
-   - A `REQUIRED` marker if the app refuses to start without it
-3. If it carries a secret, never commit a real value. CI scans for common
-   credential patterns.
+1. Read it in code with `process.env.X`.
+2. Add it to `.env.example` with a comment on what it is for and a safe placeholder. A test fails
+   when that file and the code disagree.
+3. Never commit a real value. GitHub blocks pushes that contain known kinds of secrets, but it does
+   not recognise all of them.
 
 ## Pull request checklist
 
 - [ ] CI is green
 - [ ] New behavior has tests
-- [ ] `.env.example` updated if new env vars added
-- [ ] No `console.log` / `print` debug noise left behind
-- [ ] Commit messages follow the format above
-- [ ] No secrets in code, logs, or commit messages
+- [ ] `CHANGELOG.md` mentions what visitors or contributors will notice
+- [ ] `.env.example` updated if an env var was added
+- [ ] No debug output and no secrets in code, logs or commit messages
