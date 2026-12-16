@@ -95,6 +95,7 @@
 }
 .ship-item-repo { color: var(--gold); letter-spacing: 0.04em; }
 .ship-item-title {
+  display: inline-block; padding: 2px 0;
   color: var(--ink); text-decoration: none;
   font-size: 15px; line-height: 1.4;
   overflow-wrap: anywhere;
@@ -109,7 +110,7 @@
   align-items: center; gap: 12px;
   font-family: var(--mono); font-size: 12px;
 }
-.ship-board-row a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ship-board-row a { padding: 3px 0; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ship-board-row a:hover, .ship-board-row a:focus-visible { color: var(--dl-accent-hot); }
 .ship-board-track { height: 6px; border-radius: 999px; background: var(--dl-accent-softer); overflow: hidden; }
 .ship-board-fill { display: block; height: 100%; border-radius: inherit; background: var(--dl-accent); }
@@ -119,7 +120,7 @@
 /* ─── Releases ────────────────────────────────────────────── */
 .ship-releases { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ship-releases li { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
-.ship-releases a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.ship-releases a { padding: 2px 0; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .ship-releases a:hover, .ship-releases a:focus-visible { color: var(--dl-accent-hot); }
 .ship-releases time { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); white-space: nowrap; }
 

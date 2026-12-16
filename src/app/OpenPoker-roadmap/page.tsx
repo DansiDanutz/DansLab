@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "OpenPoker Roadmap — DansLab",
+export const metadata = pageMetadata({
+  path: "/OpenPoker-roadmap",
+  title: "OpenPoker Roadmap",
   description: "Daily OpenPoker delivery report: what shipped, what is waiting for review, and what to do today.",
-};
+});
 
 export const dynamic = "force-dynamic";
 
@@ -71,9 +72,9 @@ function relative(iso: string): string {
 function Stat({ label, value, hint }: { label: string; value: number | string; hint: string }) {
   return (
     <div className="rounded-xl border border-white/10 bg-white/3 p-4">
-      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">{label}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">{label}</p>
       <p className="mt-2 text-3xl font-semibold tabular-nums text-white">{value}</p>
-      <p className="mt-1 text-xs text-zinc-500">{hint}</p>
+      <p className="mt-1 text-xs text-zinc-400">{hint}</p>
     </div>
   );
 }
@@ -85,15 +86,15 @@ function PullRow({ pr, shipped = false }: { pr: Pull; shipped?: boolean }) {
         href={pr.url}
         target="_blank"
         rel="noreferrer"
-        className="font-mono text-xs text-emerald-300/80 hover:text-emerald-200"
+        className="inline-block py-1 font-mono text-xs text-emerald-300/80 hover:text-emerald-200"
       >
         #{pr.number}
       </a>
-      <a href={pr.url} target="_blank" rel="noreferrer" className="flex-1 text-sm text-zinc-200 hover:text-white">
+      <a href={pr.url} target="_blank" rel="noreferrer" className="flex-1 py-0.5 text-sm text-zinc-200 hover:text-white">
         {pr.title}
       </a>
-      <span className="text-xs text-zinc-500">{pr.author}</span>
-      <span className="font-mono text-[11px] text-zinc-600">
+      <span className="text-xs text-zinc-400">{pr.author}</span>
+      <span className="font-mono text-[11px] text-zinc-400">
         {shipped && pr.merged_at
           ? relative(pr.merged_at)
           : pr.draft
@@ -108,7 +109,7 @@ export default async function OpenPokerRoadmapPage() {
   const roadmap = await loadRoadmap();
 
   return (
-    <main className="min-h-screen bg-[#05070a] text-zinc-100">
+    <div className="min-h-screen bg-[#05070a] text-zinc-100">
       <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-emerald-400/80">
           OpenPoker // roadmap
@@ -171,7 +172,7 @@ export default async function OpenPokerRoadmapPage() {
 
             <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_1fr]">
               <section className="rounded-xl border border-white/10 bg-white/2 p-5">
-                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                   Today
                 </h2>
                 {roadmap.focus.length === 0 ? (
@@ -187,7 +188,7 @@ export default async function OpenPokerRoadmapPage() {
                             href={item.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-sm font-medium text-emerald-200 hover:text-emerald-100"
+                            className="inline-block py-0.5 text-sm font-medium text-emerald-200 hover:text-emerald-100"
                           >
                             {item.label}
                           </a>
@@ -202,7 +203,7 @@ export default async function OpenPokerRoadmapPage() {
               </section>
 
               <section className="rounded-xl border border-white/10 bg-white/2 p-5">
-                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                   Awaiting approval
                 </h2>
                 <ul className="mt-2">
@@ -232,10 +233,10 @@ export default async function OpenPokerRoadmapPage() {
 
             <section className="mt-6 rounded-xl border border-white/10 bg-white/2 p-5">
               <div className="flex items-baseline justify-between">
-                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                   Shipped this week
                 </h2>
-                <span className="text-xs text-zinc-600">{roadmap.totals.shipped_7d} merged</span>
+                <span className="text-xs text-zinc-400">{roadmap.totals.shipped_7d} merged</span>
               </div>
               <ul className="mt-2">
                 {roadmap.shipped.slice(0, 24).map((pr) => (
@@ -252,6 +253,6 @@ export default async function OpenPokerRoadmapPage() {
           </>
         )}
       </div>
-    </main>
+    </div>
   );
 }

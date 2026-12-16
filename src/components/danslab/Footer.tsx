@@ -20,7 +20,7 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <h4>PRODUCTS</h4>
+            <h2>PRODUCTS</h2>
             <ul>
               {PRODUCTS.map((product) => (
                 <li key={product.id}>
@@ -32,7 +32,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4>LAB</h4>
+            <h2>LAB</h2>
             <ul>
               {SITE_PAGES.filter((page) => page.href !== "/").map((page) => (
                 <li key={page.href}><Link href={page.href}>{page.label}</Link></li>
@@ -40,7 +40,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4>SIGNAL</h4>
+            <h2>SIGNAL</h2>
             <ul>
               <li><a href="https://dansemenescu.vercel.app" target="_blank" rel="noreferrer noopener">Dan Semenescu - Founder</a></li>
               <li><a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noreferrer noopener">YouTube</a></li>

@@ -10,7 +10,7 @@ import { SITE_PAGES } from "../../src/lib/site-nav";
 // tests/tsconfig.json compiles JSX, so components can be rendered here rather than read as source.
 function footerPageLinks(): { href: string; label: string }[] {
   const html = renderToStaticMarkup(createElement(Footer));
-  const column = html.match(/<h4>LAB<\/h4><ul>(.*?)<\/ul>/);
+  const column = html.match(/<h2>LAB<\/h2><ul>(.*?)<\/ul>/);
   assert.ok(column, "footer has no LAB column");
   return [...column[1].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, href, label]) => ({ href, label }));
 }

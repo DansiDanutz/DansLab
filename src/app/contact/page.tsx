@@ -71,18 +71,19 @@ export default function ContactPage() {
       <div className="contact-grid">
         <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
           <div className="contact-field">
-            <label className="contact-label">
+            <span className="contact-label" id="c-intent">
               What&apos;s this about?
-            </label>
-            <div className="contact-intent-grid">
+            </span>
+            <div className="contact-intent-grid" role="group" aria-labelledby="c-intent">
               {INTENTS.map((it) => (
                 <button
                   key={it.id}
                   type="button"
+                  aria-pressed={intent === it.id}
                   className={`contact-intent ${intent === it.id ? "is-active" : ""}`}
                   onClick={() => { setIntent(it.id); setDraft(null); }}
                 >
-                  <span className="contact-intent-glyph">{it.glyph}</span>
+                  <span className="contact-intent-glyph" aria-hidden>{it.glyph}</span>
                   {it.label}
                 </button>
               ))}
@@ -166,7 +167,7 @@ export default function ContactPage() {
               href={mailtoHref}
               className="contact-send contact-send-email"
             >
-              <span style={{ fontSize: 16 }}>✉</span>
+              <span style={{ fontSize: 16 }} aria-hidden>✉</span>
               Send via Email
             </a>
             <a
@@ -175,7 +176,7 @@ export default function ContactPage() {
               rel="noreferrer noopener"
               className="contact-send contact-send-whatsapp"
             >
-              <span style={{ fontSize: 16 }}>◉</span>
+              <span style={{ fontSize: 16 }} aria-hidden>◉</span>
               Send via WhatsApp
             </a>
           </div>
@@ -189,7 +190,7 @@ export default function ContactPage() {
 
         <aside className="contact-sidebar">
           <div className="contact-sidebar-row">
-            <h4>DIRECT CHANNELS</h4>
+            <h2>DIRECT CHANNELS</h2>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer noopener">
               +40 744 602 272 · WhatsApp
@@ -199,7 +200,7 @@ export default function ContactPage() {
           <div className="contact-sidebar-divider" />
 
           <div className="contact-sidebar-row">
-            <h4>SOCIALS</h4>
+            <h2>SOCIALS</h2>
             <a href="https://github.com/DansiDanutz" target="_blank" rel="noreferrer noopener">
               github.com/DansiDanutz
             </a>
@@ -220,7 +221,7 @@ export default function ContactPage() {
           <div className="contact-sidebar-divider" />
 
           <div className="contact-sidebar-row">
-            <h4>LIVE PRODUCTS</h4>
+            <h2>LIVE PRODUCTS</h2>
             {PRODUCTS.map((product) => (
               <a
                 key={product.id}
@@ -236,7 +237,7 @@ export default function ContactPage() {
           <div className="contact-sidebar-divider" />
 
           <div className="contact-sidebar-row">
-            <h4>LOCATION</h4>
+            <h2>LOCATION</h2>
             <span>Cluj-Napoca, Romania</span>
             <span>UTC+2 · async-friendly</span>
           </div>

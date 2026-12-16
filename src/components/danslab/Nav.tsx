@@ -31,7 +31,7 @@ export function Nav() {
   }, [open]);
 
   return (
-    <nav className="dl-nav">
+    <nav className="dl-nav" aria-label="Main">
       <div className="dl-nav-inner">
         <Link href="/" className="dl-logo">
           <span className="dl-logo-mark">D</span>

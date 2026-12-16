@@ -108,13 +108,13 @@ export function TaskNewsroom() {
   const [watchId, setWatchId] = useState<string | null>(null);
   const [filter, setFilter] = useState<TaskFilter>("all");
 
-  if (!isReady) return <main className="dl-wrap tk-page"><p className="tk-quiet">Se deschide…</p></main>;
-  if (!session) return <main className="dl-wrap tk-page"><SignIn /></main>;
-  if (isRefused) return <main className="dl-wrap tk-page"><NoAccess email={session.user.email} /></main>;
+  if (!isReady) return <div className="dl-wrap tk-page"><p className="tk-quiet">Se deschide…</p></div>;
+  if (!session) return <div className="dl-wrap tk-page"><SignIn /></div>;
+  if (isRefused) return <div className="dl-wrap tk-page"><NoAccess email={session.user.email} /></div>;
 
   const story = tasks?.find((task) => task.id === openId) ?? (linked?.id === openId ? linked : undefined);
   return (
-    <main className="dl-wrap tk-page">
+    <div className="dl-wrap tk-page">
       <header className="tk-mast">
         <h1>Taskuri</h1>
         <button type="button" className="tk-link" onClick={() => void tasksClient().auth.signOut({ scope: "local" })}>Ieși din cont</button>
@@ -132,6 +132,6 @@ export function TaskNewsroom() {
           {hasMore && <button type="button" className="tk-link" onClick={() => setCount((shown) => shown + PAGE_TASKS)}>Arată taskuri mai vechi</button>}
         </>
       )}
-    </main>
+    </div>
   );
 }
