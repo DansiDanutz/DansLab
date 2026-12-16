@@ -11,11 +11,23 @@ const VIEWER_ORIGIN = "https://asjtxrmftmutcsnqgidy.supabase.co";
 // nonce to use instead of 'unsafe-inline'. React needs eval only in development.
 const SCRIPT_SOURCES = ["'self'", "'unsafe-inline'", ...(process.env.NODE_ENV === "development" ? ["'unsafe-eval'"] : [])];
 
+// The comment toolbar Vercel adds to preview deployments. Production never loads it.
+// https://vercel.com/docs/vercel-toolbar/managing-toolbar
+const TOOLBAR_SOURCES = process.env.VERCEL_ENV === "preview" ? {
+  "script-src": ["https://vercel.live"],
+  "style-src": ["https://vercel.live"],
+  "img-src": ["https://vercel.live", "https://vercel.com", "blob:"],
+  "font-src": ["https://vercel.live", "https://assets.vercel.com"],
+  "connect-src": ["https://vercel.live", "wss://ws-us3.pusher.com"],
+  "frame-src": ["https://vercel.live"],
+} : {};
+
 const CONTENT_SECURITY_POLICY = Object.entries({
   "default-src": ["'self'"],
   "script-src": SCRIPT_SOURCES,
   "style-src": ["'self'", "'unsafe-inline'"],
   "img-src": ["'self'", "data:", "https://i.ytimg.com", TASKS_ORIGIN],
+  "font-src": ["'self'"],
   "media-src": ["'self'", TASKS_ORIGIN],
   "connect-src": ["'self'", TASKS_ORIGIN, VIEWER_ORIGIN],
   "frame-src": ["https://www.youtube-nocookie.com"],
@@ -23,7 +35,7 @@ const CONTENT_SECURITY_POLICY = Object.entries({
   "base-uri": ["'self'"],
   "form-action": ["'self'"],
   "frame-ancestors": ["'none'"],
-}).map(([directive, sources]) => [directive, ...sources].join(" ")).join("; ");
+}).map(([directive, sources]) => [directive, ...sources, ...(TOOLBAR_SOURCES[directive] ?? [])].join(" ")).join("; ");
 
 const SECURITY_HEADERS = [
   { key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },

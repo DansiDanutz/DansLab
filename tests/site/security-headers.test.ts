@@ -14,7 +14,11 @@ async function loadConfig(): Promise<Config> {
 }
 
 async function policy(): Promise<ReadonlyMap<string, readonly string[]>> {
-  const [rule] = await (await loadConfig()).headers();
+  return policyOf(await loadConfig());
+}
+
+async function policyOf(config: Config): Promise<ReadonlyMap<string, readonly string[]>> {
+  const [rule] = await config.headers();
   const csp = rule.headers.find((header) => header.key === "Content-Security-Policy");
   assert.ok(csp, "no Content-Security-Policy header");
   return new Map(
@@ -48,6 +52,25 @@ test("the policy allows what the pages really use: episodes, thumbnails, tasks a
   assert.ok(viewerOrigin && csp.get("connect-src")?.includes(viewerOrigin));
   assert.ok(csp.get("connect-src")?.includes(TASKS_URL));
   assert.ok(csp.get("media-src")?.includes(TASKS_URL), "task videos play from the tasks project");
+});
+
+test("only Vercel previews allow the Vercel toolbar", async () => {
+  assert.ok(![...(await policy()).values()].flat().some((source) => source.includes("vercel")));
+
+  const before = process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV = "preview";
+  try {
+    // A query string makes Node evaluate the config again, now as a preview build would.
+    const preview = (await import(`../../next.config.mjs?${"preview"}`)) as unknown as { default: Config };
+    const csp = await policyOf(preview.default);
+    for (const directive of ["script-src", "connect-src", "frame-src", "img-src", "style-src", "font-src"]) {
+      assert.ok(csp.get(directive)?.includes("https://vercel.live"), directive);
+    }
+    assert.ok(csp.get("font-src")?.includes("'self'"), "the site's own fonts still load");
+  } finally {
+    if (before === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = before;
+  }
 });
 
 test("the server does not advertise its framework", async () => {
