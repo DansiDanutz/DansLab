@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import { SectionLabel } from "@/components/danslab/atoms";
 import { StatusBoard } from "@/components/danslab/StatusStrip";
 import { SLOW_THRESHOLD_MS, getStatusReport } from "@/lib/status";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // Checked again at most every five minutes (matches CHECK_INTERVAL_SECONDS in lib/status).
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/status",
   title: "Status",
   description: "Live status of every DansLab product, checked every five minutes: up, slow or down, with response times.",
-  alternates: { canonical: "/status" },
-};
+});
 
 export default async function StatusPage() {
   const report = await getStatusReport();

@@ -1,5 +1,5 @@
-// The site's own pages, in menu order. The header menu and the footer both read
-// this list so a page added here shows up in both places.
+// The site's own pages, in menu order. The header menu, the footer and the sitemap all read
+// this list, so a page added here shows up in all three.
 export const SITE_PAGES = [
   { label: "Home", href: "/" },
   { label: "Ecosystem", href: "/ecosystem" },
@@ -15,3 +15,8 @@ export const SITE_PAGES = [
   { label: "Status", href: "/status" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+// Behind a sign-in and marked noindex, so kept out of the sitemap.
+const PRIVATE_PATHS: readonly string[] = ["/tasks"];
+
+export const PUBLIC_PAGES = SITE_PAGES.filter((page) => !PRIVATE_PATHS.includes(page.href));

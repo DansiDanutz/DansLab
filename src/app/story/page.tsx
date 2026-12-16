@@ -1,11 +1,13 @@
 import { SectionLabel } from "@/components/danslab/atoms";
 import { AGENTS } from "@/lib/danslab-data";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata = {
-  title: "The Story of DansLab",
+export const metadata = pageMetadata({
+  path: "/story",
+  title: "The Story",
   description:
     "A workshop above the old town. One human at the head of every bench. Thirty-plus agents who don't sleep. The story of how a Romanian poker player built an autonomous AI lab — and started filming it.",
-};
+});
 
 type ChapterMeta = { k: string; v: string };
 type Chapter = {
