@@ -37,6 +37,7 @@ Run lint, build and test before pushing.
 | `src/app/` | One folder per route (`page.tsx`), plus `layout.tsx`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `api/trading-tips/route.ts` |
 | `src/lib/danslab-data.ts` | Agents, products, stats: most of the homepage content |
 | `src/lib/hero-feed.ts` | Turns the GitHub ship log into the homepage terminal rows and "LIVE" pill |
+| `src/lib/lab-data.ts` | Benches, board, recipe and facts shown on `/lab` |
 | `src/lib/site.ts`, `page-metadata.ts` | Site URL and name; `pageMetadata()` builds each page's title, canonical URL and link preview |
 | `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it |
 | `src/lib/videos.ts` | Hand-written YouTube episode list (newest first) and Skool links |
