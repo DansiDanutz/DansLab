@@ -15,7 +15,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `favicon.ico`, Apple touch icon and web manifest (both URLs returned 404)
 - "Skip to content" link for keyboard users
 - Browser tests (`npm run test:e2e`, also in CI): every page loads without console errors, fits a
-  phone and passes the axe accessibility checks, plus the video, history, contact and menu flows
+  phone and passes the axe accessibility checks, plus the main flows, among them the signed-in
+  `/tasks` page against a stand-in for its database
 
 ### Removed
 - The hand-written `ACTIVITY` list and `LIVE_MSGS` on the homepage (see Changed)
@@ -71,6 +72,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   is now rebuilt every five minutes instead of on each visit
 - "Last deploy" in the footer is the date of the build. Pages that refresh themselves showed the day
   the server last started
+- `/tasks` and the Romanian briefings on `/history` are marked as Romanian, so screen readers
+  pronounce them right
 - White text on the main buttons stays readable while the mouse is over them
 - `/showcase.html` works with screen readers: page landmark, headings in order, a real roster table
   and a build log that the keyboard can scroll

@@ -598,7 +598,9 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
                       </button>
                     </div>
                   </div>
-                  <p>{samanthaLang === "ro" && brief.samanthaBriefing.ro ? brief.samanthaBriefing.ro : brief.samanthaBriefing.en}</p>
+                  {samanthaLang === "ro" && brief.samanthaBriefing.ro
+                    ? <p lang="ro">{brief.samanthaBriefing.ro}</p>
+                    : <p>{brief.samanthaBriefing.en}</p>}
                 </div>
               ) : null}
 

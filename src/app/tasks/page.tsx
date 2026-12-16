@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function TasksPage() {
-  return <TaskNewsroom />;
+  return <div lang="ro"><TaskNewsroom /></div>;
 }
