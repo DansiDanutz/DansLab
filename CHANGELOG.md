@@ -33,6 +33,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The sitemap is derived from `SITE_PAGES`, which adds the missing `/OpenPoker-roadmap`; the private
   `/tasks` page stays out
 - The YouTube feed is retried once when YouTube answers 5xx
+- `/videos` shows a poster per episode and loads the YouTube player only when a visitor presses play
+- `/history` opens with the newest 12 tips and a "Show more" button; printing still prints them all
+- Titles and descriptions of dynamic pages are in `<head>` instead of being streamed into `<body>`
 - `/history` filters are called "Wins" and "Losses", because they include expired trades
 - Fixed the five components that set React state inside an effect (contact form, nav, GGPoker
   guide progress and active section, tasks list reset) and put `react-hooks/set-state-in-effect`
