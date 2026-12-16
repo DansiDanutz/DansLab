@@ -5,7 +5,6 @@ import { SectionLabel } from "@/components/danslab/atoms";
 import {
   SHIP_OWNER,
   SHIP_WINDOW_DAYS,
-  fetchShipLog,
   formatShipDay,
   formatShipWeekday,
   groupByDay,
@@ -204,10 +203,6 @@ export function ShipPulseView({ log }: { log: ShipLogResult }) {
       </div>
     </section>
   );
-}
-
-export async function ShipPulse() {
-  return <ShipPulseView log={await fetchShipLog()} />;
 }
 
 // ────────────────────────────────────────────

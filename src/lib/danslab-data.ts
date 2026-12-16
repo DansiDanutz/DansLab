@@ -29,14 +29,6 @@ export type Product = {
   kpi: string;
 };
 
-export type ActivityItem = {
-  t: number;
-  agent: string;
-  verb: string;
-  target: string;
-  icon: string;
-};
-
 export type Stat = {
   label: string;
   value: number;
@@ -110,19 +102,6 @@ export const PRODUCTS: Product[] = [
   { id: "worldcup26",name: "WorldCup26 Legend Cards", lead: "Dan", desc: "Watch the story, unlock the card", color: "#22c55e", href: "https://worldcup26.world", kpi: "Collectible legend cards" },
   { id: "youtube", name: "WorldCup Central", lead: "Dan", desc: "The lab's YouTube football channel", color: "#c0392b", href: "https://www.youtube.com/@DansLab-WorldCup", kpi: "13K+ subscribers" },
   { id: "danslabvideo", name: "DansLab — The Series", lead: "Dan", desc: "A company built by machines, told in 16 films", color: "#ec4899", href: "/videos", kpi: "16 episodes on YouTube" },
-];
-
-export const ACTIVITY: ActivityItem[] = [
-  { t: 425, agent: "github", verb: "merged", target: "OpenPoker #375 · Club checkout matched to the net exchange withdrawal", icon: "⌥" },
-  { t: 1015, agent: "github", verb: "merged", target: "OpenPoker #370 · final tournament checkpoints protected at shutdown", icon: "⌥" },
-  { t: 1100, agent: "github", verb: "released", target: "NervixPay mobile 1.1.2 + desktop 2.2.1", icon: "↗" },
-  { t: 1500, agent: "github", verb: "merged", target: "PreFlop #54 · PostgreSQL 17 for staging backups", icon: "⌥" },
-  { t: 2700, agent: "github", verb: "released", target: "PhoneExplorer 0.3.1 · works with Codex, Claude, Kimi and Antigravity", icon: "↗" },
-  { t: 5800, agent: "github", verb: "released", target: "PhoneExplorer 0.3.0", icon: "↗" },
-  { t: 8700, agent: "github", verb: "released", target: "PhoneExplorer 0.2.1 · notarized Mac build", icon: "↗" },
-  { t: 9100, agent: "github", verb: "merged", target: "OpenPoker #316 · phone NLH + PLO table audit", icon: "⌥" },
-  { t: 10700, agent: "github", verb: "released", target: "SemeOS 0.2.0", icon: "↗" },
-  { t: 11500, agent: "github", verb: "shipped", target: "NervixPay · platforms + their merchants", icon: "↗" },
 ];
 
 export const STATS: Stat[] = [

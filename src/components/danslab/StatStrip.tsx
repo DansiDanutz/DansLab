@@ -12,10 +12,10 @@ export function StatStrip() {
 }
 
 function StatCell({ s, i }: { s: Stat; i: number }) {
-  const v = useCountUp(s.value, 1200 + i * 200);
+  const [v, ref] = useCountUp<HTMLDivElement>(s.value, 1200 + i * 200);
   const display = s.value % 1 === 0 ? Math.round(v).toString() : v.toFixed(2);
   return (
-    <div className="dl-stat">
+    <div className="dl-stat" ref={ref}>
       <div className="dl-stat-num">
         {display}<span className="dl-stat-suffix">{s.suffix}</span>
       </div>

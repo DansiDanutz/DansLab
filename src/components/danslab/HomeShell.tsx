@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import type { Agent } from "@/lib/danslab-data";
+import type { HeroFeed } from "@/lib/hero-feed";
 import { Hero } from "./Hero";
 import { StatStrip } from "./StatStrip";
 import { AgentGrid } from "./AgentGrid";
@@ -9,6 +10,7 @@ import { Products } from "./Products";
 import { Drawer } from "./Drawer";
 
 type HomeShellProps = {
+  heroFeed: HeroFeed;
   youtubeKpi?: string;
   // Server-rendered live sections, passed in from the page.
   statusBand?: ReactNode;
@@ -17,7 +19,7 @@ type HomeShellProps = {
   community?: ReactNode;
 };
 
-export function HomeShell({ youtubeKpi, statusBand, episode, shipped, community }: HomeShellProps) {
+export function HomeShell({ heroFeed, youtubeKpi, statusBand, episode, shipped, community }: HomeShellProps) {
   const [openAgent, setOpenAgent] = useState<Agent | null>(null);
 
   const scrollTo = (sel: string) => {
@@ -31,6 +33,7 @@ export function HomeShell({ youtubeKpi, statusBand, episode, shipped, community 
   return (
     <>
       <Hero
+        feed={heroFeed}
         onEnterLab={() => scrollTo("#dl-agents")}
         onViewEcosystem={() => scrollTo("#dl-products")}
       />
