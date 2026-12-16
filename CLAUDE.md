@@ -68,7 +68,8 @@ Imports use the `@/` alias for `src/`.
   name out of the title, because the layout appends it. The sitemap follows `SITE_PAGES` by itself.
 - **Security policy:** the Content-Security-Policy lives in `next.config.mjs`. A new external image,
   video, API or embed must be added there or the browser blocks it.
-- **Accessibility:** text greys in `globals.css` keep at least 4.5:1 contrast, and pages never
+- **Accessibility:** text greys in `globals.css` keep at least 4.5:1 contrast, paragraphs
+  are never below 12px (only labels in capitals may be), and pages never
   render their own `<main>` (the layout does; `global-error.tsx` is a separate document).
 - **Videos:** the list in `videos.ts` stays newest first with unique ids; the test pins the
   expected count, so update it when you add an episode.

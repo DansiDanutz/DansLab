@@ -1,6 +1,6 @@
 import { GUIDE_CHAPTERS } from "../../src/lib/ggpoker-guide/data";
 import { SITE_PAGES } from "../../src/lib/site-nav";
-import { expect, test, violationsOf } from "./fixtures";
+import { expect, test, tinyParagraphsOf, violationsOf } from "./fixtures";
 
 for (const { href } of SITE_PAGES) {
   test(`${href} loads, fits the screen and is accessible`, async ({ page }) => {
@@ -13,6 +13,7 @@ for (const { href } of SITE_PAGES) {
     const sideways = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(sideways, "pixels of sideways scrolling").toBe(0);
 
+    expect(await tinyParagraphsOf(page), "paragraphs that are too small").toEqual([]);
     expect(await violationsOf(page)).toEqual([]);
   });
 }
@@ -29,6 +30,7 @@ test("every chapter of the poker guide is accessible, sources opened", async ({ 
     await page.goto(`/GGPokerAdmin#${id}`);
     await expect(page.locator(`#gg-chapter-${id}`)).toBeVisible();
     await page.evaluate(() => document.querySelectorAll("details").forEach((details) => details.setAttribute("open", "")));
+    expect(await tinyParagraphsOf(page), id).toEqual([]);
     expect(await violationsOf(page), id).toEqual([]);
   }
 });

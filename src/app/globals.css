@@ -856,7 +856,7 @@ html, body {
   font-family: var(--serif); font-size: 22px; color: var(--ink); font-style: italic;
   font-weight: 500; letter-spacing: -0.01em; margin-bottom: 10px;
 }
-.dl-footer-line { color: var(--ink-mute); max-width: 320px; font-family: var(--sans); line-height: 1.55; }
+.dl-footer-line { color: var(--ink-mute); font-size: 12px; max-width: 320px; font-family: var(--sans); line-height: 1.55; }
 .dl-footer-bottom {
   max-width: 1360px; margin: 32px auto 0; padding: 18px 40px 0;
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
@@ -1447,7 +1447,7 @@ html, body {
 .lab-team-founder-note-meta b { color: var(--ink); font-size: 16px; }
 .lab-team-foot { display: flex; align-items: center; gap: 14px; margin-top: 32px; }
 .lab-team-foot-rule { flex: 1; height: 1px; background: var(--dl-accent-line); }
-.lab-team-foot-txt { font-family: var(--mono); font-size: 10.5px; color: var(--ink-mute); letter-spacing: 0.06em; }
+.lab-team-foot-txt { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); letter-spacing: 0.06em; }
 
 /* ships */
 .lab-ships-grid {
@@ -1713,7 +1713,7 @@ html, body {
 .seme-adapter-icon { font-size: 18px; }
 .seme-adapter-name { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink); }
 .seme-adapter-proto { margin-left: auto; font-family: var(--mono); font-size: 9px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--dl-accent-line); color: var(--ink-mute); letter-spacing: 0.14em; }
-.seme-adapter-desc { font-size: 11.5px; color: var(--ink-mute); line-height: 1.5; }
+.seme-adapter-desc { font-size: 12px; color: var(--ink-mute); line-height: 1.5; }
 .seme-adapter-wb { font-family: var(--mono); font-size: 9.5px; color: #22c55e; letter-spacing: 0.14em; }
 .seme-adapter-wb.is-readonly { color: var(--ink-faint); }
 
@@ -2018,8 +2018,8 @@ html, body {
 }
 .contact-send-whatsapp:hover { background: #22c55e; color: #fff; transform: translateY(-1px); box-shadow: 0 0 24px rgba(34,197,94,0.4); }
 .contact-disclaimer {
-  font-family: var(--mono); font-size: 10.5px;
-  color: var(--ink-faint); letter-spacing: 0.04em;
+  font-family: var(--mono); font-size: 12px;
+  color: var(--ink-faint);
   line-height: 1.55;
   padding-top: 8px;
 }

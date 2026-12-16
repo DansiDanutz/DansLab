@@ -182,9 +182,9 @@ export default function ContactPage() {
           </div>
 
           <p className="contact-disclaimer">
-            BOTH BUTTONS OPEN YOUR OWN EMAIL CLIENT / WHATSAPP WITH EVERYTHING
-            PRE-FILLED. NOTHING IS STORED ON THIS SITE. NO TRACKING, NO FORM
-            BACKEND, NO MAILING LIST.
+            Both buttons open your own email client / WhatsApp with everything
+            pre-filled. Nothing is stored on this site. No tracking, no form
+            backend, no mailing list.
           </p>
         </form>
 

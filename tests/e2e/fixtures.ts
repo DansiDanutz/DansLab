@@ -35,4 +35,19 @@ export async function violationsOf(page: Page): Promise<string[]> {
   return violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`);
 }
 
+const SMALLEST_PARAGRAPH_PX = 12;
+
+/** Visible paragraphs too small to read in comfort. Labels in capitals and the drawn terminal may be smaller. */
+export async function tinyParagraphsOf(page: Page): Promise<string[]> {
+  return page.evaluate((smallest) => {
+    const isTiny = (paragraph: HTMLElement): boolean => {
+      const { fontSize, textTransform } = getComputedStyle(paragraph);
+      return parseFloat(fontSize) < smallest && textTransform !== "uppercase";
+    };
+    return [...document.querySelectorAll("p")]
+      .filter((p) => p.checkVisibility() && !p.closest(".dl-terminal-box") && isTiny(p))
+      .map((p) => `${getComputedStyle(p).fontSize}: ${p.textContent?.trim().slice(0, 60)}`);
+  }, SMALLEST_PARAGRAPH_PX);
+}
+
 export { expect };
