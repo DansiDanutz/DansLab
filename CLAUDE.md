@@ -57,7 +57,8 @@ Imports use the `@/` alias for `src/`.
   same-site links, no placeholders, no duplicates, and flagship products keep their canonical URLs.
 - **Videos:** the list in `videos.ts` stays newest first with unique ids; the test pins the
   expected count, so update it when you add an episode.
-- **No real IP addresses** anywhere in shipped source (`no-real-ips.test.ts`).
+- **No real IP addresses** in any tracked text file, docs and SQL included (`no-real-ips.test.ts`).
+  The repository is public, so keep server logins and network names out of it too.
 - **`/tasks`** stays `noindex`, uses only the public Supabase anon key, and the list of
   accounts allowed to read it never goes in this public repo.
 
@@ -102,7 +103,5 @@ and never commit `.env*` files.
 ## Docs in this repo
 
 `README.md`, this file and `CHANGELOG.md` describe the current site. `STORY.md` is narrative
-source material for the YouTube channel. `ARCHITECTURE.md`, `SYSTEM.md`, `BACKEND_SETUP.md`,
-`DANSIDANUTZ_SYSTEM_ARCHITECTURE.md`, `TEACHER_KNOWLEDGE.md`, `AUDIT_REPORT_2026-05-16.md` and
-`business-mapper/` are older fleet-wide notes. Treat them as background, not as a description of
-this codebase.
+source material for the YouTube channel. `docs/archive/` and `business-mapper/` hold older
+fleet-wide notes. Treat them as background, not as a description of this codebase.

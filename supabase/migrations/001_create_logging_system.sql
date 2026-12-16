@@ -576,11 +576,11 @@ CREATE POLICY "Service role full access" ON log_alerts_triggered FOR ALL TO serv
 -- 9. SEED DEFAULT SOURCES
 -- ============================================================================
 INSERT INTO log_sources (name, display_name, emoji, source_type, hostname, tailscale_ip, os, tags) VALUES
-    ('dexter',          'Dexter',           '🔬', 'droplet',  'dexter-droplet',      '100.94.135.19',    'linux',  ARRAY['production', 'agent']),
-    ('memo',            'Memo',             '📝', 'droplet',  'memo-droplet',         '100.88.192.48',    'linux',  ARRAY['production', 'agent']),
-    ('sienna',          'Sienna',           '🎨', 'droplet',  'sienna-droplet',       '167.172.187.230',  'linux',  ARRAY['production', 'agent']),
-    ('nano',            'Nano',             '⚡', 'droplet',  'nano-droplet',         '100.105.148.29',   'linux',  ARRAY['production', 'agent']),
-    ('mac-studio',      'Mac Studio',       '🖥️', 'desktop',  'dans-mac-studio',      '100.79.10.102',    'darwin', ARRAY['local', 'gpu']),
+    ('dexter',          'Dexter',           '🔬', 'droplet',  'dexter-droplet',      NULL,               'linux',  ARRAY['production', 'agent']),
+    ('memo',            'Memo',             '📝', 'droplet',  'memo-droplet',         NULL,               'linux',  ARRAY['production', 'agent']),
+    ('sienna',          'Sienna',           '🎨', 'droplet',  'sienna-droplet',       NULL,               'linux',  ARRAY['production', 'agent']),
+    ('nano',            'Nano',             '⚡', 'droplet',  'nano-droplet',         NULL,               'linux',  ARRAY['production', 'agent']),
+    ('mac-studio',      'Mac Studio',       '🖥️', 'desktop',  'dans-mac-studio',      NULL,               'darwin', ARRAY['local', 'gpu']),
     ('mac-mini',        'Mac Mini',         '🍎', 'desktop',  'dans-mac-mini',        NULL,               'darwin', ARRAY['local']),
     ('windows-laptop',  'Windows Laptop',   '💻', 'laptop',   'dans-windows-laptop',  NULL,               'win32',  ARRAY['local'])
 ON CONFLICT (name) DO NOTHING;

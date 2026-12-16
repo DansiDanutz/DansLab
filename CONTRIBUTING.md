@@ -47,7 +47,7 @@ If you find a vulnerability:
 
 - **Do not open a public issue.**
 - Email the maintainer privately or open a private security advisory on GitHub.
-- See `AUDIT_REPORT_2026-05-16.md` for the current threat model.
+- See `docs/archive/AUDIT_REPORT_2026-05-16.md` for the current threat model.
 
 ## Adding a new env var
 

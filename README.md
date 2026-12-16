@@ -72,8 +72,8 @@ CI runs lint, build and tests on every push and pull request, plus a production
 dependency audit (`npm audit --omit=dev --audit-level=high`). The site deploys
 on Vercel.
 
-See [AUDIT_REPORT_2026-05-16.md](AUDIT_REPORT_2026-05-16.md) for the security
-audit and [CHANGELOG.md](CHANGELOG.md) for shipped work.
+See [CHANGELOG.md](CHANGELOG.md) for shipped work and [docs/archive](docs/archive) for older
+notes, including the [May 2026 security audit](docs/archive/AUDIT_REPORT_2026-05-16.md).
 
 ---
 

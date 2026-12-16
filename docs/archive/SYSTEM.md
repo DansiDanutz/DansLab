@@ -1,5 +1,7 @@
 # SYSTEM.md — Dan's Lab System Bible
 
+> **Archived copy, last verified 2026-04-03.** It is not kept up to date, and addresses and logins are placeholders.
+
 > **Canonical architecture + live operating baseline** for the Dan's Lab system.
 > Every agent, every session, every tool should treat this file as the top-level reference.
 > Last verified: 2026-04-03
@@ -93,7 +95,7 @@ Do not treat stale report files, stale launchd job failures, or Tailscale-only a
 
 ### Control Plane
 - **Paperclip server**: Mac Studio port `3210` (proxied to `3100` for compatibility)
-- **Database**: PostgreSQL `127.0.0.1:54329` (user: `paperclip`, pw: `paperclip`)
+- **Database**: PostgreSQL `127.0.0.1:54329` (default local login)
 - **Redis**: `127.0.0.1:6379` (tunneled to droplets as `6380`)
 - **Board dashboard**: `http://127.0.0.1:3100`
 - **Company ID**: `e2c3ad73-d2f8-4396-adc5-4ea855df0143`
@@ -160,29 +162,29 @@ Do not treat stale report files, stale launchd job failures, or Tailscale-only a
 
 | Machine | Type | Public IP | Tailscale IP | Location |
 |---------|------|-----------|-------------|----------|
-| **Mac Studio** | Apple M-series | LAN only | 100.79.10.102 | Dan's office |
-| **Dan's S24** | Android | Mobile | 100.77.227.112 | Mobile |
-| **Dan's Windows** | Laptop | Dynamic | 100.107.91.110 | Dan's office |
-| **Dan's Mac Mini** | Desktop | Dynamic | 100.112.31.86 | Dan's office |
-| **Dexter** | DO Droplet | 46.101.219.116 | 100.94.135.19 | Frankfurt |
-| **Memo** | DO Droplet | 138.68.86.47 | 100.88.192.48 | Frankfurt |
-| **Sienna** | DO Droplet | 167.172.187.230 | 100.124.88.93 | Frankfurt |
-| **Nano** | DO Droplet | 157.230.23.158 | 100.105.148.29 | Frankfurt |
+| **Mac Studio** | Apple M-series | LAN only | <ip> | Dan's office |
+| **Dan's S24** | Android | Mobile | <ip> | Mobile |
+| **Dan's Windows** | Laptop | Dynamic | <ip> | Dan's office |
+| **Dan's Mac Mini** | Desktop | Dynamic | <ip> | Dan's office |
+| **Dexter** | DO Droplet | <ip> | <ip> | Frankfurt |
+| **Memo** | DO Droplet | <ip> | <ip> | Frankfurt |
+| **Sienna** | DO Droplet | <ip> | <ip> | Frankfurt |
+| **Nano** | DO Droplet | <ip> | <ip> | Frankfurt |
 
 ### 2.2 Tailscale Mesh Network (historical design reference)
 
 ```
                     ┌─────────────────────────────────┐
                     │        Tailscale Network         │
-                    │   tailc56ca0.ts.net (encrypted)   │
+                    │   <tailnet> (encrypted)   │
                     └─────────────────────────────────┘
                          │         │         │
               ┌──────────┤         │         ├──────────┐
               │          │         │         │          │
          Mac Studio   Dan's    Dan's     Dan's      4 Droplets
          (David)     Windows  Mac Mini    S24     (Dexter/Memo/
-        100.79.10.102  100.107.x  100.112.x  100.77.x   Sienna/Nano)
-              │                                   100.94/88/124/105
+        <ip>  <ip>  <ip>  <ip>   Sienna/Nano)
+              │                                   <ips>
               └──────── ALL traffic over ────────────┘
                      encrypted Tailscale mesh
 ```
@@ -202,12 +204,12 @@ The current stable platform uses:
 Tailscale may still exist, but it is not the canonical operational dependency.
 
 ```
-Each Droplet (x4)                    Mac Studio (100.79.10.102)
+Each Droplet (x4)                    Mac Studio (<ip>)
 ─────────────────                    ─────────────────────────
-→ 100.79.10.102:8997  ─────────→    Claude Balancer (0.0.0.0:8997)
-→ 100.79.10.102:8999  ─────────→    Claude Proxy 1  (0.0.0.0:8999)
-→ 100.79.10.102:8998  ─────────→    Claude Proxy 2  (0.0.0.0:8998)
-→ 100.79.10.102:1234  ─────────→    LM Studio Qwen3 (0.0.0.0:1234)
+→ <ip>:8997  ─────────→    Claude Balancer (0.0.0.0:8997)
+→ <ip>:8999  ─────────→    Claude Proxy 1  (0.0.0.0:8999)
+→ <ip>:8998  ─────────→    Claude Proxy 2  (0.0.0.0:8998)
+→ <ip>:1234  ─────────→    LM Studio Qwen3 (0.0.0.0:1234)
 → localhost:6380       ─────────→    Redis :6379     (SSH tunnel, kept)
 ```
 
@@ -230,7 +232,7 @@ Each Droplet (x4)                    Mac Studio (100.79.10.102)
 | 28789 | Dexter tunnel | SSH tunnel → Dexter gateway :18789 (for Paperclip) |
 | 38789 | Memo tunnel | SSH tunnel → Memo gateway :18789 (for Paperclip) |
 | 48789 | Sienna tunnel | SSH tunnel → Sienna gateway :18789 (for Paperclip) |
-| 54329 | Paperclip DB | Embedded Postgres (user: paperclip, pw: paperclip) |
+| 54329 | Paperclip DB | Embedded Postgres (default local login) |
 | 58789 | Nano tunnel | SSH tunnel → Nano gateway :18789 (for Paperclip) |
 
 ---
@@ -309,11 +311,11 @@ Total fleet: < $12/day (should approach $0/day with subscription-first routing)
 
 | Agent | AgentMail | GitHub | Git Config |
 |-------|-----------|--------|------------|
-| **David** | nervix@agentmail.to | DansiDanutz (Mac Studio) | David |
-| **Dexter** | danslabdexter@agentmail.to | DansiDanutz (SSH key) | Dexter |
-| **Memo** | danslabmemo@agentmail.to | DansiDanutz (SSH key) | Memo |
-| **Sienna** | siennaagent@agentmail.to | DansiDanutz (SSH key) | Sienna |
-| **Nano** | danslabnano@agentmail.to | DansiDanutz (SSH key) | Nano |
+| **David** | <email> | DansiDanutz (Mac Studio) | David |
+| **Dexter** | <email> | DansiDanutz (SSH key) | Dexter |
+| **Memo** | <email> | DansiDanutz (SSH key) | Memo |
+| **Sienna** | <email> | DansiDanutz (SSH key) | Sienna |
+| **Nano** | <email> | DansiDanutz (SSH key) | Nano |
 
 All agents have SSH keys added to DansiDanutz's GitHub account. Git config set with AgentMail emails.
 
@@ -360,11 +362,11 @@ David runs 21 agents on the Mac Studio via OpenClaw gateway.
 
 Each droplet runs its own OpenClaw gateway (:18789) with its own agent.
 
-### 5.1 Dexter (46.101.219.116)
+### 5.1 Dexter (<ip>)
 
 | Field | Value |
 |-------|-------|
-| User | Dexter1981 |
+| User | <user> |
 | SSH | `ssh dexter` or `ssh dexter-root` |
 | Disk | 96GB (55% used) |
 | RAM | 8GB |
@@ -373,11 +375,11 @@ Each droplet runs its own OpenClaw gateway (:18789) with its own agent.
 | Projects | nervix-federation, CrawdBot, openclaw-key-manager |
 | Telegram | @SmartMemo_bot |
 
-### 5.2 Memo (138.68.86.47)
+### 5.2 Memo (<ip>)
 
 | Field | Value |
 |-------|-------|
-| User | Memo1981 |
+| User | <user> |
 | SSH | `ssh memo` or `ssh memo-root` |
 | Disk | 154GB (35% used) |
 | RAM | 16GB |
@@ -387,11 +389,11 @@ Each droplet runs its own OpenClaw gateway (:18789) with its own agent.
 | Telegram | @MemoWorker_bot |
 | Extra | n8n on port 5678 (tunneled to Mac :15678) |
 
-### 5.3 Sienna (167.172.187.230)
+### 5.3 Sienna (<ip>)
 
 | Field | Value |
 |-------|-------|
-| User | Sienna1981 |
+| User | <user> |
 | SSH | `ssh sienna` or `ssh sienna-root` |
 | Disk | 96GB (40% used) |
 | RAM | 8GB |
@@ -400,11 +402,11 @@ Each droplet runs its own OpenClaw gateway (:18789) with its own agent.
 | Projects | sienna-crypto-girl, ZmartyChat/smarty.me |
 | Telegram | @SiennaWorker_bot |
 
-### 5.4 Nano (157.230.23.158)
+### 5.4 Nano (<ip>)
 
 | Field | Value |
 |-------|-------|
-| User | Nano1981 (agent), root (npm installs: `ssh nano-root`) |
+| User | <user> (agent), root (npm installs: `ssh nano-root`) |
 | SSH | `ssh nano` or `ssh nano-root` |
 | Disk | 96GB (63% used) |
 | RAM | 8GB |
@@ -542,14 +544,14 @@ ZERO external access. No public APIs. No exposed dashboards.
 - Public IPs kept as `-public` SSH aliases for fallback
 
 **Phase 3** — Add Dan's Windows + Mac Mini: **DONE** (completed by 2026-03-24)
-- Mac Mini: 100.112.31.86 (ssh alias: `mac-mini`, user: dansidanutz) — DONE
-- Dan's Windows: 100.107.91.110 — DONE
+- Mac Mini: <ip> (ssh alias: `mac-mini`) — DONE
+- Dan's Windows: <ip> — DONE
 - Fleet is now 8/8 on Tailscale
 
 **Phase 4** — Lock down SSH to Tailscale-only: **DONE** (2026-03-24)
-- All 4 droplets: `ufw allow from 100.64.0.0/10 to any port 22` + `ufw allow in on tailscale0` + `ufw deny 22`
+- All 4 droplets: `ufw allow from <ip>/10 to any port 22` + `ufw allow in on tailscale0` + `ufw deny 22`
 - Verified: All SSH via Tailscale confirmed working.
-- Emergency: DO Console access preserved (`167.99.0.0/16`).
+- Emergency: DO Console access preserved (`<ip>/16`).
 
 **Phase 5** — Tailscale ACLs (optional, future hardening):
 ```json
@@ -689,10 +691,10 @@ Local OpenClaw Gateway (:18789)
     │
     ▼ needs LLM (Tailscale direct — no tunnels)
     │
-    ├──→ 100.79.10.102:8997  (Claude Balancer)
-    ├──→ 100.79.10.102:8999  (Claude Proxy 1)
-    ├──→ 100.79.10.102:8998  (Claude Proxy 2)
-    └──→ 100.79.10.102:1234  (Qwen3 FREE)
+    ├──→ <ip>:8997  (Claude Balancer)
+    ├──→ <ip>:8999  (Claude Proxy 1)
+    ├──→ <ip>:8998  (Claude Proxy 2)
+    └──→ <ip>:1234  (Qwen3 FREE)
     │
     ▼ needs data (SSH tunnel — Redis binds localhost)
     └──→ localhost:6380 → Mac :6379 (Redis)
