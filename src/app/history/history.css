@@ -357,6 +357,12 @@
   flex-direction: column;
   gap: 16px;
 }
+.th-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
 .th-tips-list.is-nested {
   margin-top: 14px;
 }

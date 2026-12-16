@@ -32,6 +32,7 @@ import {
   type TradingTipItem,
 } from "@/lib/trading-tips-history";
 import { formatUtcTime } from "@/lib/utc-time";
+import { ShowMore, usePaged } from "./ShowMore";
 
 const AUTO_REFRESH_MS = 60_000;
 
@@ -219,6 +220,9 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
     () => filterBriefsWithMatchingSetups(payload.briefs, filteredTips, hasActiveFilter),
     [payload.briefs, filteredTips, hasActiveFilter],
   );
+
+  const pagedTips = usePaged(filteredTips);
+  const pagedBriefs = usePaged(filteredBriefs);
 
   const summary = payload.summary;
   const scorecard = payload.scorecard;
@@ -531,14 +535,15 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
           </section>
         ) : (
           <div className="th-tips-list">
-            {filteredTips.map((tip) => (
+            {pagedTips.visible.map((tip) => (
               <TipCard key={tip.id} tip={tip} brief={briefMap.get(tip.briefId)} />
             ))}
+            <ShowMore {...pagedTips} />
           </div>
         )
       ) : (
         <div className="th-briefs-list">
-          {filteredBriefs.map((brief) => (
+          {pagedBriefs.visible.map((brief) => (
             <article key={brief.id} className="th-brief-card">
               <header className="th-brief-head">
                 <div>
@@ -618,6 +623,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
               ) : null}
             </article>
           ))}
+          <ShowMore {...pagedBriefs} />
         </div>
       )}
 
