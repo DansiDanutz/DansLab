@@ -37,6 +37,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Muted greys are lighter and footer links taller, so every page passes the axe WCAG 2.2 AA checks
 - The sitemap is derived from `SITE_PAGES`, which adds the missing `/OpenPoker-roadmap`; the private
   `/tasks` page stays out
+- `/audit` checks the login in the page itself as well as in the middleware, so a request that skips
+  the middleware is still refused
 - The YouTube feed is retried once when YouTube answers 5xx
 - `/lab`: the build log shows real merges and releases from GitHub. The benches and the board are
   labelled as examples, and trend lines drawn from invented numbers are gone
