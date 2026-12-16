@@ -760,7 +760,14 @@ html, body {
 .dl-product:hover .dl-product-arrow { transform: translateX(4px); }
 
 /* ─── Drawer ──────────────────────────────────────────────── */
-.dl-drawer-root { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end; }
+.dl-drawer-root {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: transparent; color: inherit;
+}
+.dl-drawer-root[open] { display: flex; justify-content: flex-end; }
+.dl-drawer-root::backdrop { background: transparent; }
 .dl-drawer-scrim {
   position: absolute; inset: 0;
   background: rgba(0,0,0,0.72);
@@ -781,7 +788,7 @@ html, body {
 }
 .dl-drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .dl-drawer-head-left { display: flex; gap: 14px; align-items: center; }
-.dl-drawer-name { font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: -0.01em; }
+.dl-drawer-name { margin: 0; font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: -0.01em; }
 .dl-drawer-role { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); letter-spacing: 0.04em; }
 .dl-drawer-close {
   width: 32px; height: 32px;
@@ -808,29 +815,22 @@ html, body {
 }
 .dl-drawer-tag.mono { font-family: var(--mono); }
 .dl-drawer-tag.link { text-decoration: none; }
+.dl-drawer-tag.link:hover { border-color: currentColor; }
 .dl-drawer-desc { font-size: 14px; line-height: 1.6; color: var(--ink-dim); text-wrap: pretty; }
 .dl-drawer-block-title {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.15em;
+  margin: 0 0 10px;
+  font-family: var(--mono); font-size: 10.5px; font-weight: inherit; letter-spacing: 0.15em;
   color: var(--dl-accent-hot);
-  margin-bottom: 10px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--dl-accent-line);
 }
-.dl-drawer-tasks { list-style: none; display: flex; flex-direction: column; gap: 6px; padding: 0; margin: 0; }
-.dl-drawer-tasks li {
-  display: grid; grid-template-columns: 40px 10px 1fr; gap: 10px; align-items: center;
+.dl-drawer-conns { list-style: none; display: flex; flex-direction: column; gap: 6px; padding: 0; margin: 0; }
+.dl-drawer-conns li {
+  display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: center;
   font-family: var(--mono); font-size: 12px; color: var(--ink);
 }
-.dl-drawer-task-t { color: var(--ink-faint); font-size: 11px; }
-.dl-drawer-task-dot { width: 6px; height: 6px; border-radius: 999px; }
-.dl-drawer-wires { display: flex; flex-wrap: wrap; gap: 6px; }
-.dl-drawer-wire {
-  font-family: var(--mono); font-size: 11px;
-  padding: 4px 8px; border-radius: var(--r-sm);
-  background: var(--dl-accent-softer);
-  color: var(--ink-dim);
-  border: 1px solid var(--dl-accent-line);
-}
+.dl-drawer-conn-label { color: var(--ink-mute); font-size: 11px; text-align: right; }
+.dl-drawer-conn-dot { width: 6px; height: 6px; border-radius: 999px; }
 .dl-drawer-foot { margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--dl-accent-line); display: flex; gap: 10px; }
 
 /* ─── Footer ──────────────────────────────────────────────── */

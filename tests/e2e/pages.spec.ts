@@ -1,9 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
-
 import { SITE_PAGES } from "../../src/lib/site-nav";
-import { expect, test } from "./fixtures";
-
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
+import { expect, test, violationsOf } from "./fixtures";
 
 for (const { href } of SITE_PAGES) {
   test(`${href} loads, fits the screen and is accessible`, async ({ page }) => {
@@ -16,8 +12,7 @@ for (const { href } of SITE_PAGES) {
     const sideways = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(sideways, "pixels of sideways scrolling").toBe(0);
 
-    const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-    expect(violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`)).toEqual([]);
+    expect(await violationsOf(page)).toEqual([]);
   });
 }
 

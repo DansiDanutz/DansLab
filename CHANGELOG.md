@@ -40,6 +40,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `/lab`: the build log shows real merges and releases from GitHub. The benches and the board are
   labelled as examples, and trend lines drawn from invented numbers are gone
 - Zmarty cover art no longer shows a win rate and a profit that nobody measured
+- An agent's details on the homepage list who that agent really works with. Before, all 17 showed the
+  same invented "last 30m" activity and two buttons that did nothing. The panel is now a real dialog:
+  it has a name, keeps the keyboard focus inside and gives it back
 - The comment toolbar works on Vercel previews; production still blocks it
 - Every page downloads about 110 KB less: the background animation used a full-size portrait for a
   120px circle. Phones also get a smaller poster for the newest episode

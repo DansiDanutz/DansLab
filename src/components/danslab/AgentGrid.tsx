@@ -41,6 +41,7 @@ export function AgentGrid({ onOpen }: { onOpen: (a: Agent) => void }) {
               key={f.id}
               type="button"
               className={`dl-filter ${filter === f.id ? "is-active" : ""}`}
+              aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
             >
               {f.label}
@@ -67,6 +68,7 @@ function AgentCard({ a, i, onOpen }: { a: Agent; i: number; onOpen: (a: Agent) =
       type="button"
       className="dl-card dl-card-bench"
       style={cssVar({ "--card-accent": a.color })}
+      aria-haspopup="dialog"
       onClick={() => onOpen(a)}
     >
       <div className="dl-card-bench-stripe" style={{ background: a.color }} />

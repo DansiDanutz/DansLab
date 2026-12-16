@@ -1,0 +1,47 @@
+import "./helpers/stub-css";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { connectionsOf } from "../../src/app/ecosystem/data";
+import { Drawer } from "../../src/components/danslab/Drawer";
+import { AGENTS, type Agent } from "../../src/lib/danslab-data";
+
+const agent = (id: string): Agent => {
+  const found = AGENTS.find((a) => a.id === id);
+  assert.ok(found, `no agent ${id}`);
+  return found;
+};
+const render = (a: Agent): string => renderToStaticMarkup(createElement(Drawer, { agent: a, onClose: () => {} }));
+
+test("connections are listed from both directions, with the other side's name", () => {
+  const finance = connectionsOf("finance");
+  assert.ok(finance.some(({ name, label }) => name === "Doctor" && label === "Spend + revenue"));
+  const doctor = connectionsOf("doctor");
+  assert.ok(doctor.some(({ name, label }) => name === "Finance" && label === "Spend + revenue"), "the receiving side lists it too");
+  for (const a of AGENTS) assert.ok(connectionsOf(a.id).length > 0, `${a.name} is connected to nobody`);
+});
+
+test("an agent's drawer shows its own connections, not the same list for everyone", () => {
+  const html = render(agent("doctor"));
+  for (const { name } of connectionsOf("doctor")) assert.ok(html.includes(name), name);
+  assert.notEqual(render(agent("doctor")).split("<ul")[1], render(agent("vector")).split("<ul")[1]);
+});
+
+test("the drawer makes no claims about recent activity and has no buttons that do nothing", () => {
+  for (const a of AGENTS) {
+    const html = render(a);
+    assert.doesNotMatch(html, /last 30m|agent console|DM via Telegram/i, a.name);
+    assert.equal(html.match(/<button/g)?.length, 1, "only the close button");
+    assert.match(html, /<a[^>]*href="\/ecosystem"/);
+  }
+});
+
+test("the drawer is a dialog named after the agent, and a project on the site is a real link", () => {
+  const html = render(agent("dexter"));
+  const [, titleId] = /<dialog[^>]*aria-labelledby="([^"]+)"/.exec(html) ?? [];
+  assert.ok(titleId, "the dialog has no name");
+  assert.ok(html.includes(`id="${titleId}"`));
+  assert.match(html, /<a[^>]*href="https:\/\/nervix\.ai"/);
+});

@@ -1,5 +1,5 @@
 import { samplePayload } from "../site/helpers/history-sample";
-import { expect, test } from "./fixtures";
+import { expect, test, violationsOf } from "./fixtures";
 
 test("an episode plays only after a press, inside the content policy", async ({ page }) => {
   await page.goto("/videos");
@@ -50,6 +50,28 @@ test("the skip link is first and moves focus to the content", async ({ page }) =
   await expect(page.getByRole("link", { name: /skip/i })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main")).toBeFocused();
+});
+
+test("an agent card opens its details, keeps the focus there and gives it back", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const card = page.getByRole("button", { name: /DansLabDoctor/ });
+  await card.press("Enter");
+
+  const dialog = page.getByRole("dialog", { name: "DansLabDoctor" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+  await expect(dialog.getByText("Spend + revenue")).toBeVisible();
+  expect(await violationsOf(page)).toEqual([]);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(card).toBeFocused();
+
+  // A press next to the panel closes it too, on screens wide enough to have such a place.
+  await card.click();
+  await page.mouse.click(4, 400);
+  await expect(dialog).toHaveCount(0);
 });
 
 test("a contact topic fills in the message", async ({ page }) => {

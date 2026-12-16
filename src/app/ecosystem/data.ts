@@ -154,3 +154,11 @@ export function nodeSize(agent: EcoAgent): number {
 
 // "DansLabAutoForge" reads as "AutoForge" on the map; the side panel keeps the full name.
 export const shortName = (name: string) => name.replace(/^DansLab(?=[A-Z])/, "");
+
+/** Everyone an agent works with, whichever side the connection is drawn from. */
+export function connectionsOf(id: string): readonly { id: string; name: string; label?: string; type: ConnType }[] {
+  return CONNECTIONS.filter((c) => c.from === id || c.to === id).map((c) => {
+    const other = c.from === id ? c.to : c.from;
+    return { id: c.id, name: shortName(AGENT_MAP.get(other)?.name ?? other), label: c.label, type: c.type };
+  });
+}

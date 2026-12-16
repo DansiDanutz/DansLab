@@ -44,7 +44,7 @@ export function HomeShell({ heroFeed, youtubeKpi, statusBand, episode, shipped, 
       <Products youtubeKpi={youtubeKpi} />
       {shipped}
       {community}
-      <Drawer agent={openAgent} onClose={() => setOpenAgent(null)} />
+      {openAgent && <Drawer agent={openAgent} onClose={() => setOpenAgent(null)} />}
     </>
   );
 }
