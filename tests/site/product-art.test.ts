@@ -36,3 +36,11 @@ test("animated covers pause for reduced-motion users", () => {
   assert.match(covers, /pauseAnimations\(\)/);
   assert.match(covers, /<svg ref=\{svgRef\}/);
 });
+
+// A figure drawn into cover art reads as a result the product achieved.
+test("cover art makes no performance or earnings claims", () => {
+  const art = ["ProductArt.tsx", "ProductCovers.tsx"]
+    .map((file) => readFileSync(new URL(`../../src/components/danslab/${file}`, import.meta.url), "utf8"))
+    .join("");
+  assert.doesNotMatch(art, /WIN RATE|\bPNL\b|\+\$\d/i);
+});

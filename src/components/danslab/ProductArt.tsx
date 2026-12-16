@@ -271,10 +271,10 @@ function ZmartyArt({ color = "#d4a017" }: { color?: string }) {
       </svg>
       <div style={{ position: "absolute", left: 10, top: 8, display: "flex", flexDirection: "column", gap: 2 }}>
         <div style={{ fontFamily: "JetBrains Mono,monospace", fontSize: 8, color, letterSpacing: ".2em", fontWeight: 700 }}>◢ BTC / USDT · 4H</div>
-        <div style={{ fontFamily: "Newsreader,serif", fontSize: 20, fontWeight: 500, color: "#fafafa", letterSpacing: "-.01em", lineHeight: 1 }}>96.2<span style={{ fontSize: 12, color: "#22c55e" }}>%</span></div>
-        <div style={{ fontFamily: "JetBrains Mono,monospace", fontSize: 7, color: "#b9b1a4", letterSpacing: ".15em" }}>WIN RATE</div>
+        <div style={{ fontFamily: "Newsreader,serif", fontSize: 20, fontWeight: 500, color: "#fafafa", letterSpacing: "-.01em", lineHeight: 1 }}>Regime</div>
+        <div style={{ fontFamily: "JetBrains Mono,monospace", fontSize: 7, color: "#b9b1a4", letterSpacing: ".15em" }}>DETECTION</div>
       </div>
-      <div style={{ position: "absolute", right: 8, top: 14, fontFamily: "JetBrains Mono,monospace", fontSize: 8, color: "#22c55e", padding: "1px 5px", border: "1px solid #22c55e", borderRadius: 2, background: "rgba(0,0,0,.4)" }}>+$4,218 ▲</div>
+      <div style={{ position: "absolute", right: 8, bottom: 8, fontFamily: "JetBrains Mono,monospace", fontSize: 8, color: "#22c55e", padding: "1px 5px", border: "1px solid #22c55e", borderRadius: 2, background: "rgba(0,0,0,.4)" }}>PRE-TRADE BRIEF</div>
     </ArtFrame>
   );
 }
