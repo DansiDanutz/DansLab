@@ -4,6 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { samplePayload } from "./helpers/history-sample";
+import { BriefCard } from "../../src/components/history/cards";
 import { TradingTipsHistoryView } from "../../src/components/history/TradingTipsHistoryView";
 import { parseTradingHistoryPayload, type TradingHistoryPayload } from "../../src/lib/trading-tips-history";
 
@@ -41,11 +42,38 @@ test("a tip with any field broken never crashes the page, and the other tips sta
   });
 });
 
-test("a brief with any field broken never crashes the page", () => {
+// The brief as the "By 12h Brief" tab shows it, in both languages; null when the parser skipped it.
+function renderBrief(raw: object): string | null {
+  const parsed = parseTradingHistoryPayload({ ...good, briefs: [raw] })?.briefs[0];
+  if (!parsed) return null;
+  return (["en", "ro"] as const)
+    .map((lang) => renderToStaticMarkup(createElement(BriefCard, { brief: parsed, lang, onLang: () => {} })))
+    .join("");
+}
+
+test("a brief with any field broken never crashes either tab", () => {
   console.error = () => {};
-  withEveryFieldBroken(brief, (broken, label) => {
+  const check = (broken: object, label: string) => {
     assert.ok(render({ ...good, briefs: [broken, { ...brief, id: "kept" }] }).includes("/USDT"), label);
-  });
+    renderBrief(broken);
+  };
+  withEveryFieldBroken(brief, check);
+  withEveryFieldBroken(brief.samanthaBriefing, (broken, label) => check({ ...brief, samanthaBriefing: broken }, label));
+  for (const value of BAD_VALUES) {
+    check({ ...brief, avoidList: [value] }, "avoidList entry");
+    check({ ...brief, next12hChecklist: [value] }, "checklist entry");
+  }
+});
+
+test("entries that only miss what the page can do without are still shown", () => {
+  console.error = (message: string) => assert.fail(message);
+  for (const value of [undefined, null]) {
+    const plainTip = { ...tip, symbol: "PLAIN", outcome: value, thesis: value, risks: value, zmartyConfirm: value };
+    assert.match(render({ ...good, tips: [plainTip] }), /PLAIN\/USDT/);
+    assert.ok(renderBrief({ ...brief, samanthaBriefing: value }));
+    const note = { status: value, announcedAt: value, en: "Only English", ro: value };
+    assert.match(renderBrief({ ...brief, samanthaBriefing: note }) ?? "", /Only English/);
+  }
 });
 
 test("a brief keeps its good setups and loses the broken ones", () => {
