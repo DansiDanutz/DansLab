@@ -337,6 +337,7 @@
   border: 0;
   color: var(--ink);
   font-size: 13px;
+  min-height: 36px;
   min-width: 190px;
   outline: none;
 }

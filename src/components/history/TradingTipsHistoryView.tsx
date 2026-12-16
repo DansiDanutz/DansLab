@@ -31,34 +31,9 @@ import {
   type TradingHistoryLoadResult,
   type TradingTipItem,
 } from "@/lib/trading-tips-history";
+import { formatUtcTime } from "@/lib/utc-time";
 
 const AUTO_REFRESH_MS = 60_000;
-
-function formatTimestamp(iso: string | null | undefined): string {
-  if (!iso) return "Not synced yet";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZoneName: "short",
-  }).format(d);
-}
-
-function formatShortTime(iso: string | null | undefined): string {
-  if (!iso) return "—";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(d);
-}
 
 function directionClass(dir: TradingTipItem["direction"]): string {
   if (dir === "LONG") return "is-long";
@@ -94,7 +69,7 @@ function TipCard({
         <div className="th-tip-status">
           <span className={`th-outcome-badge is-${outcome.tone}`}>{outcome.label}</span>
           <time className="th-time" dateTime={tip.generatedAt}>
-            {formatShortTime(tip.generatedAt)}
+            {formatUtcTime(tip.generatedAt)}
           </time>
         </div>
       </header>
@@ -166,7 +141,7 @@ function TipCard({
             <span>
               Samantha → Dan{" "}
               {brief.samanthaBriefing.status === "spoken" && brief.samanthaBriefing.announcedAt
-                ? `· Spoken ${formatShortTime(brief.samanthaBriefing.announcedAt)}`
+                ? `· Spoken ${formatUtcTime(brief.samanthaBriefing.announcedAt)}`
                 : "· Queued for Mac Studio speakers"}
             </span>
           </div>
@@ -180,7 +155,7 @@ function TipCard({
         </span>
         <span>
           Regime: <strong>{formatRegimeLabel(tip.marketRegime)}</strong> · Valid until{" "}
-          {formatShortTime(tip.expiresAt)}
+          {formatUtcTime(tip.expiresAt)}
         </span>
       </footer>
     </article>
@@ -293,7 +268,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
           <Radio size={13} aria-hidden /> Source: <strong>{payload.source}</strong>
         </span>
         <span>
-          <Clock size={13} aria-hidden /> Last published: <strong>{formatTimestamp(payload.updatedAt)}</strong>
+          <Clock size={13} aria-hidden /> Last published: <strong>{formatUtcTime(payload.updatedAt, { withYear: true, fallback: "Not synced yet" })}</strong>
         </span>
         <span>
           Cadence: <strong>Every {payload.scheduleHours}h</strong>
@@ -384,9 +359,9 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
               <div className="th-panel-eyebrow">1H BINANCE FUTURES CANDLE REPLAY · SL-FIRST TIE-BREAK</div>
               <h2>AI Model Leaderboard</h2>
             </div>
-            <span className="th-time">Evaluated {formatShortTime(scorecard.evaluatedAt)}</span>
+            <span className="th-time">Evaluated {formatUtcTime(scorecard.evaluatedAt)}</span>
           </div>
-          <div className="th-table-wrap">
+          <div className="th-table-wrap" role="region" aria-label="AI model leaderboard table" tabIndex={0}>
             <table className="th-table">
               <thead>
                 <tr>
@@ -447,11 +422,10 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
 
       {/* Controls & Filters */}
       <section className="th-controls" aria-label="Filter trading tips history">
-        <div className="th-control-group" role="tablist" aria-label="History view mode">
+        <div className="th-control-group" role="group" aria-label="History view mode">
           <button
             type="button"
-            role="tab"
-            aria-selected={viewMode === "tips"}
+            aria-pressed={viewMode === "tips"}
             className={`th-chip ${viewMode === "tips" ? "is-active" : ""}`}
             onClick={() => setViewMode("tips")}
           >
@@ -459,8 +433,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={viewMode === "briefs"}
+            aria-pressed={viewMode === "briefs"}
             className={`th-chip ${viewMode === "briefs" ? "is-active" : ""}`}
             onClick={() => setViewMode("briefs")}
           >
@@ -468,11 +441,12 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
           </button>
         </div>
 
-        <div className="th-control-group" aria-label="Direction filter">
+        <div className="th-control-group" role="group" aria-label="Direction filter">
           {(["ALL", "LONG", "SHORT", "WAIT"] as const).map((dir) => (
             <button
               key={dir}
               type="button"
+              aria-pressed={direction === dir}
               className={`th-chip ${direction === dir ? "is-active" : ""}`}
               onClick={() => setDirection(dir)}
             >
@@ -481,12 +455,12 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
           ))}
         </div>
 
-        <div className="th-control-group" aria-label="Outcome filter">
+        <div className="th-control-group" role="group" aria-label="Outcome filter">
           {(
             [
               ["ALL", "All Outcomes"],
-              ["WIN", "Wins (TP1/TP2)"],
-              ["LOSS", "Losses (SL)"],
+              ["WIN", "Wins"],
+              ["LOSS", "Losses"],
               ["OPEN", "Open"],
               ["UNGRADED", "Pending"],
             ] as const
@@ -494,6 +468,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
             <button
               key={val}
               type="button"
+              aria-pressed={outcome === val}
               className={`th-chip ${outcome === val ? "is-active" : ""}`}
               onClick={() => setOutcome(val)}
             >
@@ -568,7 +543,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
               <header className="th-brief-head">
                 <div>
                   <div className="th-panel-eyebrow">
-                    {formatTimestamp(brief.generatedAt)} · {brief.providerUsed} ({brief.modelUsed})
+                    {formatUtcTime(brief.generatedAt, { withYear: true })} · {brief.providerUsed} ({brief.modelUsed})
                   </div>
                   <h2>{brief.headline}</h2>
                 </div>
@@ -594,13 +569,14 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
                       <span>
                         Samantha Spoken Briefing to Dan{" "}
                         {brief.samanthaBriefing.status === "spoken" && brief.samanthaBriefing.announcedAt
-                          ? `· Delivered ${formatTimestamp(brief.samanthaBriefing.announcedAt)}`
+                          ? `· Delivered ${formatUtcTime(brief.samanthaBriefing.announcedAt, { withYear: true })}`
                           : "· Queued on Mac Studio"}
                       </span>
                     </div>
                     <div className="th-lang-switch">
                       <button
                         type="button"
+                        aria-pressed={samanthaLang === "en"}
                         className={`th-chip th-chip-xs ${samanthaLang === "en" ? "is-active" : ""}`}
                         onClick={() => setSamanthaLang("en")}
                       >
@@ -608,6 +584,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
                       </button>
                       <button
                         type="button"
+                        aria-pressed={samanthaLang === "ro"}
                         className={`th-chip th-chip-xs ${samanthaLang === "ro" ? "is-active" : ""}`}
                         onClick={() => setSamanthaLang("ro")}
                       >
