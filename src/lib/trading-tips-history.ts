@@ -7,6 +7,10 @@ export type SetupOutcomeStatus =
   | "SL_HIT"
   | "EXPIRED_WIN"
   | "EXPIRED_LOSS"
+  /** The price never reached the entry zone while the tip was valid. */
+  | "UNFILLED"
+  /** The stop traded before the entry did, so the tip was void before anyone could enter. */
+  | "INVALIDATED"
   | "OPEN"
   | "NO_DATA";
 
@@ -339,6 +343,10 @@ export function formatOutcomeBadge(outcome: TradingTipOutcome | null | undefined
       return { label: `12H LOSS${rText}`, tone: "loss" };
     case "OPEN":
       return { label: `LIVE OPEN${rText}`, tone: "open" };
+    case "UNFILLED":
+      return outcome.resolved ? { label: "ENTRY NOT REACHED", tone: "muted" } : { label: "WAITING FOR ENTRY", tone: "open" };
+    case "INVALIDATED":
+      return { label: "VOID · STOP BEFORE ENTRY", tone: "muted" };
     default:
       return { label: "NO CANDLES", tone: "muted" };
   }

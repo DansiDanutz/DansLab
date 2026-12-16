@@ -95,6 +95,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Voice control: episode posters and the `/ecosystem` map answer to the words shown on them
 - Counters no longer start at 0 without JavaScript or with reduced motion
 - Three ship log tests no longer fail on Node 22.18 (they passed on the newer 22.x that CI uses)
+- `/history` says why a tip has no result: the price never reached the entry, or the stop came first. Both
+  were labelled "NO CANDLES", as if the data were missing
 
 ## Site rebuild — 2026-05-21 to 2026-12-14
 

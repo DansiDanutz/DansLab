@@ -14,6 +14,7 @@ import {
   formatTipPrice,
   mergeRefreshedHistory,
   parseTradingHistoryPayload,
+  type SetupOutcomeStatus,
 } from "../../src/lib/trading-tips-history";
 
 samplePayload.tips = samplePayload.briefs[0].setups;
@@ -59,6 +60,18 @@ test("fetchTradingTipsHistory falls back from GitHub API to raw GitHub feed clea
   assert.equal(result.feedSource, "github-raw");
   assert.equal(result.error, null);
   assert.equal(result.payload.tips.length, 2);
+});
+
+test("a tip that was never entered says why instead of claiming that candles are missing", () => {
+  const graded = samplePayload.tips[0].outcome;
+  assert.ok(graded);
+  const neverEntered = { ...graded, realizedR: null, pnlPct: null, exitPrice: null };
+  const badge = (status: SetupOutcomeStatus, resolved: boolean) => formatOutcomeBadge({ ...neverEntered, status, resolved });
+
+  assert.deepEqual(badge("UNFILLED", true), { label: "ENTRY NOT REACHED", tone: "muted" });
+  assert.deepEqual(badge("UNFILLED", false), { label: "WAITING FOR ENTRY", tone: "open" });
+  assert.deepEqual(badge("INVALIDATED", true), { label: "VOID · STOP BEFORE ENTRY", tone: "muted" });
+  assert.deepEqual(badge("NO_DATA", true), { label: "NO CANDLES", tone: "muted" });
 });
 
 test("format helpers and SSR History view render all tips, scorecard, and Samantha relay cleanly", () => {
