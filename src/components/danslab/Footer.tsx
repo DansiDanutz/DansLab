@@ -2,10 +2,12 @@ import Link from "next/link";
 import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
 import { SITE_PAGES } from "@/lib/site-nav";
 
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const COMMIT_SHA = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7);
 
 export function Footer() {
+  // Filled in by next.config.mjs while building. Pages are also rendered again later, so the
+  // current date here would drift away from the deploy.
+  const buildDate = process.env.BUILD_DATE;
   return (
     <footer className="dl-footer">
       <div className="dl-wrap">
@@ -54,7 +56,7 @@ export function Footer() {
       <div className="dl-footer-bottom">
         <span>(c) 2026 DANSLAB | POWERED BY HERMES</span>
         <span>
-          2 DROPLETS + MAC STUDIO | LAST DEPLOY {BUILD_DATE}
+          2 DROPLETS + MAC STUDIO{buildDate && ` | LAST DEPLOY ${buildDate}`}
           {COMMIT_SHA && (
             <>
               {" | "}

@@ -53,6 +53,8 @@ const FONT_HEADERS = [{ key: "Cache-Control", value: "public, max-age=31536000, 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Written into the code at build time, for the "last deploy" line in the footer.
+  env: { BUILD_DATE: new Date().toISOString().slice(0, 10) },
   // Keep titles and descriptions in <head> on dynamic pages, for every visitor. Next streams them
   // into <body> by default, where simple crawlers and link previews do not look.
   htmlLimitedBots: /.*/,

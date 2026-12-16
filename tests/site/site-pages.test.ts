@@ -40,3 +40,11 @@ test("the rendered footer links every page except Home, Contact included", () =>
     { href: "/contact", label: "Contact" },
   ]);
 });
+
+test("the footer dates the deploy from the build, not from when the page is rendered", () => {
+  const render = () => renderToStaticMarkup(createElement(Footer));
+  process.env.BUILD_DATE = "2026-01-31";
+  assert.match(render(), /MAC STUDIO \| LAST DEPLOY 2026-01-31/);
+  delete process.env.BUILD_DATE;
+  assert.doesNotMatch(render(), /LAST DEPLOY/);
+});

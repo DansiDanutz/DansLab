@@ -69,6 +69,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
 - `/OpenPoker-roadmap` failed to hydrate on about one in eight first loads after a server start; it
   is now rebuilt every five minutes instead of on each visit
+- "Last deploy" in the footer is the date of the build. Pages that refresh themselves showed the day
+  the server last started
 - White text on the main buttons stays readable while the mouse is over them
 - `/showcase.html` works with screen readers: page landmark, headings in order, a real roster table
   and a build log that the keyboard can scroll
