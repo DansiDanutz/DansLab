@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
+import { embedUrl, thumbnailUrl } from "../../src/lib/spotlight";
 import { TASKS_URL } from "../../src/lib/tasks/config";
 
 type Config = Readonly<{ poweredByHeader?: boolean; headers: () => Promise<{ source: string; headers: { key: string; value: string }[] }[]> }>;
@@ -40,12 +41,10 @@ test("scripts only load from the site itself, and eval is off outside developmen
 
 test("the policy allows what the pages really use: episodes, thumbnails, tasks and the viewer", async () => {
   const csp = await policy();
-  const player = readFileSync(join(process.cwd(), "src/components/danslab/VideoCard.tsx"), "utf8");
   const viewer = readFileSync(join(process.cwd(), "public/viewer.html"), "utf8");
-  const [playerOrigin] = player.match(/https:\/\/www\.youtube[\w.-]+/) ?? [];
   const [viewerOrigin] = viewer.match(/https:\/\/[a-z]+\.supabase\.co/) ?? [];
-  assert.ok(playerOrigin && csp.get("frame-src")?.includes(playerOrigin));
-  assert.ok(csp.get("img-src")?.includes("https://i.ytimg.com"));
+  assert.ok(csp.get("frame-src")?.includes(new URL(embedUrl("abc123DEF45")).origin));
+  assert.ok(csp.get("img-src")?.includes(new URL(thumbnailUrl("abc123DEF45", "hqdefault")).origin));
   assert.ok(viewerOrigin && csp.get("connect-src")?.includes(viewerOrigin));
   assert.ok(csp.get("connect-src")?.includes(TASKS_URL));
   assert.ok(csp.get("media-src")?.includes(TASKS_URL), "task videos play from the tasks project");

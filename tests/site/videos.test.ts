@@ -69,10 +69,11 @@ test("a long description is cut at a sentence", () => {
   assert.ok(summary.endsWith("."));
 });
 
-test("a card shows the player, date, summary and the YouTube and Skool links", () => {
+test("a card shows a poster to play, date, summary and the YouTube and Skool links", () => {
   const html = renderCard(SAMPLE);
-  assert.match(html, /<iframe[^>]*src="https:\/\/www\.youtube-nocookie\.com\/embed\/abc123DEF45"/);
-  assert.match(html, /loading="lazy"/);
+  assert.match(html, /<button[^>]*aria-label="Play The Sample"/);
+  assert.match(html, /<img[^>]*src="https:\/\/i\.ytimg\.com\/vi\/abc123DEF45\/sddefault\.jpg"/);
+  assert.match(html, /<img[^>]*loading="lazy"/);
   assert.match(html, /1 Dec 2026/);
   assert.match(html, /A short summary\./);
   assert.match(html, /href="https:\/\/www\.youtube\.com\/watch\?v=abc123DEF45"/);
@@ -81,8 +82,15 @@ test("a card shows the player, date, summary and the YouTube and Skool links", (
   assert.doesNotMatch(html, /Latest/);
 });
 
-test("the newest card is marked Latest", () => {
-  assert.match(renderCard(SAMPLE, true), /Latest/);
+test("the newest card is marked Latest and loads a sharp poster at once", () => {
+  const html = renderCard(SAMPLE, true);
+  assert.match(html, /Latest/);
+  assert.match(html, /\/abc123DEF45\/maxresdefault\.jpg/);
+  assert.doesNotMatch(html, /loading="lazy"/);
+});
+
+test("no YouTube player loads until a visitor presses play", () => {
+  assert.doesNotMatch(renderCard(SAMPLE) + renderCard(SAMPLE, true), /<iframe/);
 });
 
 test("the Skool post carries the title, summary and watch link", () => {

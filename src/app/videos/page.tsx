@@ -3,6 +3,7 @@ import { VideoCard } from "@/components/danslab/VideoCard";
 import { SKOOL_URL, VIDEOS, YOUTUBE_CHANNEL_URL, mergeVideos } from "@/lib/videos";
 import { fetchChannelVideos } from "@/lib/youtube-feed";
 import { pageMetadata } from "@/lib/page-metadata";
+import "@/styles/spotlight.css";
 
 // Rebuilt at most once an hour, so a new upload appears without a deploy.
 export const revalidate = 3600;

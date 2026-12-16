@@ -2087,7 +2087,11 @@ html, body {
   .video-card-latest h2 { font-size: 30px; }
 }
 .video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
-.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video-frame .spot-frame { border-radius: 0; }
+.video-card:not(.video-card-latest) .spot-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; box-shadow: 0 0 0 6px rgba(192, 57, 43, 0.22); }
+.video-card:not(.video-card-latest) .spot-play svg { width: 26px; height: 26px; }
+.video-card:not(.video-card-latest) .spot-play::after { animation: none; }
+.video-card:not(.video-card-latest) .spot-poster-tag { display: none; }
 .video-badge {
   position: absolute; left: 12px; top: 12px;
   padding: 4px 10px;
