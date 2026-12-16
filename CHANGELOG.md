@@ -39,6 +39,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `/tasks` page stays out
 - `/audit` checks the login in the page itself as well as in the middleware, so a request that skips
   the middleware is still refused
+- Node is capped at 26, the version production already runs, and CI now tests that version. The open
+  range let Vercel move the site to a new major by itself while CI tested Node 22
 - The YouTube feed is retried once when YouTube answers 5xx
 - `/lab`: the build log shows real merges and releases from GitHub. The benches and the board are
   labelled as examples, and trend lines drawn from invented numbers are gone

@@ -13,6 +13,18 @@ const ROOT = process.cwd();
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const deps = { ...pkg.dependencies, ...pkg.devDependencies } as Record<string, string>;
 
+// Vercel picks the newest Node that "engines" allows, over its own project setting. An open
+// range moved production to a new major by itself while CI kept testing an older one.
+test("CI tests the Node version production runs, and a new major needs a change here", () => {
+  const major = Number(readFileSync(join(ROOT, ".nvmrc"), "utf8"));
+  assert.equal(pkg.engines.node, `>=22 <${major + 1}`);
+
+  const ci = readFileSync(join(ROOT, ".github/workflows/ci.yml"), "utf8");
+  const setups = ci.match(/uses: actions\/setup-node@/g) ?? [];
+  assert.ok(setups.length > 0);
+  assert.equal((ci.match(/node-version-file: "\.nvmrc"/g) ?? []).length, setups.length);
+});
+
 test("Tailwind 4 is set up CSS-first through @tailwindcss/postcss", async () => {
   assert.match(deps.tailwindcss, /^\^?4\./);
   assert.ok(deps["@tailwindcss/postcss"], "@tailwindcss/postcss is a dependency");

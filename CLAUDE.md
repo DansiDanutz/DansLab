@@ -5,7 +5,7 @@ Guidance for Claude (and any other coding agent) working in this repository.
 ## What this is
 
 The public website for Dan's Lab, deployed on Vercel at https://danslab.vercel.app.
-Next.js 15 App Router, React 18, TypeScript (strict), Tailwind CSS 4, ESLint 10, Node 22.
+Next.js 15 App Router, React 18, TypeScript (strict), Tailwind CSS 4, ESLint 10, Node 26.
 
 It is a mostly static showcase site: the agent fleet, products, YouTube episodes,
 the lab story, a live ship log and a product status board. A few pages read live
@@ -14,7 +14,7 @@ data at request time (GitHub, YouTube RSS, the trading-tips feed, Supabase).
 ## Commands
 
 ```bash
-npm ci            # install (engine-strict: Node >= 22, see .nvmrc)
+npm ci            # install (engine-strict: Node 22 to 26; CI and production run 26, see .nvmrc)
 npm run dev       # local dev server
 npm run lint      # eslint . (flat config in eslint.config.mjs)
 npm run build     # production build (what Vercel runs)

@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=22 <27"
   },
   "description": "DansLab website: the agent fleet, its products and live lab data. Next.js 15 on Vercel.",
   "scripts": {

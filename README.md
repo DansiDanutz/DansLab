@@ -61,7 +61,7 @@ packages/
 
 ## Development
 
-Requires Node 22+.
+Requires Node 22 to 26. CI and production run 26 (`.nvmrc`).
 
 ```bash
 npm install
