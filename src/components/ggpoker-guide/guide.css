@@ -31,7 +31,8 @@
 .gg-guide h1:focus, .gg-guide h2:focus { outline: none; }
 .gg-guide .gg-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .gg-guide .gg-skip { position: fixed; top: -100px; left: 20px; z-index: 100; background: var(--gg-gold); color: #17120c; padding: 10px 16px; border-radius: 6px; }
-.gg-guide .gg-skip:focus { top: 10px; }
+/* Below the 65px site header, which sits above the guide. */
+.gg-guide .gg-skip:focus { top: 76px; }
 .gg-guide .gg-masthead { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding: 28px 0 24px; border-bottom: 1px solid var(--gg-line); }
 .gg-guide .gg-guide-brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; letter-spacing: -.03em; }
 .gg-guide .gg-guide-brand b { display: block; font-size: 10px; line-height: 1.5; letter-spacing: .04em; color: var(--gg-dim); font-weight: 400; }

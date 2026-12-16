@@ -96,6 +96,11 @@
     .stat { padding: 20px 14px 18px; }
     .stat b { font-size: 1.6rem; }
   }
+  @media (max-width: 400px) {
+    .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+    .stat, .stat:nth-child(4) { border-left: 1px solid var(--line); padding-left: 18px; }
+    .stat:nth-child(odd) { border-left: none; padding-left: 0; }
+  }
 
   /* ── Sections ─────────────────────────── */
   section { padding: 72px 0; border-bottom: 1px solid var(--line); }

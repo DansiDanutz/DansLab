@@ -1,6 +1,6 @@
 import { GUIDE_CHAPTERS } from "../../src/lib/ggpoker-guide/data";
 import { SITE_PAGES } from "../../src/lib/site-nav";
-import { expect, test, tinyParagraphsOf, violationsOf } from "./fixtures";
+import { cutOffTextOf, expect, test, tinyParagraphsOf, violationsOf } from "./fixtures";
 
 for (const { href } of SITE_PAGES) {
   test(`${href} loads, fits the screen and is accessible`, async ({ page }) => {
@@ -18,6 +18,17 @@ for (const { href } of SITE_PAGES) {
   });
 }
 
+// 320px is the smallest phone, and what a laptop shows at 400% zoom.
+test("nothing is cut off on a 320px screen", async ({ page }) => {
+  test.slow();
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of [...SITE_PAGES.map(({ href }) => href), "/showcase.html"]) {
+    await page.goto(path);
+    expect(await cutOffTextOf(page), path).toEqual([]);
+  }
+});
+
 test("the showcase page outside the app is accessible too", async ({ page }) => {
   await page.goto("/showcase.html");
   expect(await violationsOf(page)).toEqual([]);
@@ -33,6 +44,14 @@ test("every chapter of the poker guide is accessible, sources opened", async ({ 
     expect(await tinyParagraphsOf(page), id).toEqual([]);
     expect(await violationsOf(page), id).toEqual([]);
   }
+});
+
+test("the poker guide's own skip link is not hidden behind the header", async ({ page }) => {
+  await page.goto("/GGPokerAdmin");
+  const skip = page.getByRole("link", { name: "Sari la capitol" });
+  await skip.focus();
+  // A click that something else would catch fails here.
+  await skip.click({ trial: true, timeout: 5000 });
 });
 
 test("an unknown address shows the 404 page", async ({ page, problems }) => {

@@ -1257,7 +1257,7 @@ html, body {
 .lab-floor {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 14px;
   padding-top: 24px;
 }
@@ -1390,7 +1390,7 @@ html, body {
 .lab-team-founder { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; margin-bottom: 32px; }
 .lab-team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 16px;
 }
 .lab-team-card {
@@ -1452,7 +1452,7 @@ html, body {
 /* ships */
 .lab-ships-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 14px;
 }
 .lab-ship {
@@ -1692,7 +1692,7 @@ html, body {
 .seme-decision-out { display: flex; gap: 14px; align-items: center; margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); flex-wrap: wrap; }
 .seme-decision-out b { color: var(--gold-hot); font-weight: 700; }
 
-.seme-surfaces { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.seme-surfaces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 14px; }
 .seme-surface {
   display: flex; flex-direction: column; gap: 10px;
   padding: 18px;

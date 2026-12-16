@@ -36,6 +36,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The menu collapses to the button below 1360px; with 13 links it used to wrap and stick out
 - Muted greys are lighter and footer links taller, so every page passes the axe WCAG 2.2 AA checks
 - No paragraph is smaller than 12px. The footer, the contact note and the poker guide went down to 9px
+- Nothing is cut off on a 320px screen: `/lab` lost the edge of its agent cards there. The poker guide's
+  skip link now opens below the header instead of behind it
 - The sitemap is derived from `SITE_PAGES`, which adds the missing `/OpenPoker-roadmap`; the private
   `/tasks` page stays out
 - `/audit` checks the login in the page itself as well as in the middleware, so a request that skips

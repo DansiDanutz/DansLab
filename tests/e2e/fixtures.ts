@@ -50,4 +50,18 @@ export async function tinyParagraphsOf(page: Page): Promise<string[]> {
   }, SMALLEST_PARAGRAPH_PX);
 }
 
+/** Visible text that runs past the right edge and cannot be scrolled to. */
+export async function cutOffTextOf(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const edge = document.documentElement.clientWidth + 1;
+    const scrolls = (element: Element | null): boolean =>
+      element !== null && (/auto|scroll/.test(getComputedStyle(element).overflowX) || scrolls(element.parentElement));
+    return [...document.querySelectorAll("h1, h2, h3, p, li, a, button, label, b, span")]
+      .filter((element) => element.checkVisibility() && element.textContent?.trim())
+      .filter((element) => element.getBoundingClientRect().right > edge && !element.closest("[aria-hidden=true]"))
+      .filter((element) => !scrolls(element.parentElement))
+      .map((element) => `${element.tagName}: ${element.textContent?.trim().slice(0, 60)}`);
+  });
+}
+
 export { expect };
