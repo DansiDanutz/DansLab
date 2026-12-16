@@ -74,6 +74,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the server last started
 - `/tasks` and the Romanian briefings on `/history` are marked as Romanian, so screen readers
   pronounce them right
+- GrokBot is described by the work it does now, research for Fake / Real. Paper trading was retired
+  in October
 - White text on the main buttons stays readable while the mouse is over them
 - `/showcase.html` works with screen readers: page landmark, headings in order, a real roster table
   and a build log that the keyboard can scroll

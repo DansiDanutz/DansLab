@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { connectionsOf } from "../../src/app/ecosystem/data";
+import { CONNECTIONS, connectionsOf } from "../../src/app/ecosystem/data";
 import { Drawer } from "../../src/components/danslab/Drawer";
 import { AGENTS, type Agent } from "../../src/lib/danslab-data";
 
@@ -44,4 +44,9 @@ test("the drawer is a dialog named after the agent, and a project on the site is
   assert.ok(titleId, "the dialog has no name");
   assert.ok(html.includes(`id="${titleId}"`));
   assert.match(html, /<a[^>]*href="https:\/\/nervix\.ai"/);
+});
+
+test("no agent is shown doing paper trading, which the lab retired in October 2026", () => {
+  const shown = [...AGENTS.map((a) => `${a.role} ${a.desc}`), ...CONNECTIONS.map((c) => c.label ?? "")];
+  assert.deepEqual(shown.filter((text) => /paper[- ]trad/i.test(text)), []);
 });

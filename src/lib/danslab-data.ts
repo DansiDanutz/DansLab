@@ -72,8 +72,8 @@ export const AGENTS: Agent[] = [
     desc: "Curates agent memory twice a week so every agent wakes with the team's context." },
   { id: "ssh", name: "DansLabSSH", role: "Connections", type: "support", color: "#06b6d4", initials: "SH", status: "online",
     desc: "Tailscale SSH from the Mac Studio to the Dexter and Nano droplets." },
-  { id: "grokbot", name: "GrokBot", role: "Trading Reviewer", type: "support", color: "#e5e7eb", initials: "GB", status: "online",
-    desc: "Grok-powered reviewer on the Mac Studio. Checks the 30-minute paper-trading comparison and reports what worked. Paper only, never live orders." },
+  { id: "grokbot", name: "GrokBot", role: "Research Reviewer", type: "support", color: "#e5e7eb", initials: "GB", status: "online",
+    desc: "Grok-powered researcher for Fake / Real. Looks for extra sources on recent scans and sends them back through GitHub, where a second model checks each claim before it is shown." },
   { id: "supabase", name: "DansLabSupabase", role: "Database", type: "support", color: "#34d399", initials: "SB", status: "online",
     desc: "Database operations across the lab's Supabase projects." },
 ];

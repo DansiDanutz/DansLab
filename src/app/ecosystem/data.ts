@@ -67,7 +67,7 @@ export const CONNECTIONS: Connection[] = [
   { id: "vector-model", from: "vector", to: "model", type: "data" },
   { id: "vector-supabase", from: "vector", to: "supabase", type: "data" },
   { id: "pope-github", from: "pope", to: "github", type: "data", label: "CI + PRs" },
-  { id: "grokbot-david", from: "grokbot", to: "david", type: "data", label: "Paper-trade review" },
+  { id: "grokbot-github", from: "grokbot", to: "github", type: "data", label: "Fake / Real research" },
   { id: "github-vercel", from: "github", to: "vercel", type: "deploy", label: "Auto Deploy" },
 ];
 
