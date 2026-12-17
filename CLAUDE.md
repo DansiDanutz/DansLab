@@ -24,10 +24,9 @@ npx tsc --noEmit -p .   # type check
 npm run freshness # live check of danslab.vercel.app (network; exits 1 if anything is stale)
 ```
 
-CI (`.github/workflows/ci.yml`) runs two required checks on every PR to `main`:
-**"Lint, build, test"** (`npm ci`, lint, build, test) and **"Production dependency audit"**
-(`npm audit --omit=dev --audit-level=high`). A third job, **"Browser checks"**,
-runs the Playwright suite; it is not a required check yet.
+CI (`.github/workflows/ci.yml`) runs three required checks on every PR to `main`:
+**"Lint, build, test"** (`npm ci`, lint, build, test), **"Production dependency audit"**
+(`npm audit --omit=dev --audit-level=high`) and **"Browser checks"** (the Playwright suite).
 Run lint, build and test before pushing.
 
 ## Where things live

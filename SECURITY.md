@@ -1,7 +1,8 @@
 # Security
 
 Found a vulnerability in this site or in `packages/openclaw-logger`? **Please do not open a public
-issue.** Write to Dan through https://danslab.vercel.app/contact with:
+issue.** Report it privately at https://github.com/DansiDanutz/DansLab/security/advisories/new, or
+write to Dan through https://danslab.vercel.app/contact, with:
 
 - the page or file, and what an attacker could do
 - the steps to reproduce it
