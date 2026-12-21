@@ -59,7 +59,7 @@ export const RECIPE: RecipeStep[] = [
 const PRS_STAT = STATS.find((stat) => stat.label === "PRs merged");
 export const PRS_MERGED_30D = PRS_STAT?.value ?? 0;
 export const PRS_MERGED_UNIT = PRS_STAT?.suffix ?? "";
-const ACTIVE_REPOS = 152;
+const ACTIVE_REPOS = 53;
 const DROPLETS = 2;
 
 export const INSTRUMENTS: Instrument[] = [
