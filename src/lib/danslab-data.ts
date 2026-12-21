@@ -38,7 +38,7 @@ export const AGENTS: Agent[] = [
   // MAIN AGENTS — two droplets + the Mac Studio
   { id: "dexter", name: "Dexter", role: "Senior Developer", type: "main", color: "#3b82f6", initials: "DX", project: "nervix.ai", product: "Nervix", droplet: "46.101.•.•",
     desc: "Senior dev on the Dexter droplet. Owns the NERVIX backend, CrawdBot and DevOps. Target: 10 verified closures a day." },
-  { id: "david", name: "David", role: "Fleet Orchestrator", type: "main", color: "#22c55e", initials: "DV", project: "nervix.ai", product: "Nervix", droplet: "Mac Studio", model: "OmniRoute → GPT-5.4",
+  { id: "david", name: "David", role: "Fleet Orchestrator", type: "main", color: "#22c55e", initials: "DV", project: "nervix.ai", product: "Nervix", droplet: "Mac Studio",
     desc: "Mac Studio orchestrator. Assigns the work, verifies the evidence, closes or escalates, hand-in-hand with Hermes. Bridges Supabase, Vercel and GitHub." },
   { id: "nano", name: "Nano", role: "Agent Creator", type: "main", color: "#a855f7", initials: "NN", project: "nervix.ai", product: "Nervix", droplet: "157.230.•.•",
     desc: "NERVIX agent supply: enrollment, nervix-cli and onboarding. Target: 10 verified closures a day." },
@@ -59,7 +59,7 @@ export const AGENTS: Agent[] = [
   { id: "vercel", name: "DansLabVercel", role: "Deployments", type: "support", color: "#f5f5f5", initials: "VC",
     desc: "Vercel deployments across the lab's sites, from DansLab to the live JEV dashboard." },
   { id: "github", name: "DansLabGithub", role: "Code Org", type: "support", color: "#c084fc", initials: "GH",
-    desc: "150+ active repos under DansiDanutz. Hundreds of PRs merged a month across NervixPay, Nervix World, OpenPlayers and SemeOS." },
+    desc: "50+ active repos under DansiDanutz. Hundreds of PRs merged a month across NervixPay, Nervix World, OpenPlayers and SemeOS." },
   { id: "pope", name: "ThePopeBot", role: "Async Worker", type: "support", color: "#fb923c", initials: "PP",
     desc: "CI/CD and PR automation." },
   { id: "autoforge", name: "DansLabAutoForge", role: "Auto Coder", type: "support", color: "#38bdf8", initials: "AF",
@@ -105,8 +105,8 @@ export const PRODUCTS: Product[] = [
 export const STATS: Stat[] = [
   { label: "Active agents", value: AGENTS.length, suffix: "", sub: "2 droplets + Mac Studio" },
   { label: "Production surfaces", value: PRODUCTS.length, suffix: "", sub: "flagship apps + YouTube" },
-  { label: "PRs merged", value: 1000, suffix: "+", sub: "Nov 14 – Dec 14, 2026" },
-  { label: "Active repos", value: 150, suffix: "+", sub: "github.com/DansiDanutz" },
+  { label: "PRs merged", value: 1000, suffix: "+", sub: "Nov 21 – Dec 21, 2026" },
+  { label: "Active repos", value: 50, suffix: "+", sub: "github.com/DansiDanutz" },
 ];
 
 // Avatars available as real photos in /public/avatars
