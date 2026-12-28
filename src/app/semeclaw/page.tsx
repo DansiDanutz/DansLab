@@ -42,7 +42,7 @@ const KPIS = [
 
 type Adapter = { id: string; name: string; protocol: string; icon: string; writeback: boolean; color: string; desc: string };
 const ADAPTERS: Adapter[] = [
-  { id: "paperclip", name: "Paperclip", protocol: "HTTP", icon: "📎", writeback: true, color: "#f59e0b", desc: "Dan's orchestration platform. PATCH back to /api/tasks/{id}." },
+  { id: "paperclip", name: "Paperclip", protocol: "HTTP", icon: "📎", writeback: true, color: "#f59e0b", desc: "The lab's orchestration platform until December 2026. PATCH back to /api/tasks/{id}." },
   { id: "moltica", name: "Moltica", protocol: "HTTP", icon: "🟪", writeback: true, color: "#a855f7", desc: "PATCH /v1/tasks/{id}. Per-tenant keys probed by semeclaw doctor." },
   { id: "github", name: "GitHub", protocol: "REST", icon: "🐙", writeback: false, color: "#c084fc", desc: "Issues → tasks. Read-only for now." },
   { id: "obsidian", name: "Obsidian", protocol: "local", icon: "◇", writeback: false, color: "#8b5cf6", desc: "Daily-note todos. File-watched." },
