@@ -68,7 +68,7 @@ const CHAPTERS: Chapter[] = [
     body: [
       { kind: "h", content: "A walk through the droplet." },
       { kind: "p", content: <>Dexter is the lab&rsquo;s senior developer and general manager. The droplet at <strong>46.101.•.•</strong> is one of the two that survived the October consolidation, and the operational center of gravity for everything that runs in the cloud.</> },
-      { kind: "p", content: <>His lane is written down: the <strong>NERVIX backend</strong>, <strong>CrawdBot</strong>, and DevOps. Work arrives as a Paperclip issue, already scoped. Dexter builds it, tests it, pushes to GitHub, watches Vercel deploy, and closes the issue — but only with evidence attached. A green run is not a closure. A closure is a closure.</> },
+      { kind: "p", content: <>His lane is written down: the <strong>NERVIX backend</strong>, <strong>CrawdBot</strong>, and DevOps. Work arrives as an issue, already scoped. Dexter builds it, tests it, pushes to GitHub, watches Vercel deploy, and closes the issue — but only with evidence attached. A green run is not a closure. A closure is a closure.</> },
       { kind: "p", content: <>The daily target is ten real closures. The trick is not heroics; it is the fact that every task is small enough to finish in a sitting, and every finish has to prove itself.</> },
     ],
     meta: [
@@ -120,7 +120,7 @@ const CHAPTERS: Chapter[] = [
       { kind: "h", content: "Mission from the bosses." },
       { kind: "p", content: <>Above the droplet workers sits a quieter layer. <strong>David</strong> and <strong>Hermes</strong> both run on the Mac Studio. Two agents. One executive function.</> },
       { kind: "p", content: <>Hermes moves first. At 06:30 every morning he scopes the day: a dozen small, closeable issues per droplet, none longer than two hours. On Sundays he runs the weekly review — what closed, what mattered, what gets killed.</> },
-      { kind: "p", content: <>David is the orchestrator. He assigns the work, wakes idle agents, checks the evidence and closes or bounces every issue. The rule he enforces is the first law of the lab: <em>nothing counts unless it is a Paperclip issue closed with evidence</em>. At noon he checks the pace; at 22:00 he files the closure report that feeds the next morning&rsquo;s CEO Brief.</> },
+      { kind: "p", content: <>David is the orchestrator. He assigns the work, wakes idle agents, checks the evidence and closes or bounces every issue. The rule he enforces is the first law of the lab: <em>nothing counts unless it is an issue closed with evidence</em>. At noon he checks the pace; at 22:00 he files the closure report that feeds the next morning&rsquo;s CEO Brief.</> },
       { kind: "h", content: "Hand-in-hand." },
       { kind: "p", content: <>The handshake between David and Hermes is the executive layer of DansLab. David handles motion. Hermes handles meaning. Together they take the mission from the bosses and turn it into work the rest of the fleet can ship. Without David, Hermes is a brilliant brain with nothing to act on. Without Hermes, David is a fast router moving the wrong things in the right way.</> },
     ],
@@ -137,7 +137,7 @@ const CHAPTERS: Chapter[] = [
     dek: "Autumn 2026. A payment system goes live, a documentary goes out, and the lab starts teaching what it learned — for free.",
     body: [
       { kind: "h", content: "A payment system with no bank." },
-      { kind: "p", content: <><strong>NervixPay</strong> is the lab&rsquo;s own payment rail: stablecoin checkouts for merchants and AI agents, on Polygon, Ethereum and BNB Chain, paid straight into the merchant&rsquo;s own wallet. It went live at <a href={NERVIXPAY_URL} target="_blank" rel="noreferrer noopener"><strong>nervixpay.live</strong></a>, with a web release (0.3.0 on 27 November 2026) and a signed, notarized desktop app for macOS — 2.0.0 on 17 November, 2.1.2 nine days later.</> },
+      { kind: "p", content: <><strong>NervixPay</strong> is the lab&rsquo;s own payment rail: stablecoin checkouts for merchants and AI agents, on Polygon, Ethereum and BNB Chain, paid straight into the merchant&rsquo;s own wallet. It went live at <a href={NERVIXPAY_URL} target="_blank" rel="noreferrer noopener"><strong>nervixpay.live</strong></a>, with a web release (0.3.0 on 27 November 2026) and a signed, notarized desktop app for macOS — 2.0.0 on 17 November, 2.2.3 on 22 December.</> },
       { kind: "h", content: "Sixteen films and counting." },
       { kind: "p", content: <>The lab started filming itself. On <strong>8 November 2026</strong> the documentary <em>The Evolution</em> went out on the <a href={YOUTUBE_SERIES_URL} target="_blank" rel="noreferrer noopener"><strong>DansLab YouTube channel</strong></a>. <em>NervixPay: The Full Tour</em> followed on 13 November, then <em>I Built My Own Payment System With AI. No Bank Needed</em> on 29 November. The newest, <em>David: The Boy Who Lied to Santa</em>, landed on 2 December. Sixteen videos so far — all of them on the <a href="/videos"><strong>videos page</strong></a>.</> },
       { kind: "h", content: "AI for all." },

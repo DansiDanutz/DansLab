@@ -44,7 +44,7 @@ export const AGENTS: Agent[] = [
     desc: "NERVIX agent supply: enrollment, nervix-cli and onboarding. Target: 10 verified closures a day." },
 
   // HERMES — the brain
-  { id: "hermes", name: "Hermes", role: "The Brain", type: "main", color: "#d4a017", initials: "HM", project: "danslab", product: "Hermes", droplet: "Mac Studio", model: "Z.AI GLM-5.4",
+  { id: "hermes", name: "Hermes", role: "The Brain", type: "main", color: "#d4a017", initials: "HM", project: "danslab", product: "Hermes", droplet: "Mac Studio", model: "GPT-6 Luna",
     desc: "The brain of DansLab. Scopes every droplet's day at 06:30, runs the Sunday strategy review, and replaced OpenClaw on the droplets in October." },
 
   // MAC STUDIO SUPPORT AGENTS
@@ -105,7 +105,7 @@ export const PRODUCTS: Product[] = [
 export const STATS: Stat[] = [
   { label: "Active agents", value: AGENTS.length, suffix: "", sub: "2 droplets + Mac Studio" },
   { label: "Production surfaces", value: PRODUCTS.length, suffix: "", sub: "flagship apps + YouTube" },
-  { label: "PRs merged", value: 1000, suffix: "+", sub: "Nov 21 – Dec 21, 2026" },
+  { label: "PRs merged", value: 1000, suffix: "+", sub: "Nov 28 – Dec 28, 2026" },
   { label: "Active repos", value: 50, suffix: "+", sub: "github.com/DansiDanutz" },
 ];
 
