@@ -51,7 +51,7 @@ export function Hero({ feed, onEnterLab, onViewEcosystem }: {
             <span className="dl-dot-sep">·</span>
             <span>FRANKFURT / CLUJ</span>
             <span className="dl-dot-sep">·</span>
-            <span>GPT · GLM · CLAUDE · GROK</span>
+            <span>GPT · CLAUDE · GROK</span>
           </div>
         </div>
 
