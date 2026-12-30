@@ -12,6 +12,7 @@
     "start": "next start",
     "lint": "eslint .",
     "freshness": "TSX_TSCONFIG_PATH=tests/tsconfig.json tsx scripts/site-freshness.ts",
+    "live-check": "TSX_TSCONFIG_PATH=tests/tsconfig.json tsx scripts/live-check/main.ts",
     "test": "TSX_TSCONFIG_PATH=tests/tsconfig.json tsx --test tests/**/*.test.ts",
     "test:e2e": "playwright test"
   },
