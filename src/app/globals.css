@@ -199,6 +199,10 @@ html, body {
   0%, 100% { opacity: 1; transform: scale(1); }
   50%      { opacity: 0.45; transform: scale(0.92); }
 }
+@keyframes dl-caret {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
 @keyframes dl-fadein {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
