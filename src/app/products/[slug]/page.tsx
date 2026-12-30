@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { EpisodePlayer } from "@/components/danslab/EpisodePlayer";
+import { JsonLd } from "@/components/danslab/JsonLd";
 import { LiveState } from "@/components/products/LiveState";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductCover } from "@/components/products/ProductCover";
@@ -10,6 +11,7 @@ import { ShotFigure, productColor } from "@/components/products/ProductVisual";
 import { pageMetadata } from "@/lib/page-metadata";
 import { FACTS_CHECKED_ON, PRODUCT_PAGES, productById, productWithPage, type ProductLink } from "@/lib/product-pages";
 import { getStatusReport } from "@/lib/status";
+import { productJsonLd } from "@/lib/structured-data";
 import { VIDEOS, formatDate } from "@/lib/videos";
 import "@/styles/spotlight.css";
 import "@/styles/products.css";
@@ -55,6 +57,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
   return (
     <article className="pp" style={productColor(product)}>
+      <JsonLd data={productJsonLd(product, `/products/${slug}`, page.summary, page.shots)} />
       <nav className="pp-crumbs" aria-label="Breadcrumb">
         <ol>
           <li><Link href="/products">Products</Link></li>

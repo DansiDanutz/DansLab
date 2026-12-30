@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata({
   path: "/GGPokerAdmin",
-  title: "GGPokerAdmin: Ghidul complet OpenPlayers",
+  title: "Ghid de administrare OpenPlayers",
   description:
-    "Învață administrarea OpenPlayers (fost DanGG), pas cu pas: toate cele 18 secțiuni, Marketplace, utilizatori, mese, turnee, backup, exemple și exerciții interactive. Ghid complet în română.",
+    "Învață administrarea OpenPlayers (fost DanGG) pas cu pas: 18 capitole despre utilizatori, mese, turnee și backup, cu exemple și exerciții.",
   locale: "ro_RO",
   social: {
     title: "OpenPlayers, explicat. Ghidul complet de administrare",

@@ -11,9 +11,9 @@ export const revalidate = 300;
 
 export const metadata = pageMetadata({
   path: "/lab",
-  title: "The Lab",
+  title: "How AI Agents Build Software Here",
   description:
-    "The workshop: seven benches and who runs them, how an idea becomes live code in nine steps, the latest merges from GitHub, the team and the products already shipped.",
+    "Inside the workshop: seven benches, the nine steps from idea to live code, the latest merges from GitHub, and the products already shipped.",
 });
 
 export default async function LabPage() {

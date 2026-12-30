@@ -10,7 +10,7 @@ import "@/styles/contact.css";
 
 export const metadata = pageMetadata({
   path: "/contact",
-  title: "Contact",
+  title: "Contact Dan Semenescu",
   description:
     "Hire the lab, propose a partnership, invest or ask a press question. Your message goes to Dan by email or WhatsApp.",
 });

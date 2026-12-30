@@ -8,8 +8,9 @@ export const revalidate = 300;
 
 export const metadata = pageMetadata({
   path: "/status",
-  title: "Status",
-  description: "Live status of every DansLab product, checked every five minutes: up, slow or down, with response times.",
+  title: "Live Product Status",
+  description:
+    "Is it up? Every DansLab product, checked every five minutes: up, slow or down, with response times.",
 });
 
 export default async function StatusPage() {

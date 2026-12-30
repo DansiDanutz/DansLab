@@ -7,6 +7,7 @@ import { LatestEpisode } from "@/components/danslab/LatestEpisode";
 import { Products } from "@/components/danslab/Products";
 import { ProofStrip } from "@/components/danslab/ProofStrip";
 import { nightShift } from "@/lib/night-shift";
+import { pageAlternates } from "@/lib/page-metadata";
 import { fetchShipLog } from "@/lib/shiplog";
 import { getStatusReport } from "@/lib/status";
 import { getYoutubeStats } from "@/lib/youtube-stats";
@@ -17,7 +18,7 @@ import "@/styles/home.css";
 export const revalidate = 300;
 
 // Title, description and link preview come from the layout.
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: pageAlternates("/") };
 
 export default async function Home() {
   const [yt, shipLog, report] = await Promise.all([getYoutubeStats(), fetchShipLog(), getStatusReport()]);

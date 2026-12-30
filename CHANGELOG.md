@@ -7,6 +7,12 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- A preview image for every page and product, drawn at build time and served from `/og/`. Before,
+  every shared link showed the homepage's image
+- A page for every film at `/videos/<id>`, with its player, summary and the products it names
+- Structured data for the lab, its founder, the site and every film
+- `/llms.txt`, a plain-text summary for AI assistants, and `/feed.xml`, an RSS feed with one entry
+  per day of merged pull requests and one per film. All of it is built from the same data as the pages
 - Homepage chart of the week's merged pull requests on the clock in Cluj, with the night marked
 - `/contact` topics can be linked (`/contact?topic=press`), and the message can be opened in Gmail or
   copied when no email app opens
@@ -47,6 +53,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
 
 ### Changed
+- Page titles and descriptions say what the page is about in words people search for, and fit in a
+  search result. JSON under `/api/` is marked `noindex`
 - The homepage opens with who Dan is, what the lab does and a way to get in touch. Six products have
   cover art with their live check, the other fourteen are a grouped list
 - The menu shows five links, a More list and a "Talk to Dan" button, and collapses below 900px. It
@@ -98,6 +106,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   loading for ever
 
 ### Fixed
+- The page of a newly uploaded film no longer turns into a 404 while YouTube's feed is down
+- `/story` and `/lab` say that NervixPay takes USDC on Polygon, as its own site does. They still
+  listed networks it does not offer now
 - `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
 - `/OpenPoker-roadmap` failed to hydrate on about one in eight first loads after a server start; it
   is now rebuilt every five minutes instead of on each visit

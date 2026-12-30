@@ -7,9 +7,9 @@ export const revalidate = 300;
 
 export const metadata = pageMetadata({
   path: "/shipped",
-  title: "Shipped",
+  title: "What the Lab Shipped This Week",
   description:
-    "What the lab shipped this week: every pull request merged across Dan's public GitHub repos in the last 7 days, updated hourly.",
+    "Every pull request merged across the lab's public GitHub repositories in the last 7 days, updated hourly, with a feed you can follow.",
 });
 
 export default async function ShippedPage() {

@@ -66,6 +66,8 @@ const nextConfig = {
     return [
       { source: "/(.*)", headers: SECURITY_HEADERS },
       { source: "/fonts/:file(.*\\.woff2)", headers: FONT_HEADERS },
+      // Raw data, not a page to find in search. (/tasks and /audit say noindex themselves.)
+      { source: "/api/(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
 };

@@ -6,7 +6,7 @@ import "@/styles/products.css";
 
 export const metadata = pageMetadata({
   path: "/products",
-  title: "Products",
+  title: "Products: Apps and Tools Built With AI",
   description: "Everything Dan's Lab has built and put online: what each product is, who it is for, how it works and what it does not do yet.",
 });
 

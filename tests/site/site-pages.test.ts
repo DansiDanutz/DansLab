@@ -20,7 +20,7 @@ test("every page in the app directory is in the site page list", () => {
   const routes = readdirSync(appDir, { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith("page.tsx"))
     .map((file) => "/" + file.replace(/\/?page\.tsx$/, ""))
-    .filter((route) => !route.includes("[")); // /products/<id>: products.test.ts covers those
+    .filter((route) => !route.includes("[")); // products.test.ts and films.test.ts cover those
   assert.deepEqual(SITE_PAGES.map((page) => page.href).sort(), [...routes].sort());
   assert.equal(new Set(SITE_PAGES.map((page) => page.label)).size, SITE_PAGES.length, "two pages share a label");
 });

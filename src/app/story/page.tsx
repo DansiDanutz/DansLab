@@ -1,12 +1,14 @@
+import Link from "next/link";
+
 import { SectionLabel } from "@/components/danslab/atoms";
 import { AGENTS } from "@/lib/danslab-data";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata({
   path: "/story",
-  title: "The Story",
+  title: "Story: a One-Person Company With AI Agents",
   description:
-    "A workshop above the old town. One human at the head of every bench. Thirty-plus agents who don't sleep. The story of how a Romanian poker player built an autonomous AI lab — and started filming it.",
+    "How a poker player from Cluj-Napoca who does not write code built an AI lab: one human in charge, a fleet of agents, and a camera on all of it.",
 });
 
 type ChapterMeta = { k: string; v: string };
@@ -137,9 +139,9 @@ const CHAPTERS: Chapter[] = [
     dek: "Autumn 2026. A payment system goes live, a documentary goes out, and the lab starts teaching what it learned — for free.",
     body: [
       { kind: "h", content: "A payment system with no bank." },
-      { kind: "p", content: <><strong>NervixPay</strong> is the lab&rsquo;s own payment rail: stablecoin checkouts for merchants and AI agents, on Polygon, Ethereum and BNB Chain, paid straight into the merchant&rsquo;s own wallet. It went live at <a href={NERVIXPAY_URL} target="_blank" rel="noreferrer noopener"><strong>nervixpay.live</strong></a>, with a web release (0.3.0 on 27 November 2026) and a signed, notarized desktop app for macOS — 2.0.0 on 17 November, 2.2.3 on 22 December.</> },
+      { kind: "p", content: <><strong>NervixPay</strong> is the lab&rsquo;s own payment rail: USDC checkouts on Polygon for merchants and AI agents, paid straight into the merchant&rsquo;s own wallet. It went live at <a href={NERVIXPAY_URL} target="_blank" rel="noreferrer noopener"><strong>nervixpay.live</strong></a>, with a web release (0.3.0 on 27 November 2026) and a signed, notarized desktop app for macOS — 2.0.0 on 17 November, 2.2.3 on 22 December.</> },
       { kind: "h", content: "Sixteen films and counting." },
-      { kind: "p", content: <>The lab started filming itself. On <strong>8 November 2026</strong> the documentary <em>The Evolution</em> went out on the <a href={YOUTUBE_SERIES_URL} target="_blank" rel="noreferrer noopener"><strong>DansLab YouTube channel</strong></a>. <em>NervixPay: The Full Tour</em> followed on 13 November, then <em>I Built My Own Payment System With AI. No Bank Needed</em> on 29 November. The newest, <em>David: The Boy Who Lied to Santa</em>, landed on 2 December. Sixteen videos so far — all of them on the <a href="/videos"><strong>videos page</strong></a>.</> },
+      { kind: "p", content: <>The lab started filming itself. On <strong>8 November 2026</strong> the documentary <em>The Evolution</em> went out on the <a href={YOUTUBE_SERIES_URL} target="_blank" rel="noreferrer noopener"><strong>DansLab YouTube channel</strong></a>. <em>NervixPay: The Full Tour</em> followed on 13 November, then <em>I Built My Own Payment System With AI. No Bank Needed</em> on 29 November. The newest, <em>David: The Boy Who Lied to Santa</em>, landed on 2 December. Sixteen videos so far — all of them on the <Link href="/videos"><strong>videos page</strong></Link>.</> },
       { kind: "h", content: "AI for all." },
       { kind: "p", content: <>The last piece is the one that gives the method away. <a href={AIFORALL_URL} target="_blank" rel="noreferrer noopener"><strong>AiForAll</strong></a> is a free Skool community where the lab teaches what it learned building itself — starting with the lesson <em>AI Is Here to Stay: Then and Now</em>. Every lesson ships with its own motion video. Same rule as the fleet: show the work.</> },
     ],

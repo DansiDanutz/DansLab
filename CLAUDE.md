@@ -43,6 +43,9 @@ Run lint, build and test before pushing.
 | `src/lib/product-pages.ts` | Content of `/products` and `/products/<id>`, keyed by product id; screenshots are in `public/products/` |
 | `src/lib/lab-data.ts` | Benches, board, recipe and facts shown on `/lab` |
 | `src/lib/site.ts`, `page-metadata.ts` | Site URL and name; `pageMetadata()` builds each page's title, canonical URL and link preview |
+| `src/lib/share-cards.ts`, `share-art.ts`, `share-image.tsx` | The link preview image of every page and product, served from `/og/<name>.png` |
+| `src/lib/films.ts`, `public-paths.ts` | The film pages at `/videos/<YouTube id>`, and every address the sitemap lists |
+| `src/lib/structured-data.ts`, `llms-text.ts`, `ship-feed.ts` | schema.org data, the `/llms.txt` summary and the RSS feed at `/feed.xml` |
 | `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it. `menu: "main"` puts a page in the header itself, the rest open under More |
 | `src/lib/videos.ts` | Hand-written YouTube episode list (newest first) and Skool links |
 | `src/lib/shiplog.ts`, `status.ts`, `spotlight.ts`, `youtube-*.ts` | Live data for `/shipped`, `/status` and the episode spotlight |
@@ -73,7 +76,12 @@ Imports use the `@/` alias for `src/`.
   and a place in `PRODUCT_GROUPS`. Facts come from the product's own site or public repository; update
   `FACTS_CHECKED_ON` when you check them again. No win rates, user counts or testimonials.
 - **Page metadata:** export `metadata = pageMetadata({ path, title, description })`. Leave the site
-  name out of the title, because the layout appends it. The sitemap follows `SITE_PAGES` by itself.
+  name out of the title, because the layout appends it. Titles stay within 60 characters with the
+  site name, descriptions within 160. The sitemap follows `SITE_PAGES`,
+  `PRODUCT_PAGES` and `VIDEOS` by itself; another kind of page made from data is added in `public-paths.ts`.
+- **Link previews:** `pageMetadata()` picks the image by path. A new page needs an entry in
+  `PAGE_CARDS`, a new product a drawing in `PRODUCT_ART`. Structured data, `/llms.txt` and the feed
+  only repeat what public pages show: no ratings, prices, server names or private pages.
 - **Security policy:** the Content-Security-Policy lives in `next.config.mjs`. A new external image,
   video, API or embed must be added there or the browser blocks it.
 - **Accessibility:** text greys in `globals.css` keep at least 4.5:1 contrast, paragraphs
