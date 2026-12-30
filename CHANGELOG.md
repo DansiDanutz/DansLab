@@ -12,6 +12,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A page for every film at `/videos/<id>`, with its player, summary and the products it names
 - `/ai-agent-costs`: the July 2026 cost audit as an article, with the full bill, the eight salaries it is
   compared with and what the comparison leaves out
+- `/ai-agents-worth-keeping`: which of the lab's 76 defined agents were running in July 2026, what became of
+  them by October, and what is not known about the cuts
 - Structured data for the lab, its founder, the site and every film
 - `/llms.txt`, a plain-text summary for AI assistants, and `/feed.xml`, an RSS feed with one entry
   per day of merged pull requests and one per film. All of it is built from the same data as the pages
@@ -108,6 +110,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   loading for ever
 
 ### Fixed
+- `/contact` keeps what a visitor types before the page has finished loading. It was replaced by the outline
+- The summary of the film "I Tested 30 AI Agents" describes what the film shows: three servers, not a test of
+  thirty agents
 - The page of a newly uploaded film no longer turns into a 404 while YouTube's feed is down
 - `/story` and `/lab` say that NervixPay takes USDC on Polygon, as its own site does. They still
   listed networks it does not offer now

@@ -20,6 +20,7 @@ export const SITE_PAGES: readonly SitePage[] = [
   { label: "History", href: "/history" },
   { label: "Videos", href: "/videos", menu: "main" },
   { label: "AI costs", href: "/ai-agent-costs" },
+  { label: "Agents kept", href: "/ai-agents-worth-keeping" },
   { label: "Shipped", href: "/shipped", menu: "main" },
   { label: "Status", href: "/status" },
   { label: "Contact", href: "/contact" },

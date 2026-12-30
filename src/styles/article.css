@@ -22,6 +22,11 @@
 .article-list dt { font-size: 17px; font-weight: 600; color: var(--ink); }
 .article-list dd { margin: 4px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink-dim); }
 
+.article-words th + td, .article-words td + td, .article-words thead th + th { text-align: left; }
+.article-steps { margin: 0 0 18px; padding-left: 26px; list-style: decimal; }
+.article-steps li { margin-bottom: 10px; padding-left: 6px; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.article-list + p { margin-top: 28px; }
+
 @media (max-width: 480px) {
   .article table { font-size: 15px; }
   .article th, .article td { padding-left: 10px; }

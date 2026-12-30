@@ -1,7 +1,6 @@
-import { Suspense } from "react";
 import { SectionLabel } from "@/components/danslab/atoms";
 import { ClujClock } from "@/components/danslab/ClujClock";
-import { ContactForm, ContactFormFromUrl } from "@/components/danslab/ContactForm";
+import { ContactForm } from "@/components/danslab/ContactForm";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -34,9 +33,7 @@ export default function ContactPage() {
 
       <div className="contact-grid">
         {/* The page stays static; the topic in the address is read in the browser. */}
-        <Suspense fallback={<ContactForm />}>
-          <ContactFormFromUrl />
-        </Suspense>
+        <ContactForm />
 
         <aside className="contact-side">
           <section>

@@ -38,6 +38,7 @@ test("the rendered footer links every page except Home, Contact included", () =>
     { href: "/history", label: "History" },
     { href: "/videos", label: "Videos" },
     { href: "/ai-agent-costs", label: "AI costs" },
+    { href: "/ai-agents-worth-keeping", label: "Agents kept" },
     { href: "/shipped", label: "Shipped" },
     { href: "/status", label: "Status" },
     { href: "/contact", label: "Contact" },

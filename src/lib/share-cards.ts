@@ -39,6 +39,7 @@ export const PAGE_CARDS: Readonly<Record<string, PageCard>> = {
   "/history": { kicker: "SemeOS trading tips", title: "Every AI tip,", accentTitle: "graded in public.", line: "Checked against 1-hour Binance candles. Wins and losses both stay.", accent: "#ef4444", art: "candles" },
   "/videos": { kicker: "Dan's Lab on YouTube", title: "The lab,", accentTitle: "told in films.", line: "What was built, what it cost and what broke.", accent: "#ec4899", art: "film" },
   "/ai-agent-costs": { kicker: "Cost audit, July 2026", title: "What eight agents", accentTitle: "really cost.", line: "$1,242 a month, line by line, and what the comparison leaves out.", accent: "#22c55e", art: "bill" },
+  "/ai-agents-worth-keeping": { kicker: "The fleet, 2026", title: "76 agents defined.", accentTitle: "Eight running.", line: "What each one did, and what is known about the cuts.", accent: "#d4a017", art: "kept" },
   "/shipped": { kicker: "Ship log", title: "What the lab merged", accentTitle: "this week.", line: "Every public pull request from the last 7 days, straight from GitHub.", accent: "#a78bfa", art: "merges" },
   "/status": { kicker: "Live status", title: "Is it up?", accentTitle: "See for yourself.", line: "Every product, checked every five minutes.", accent: "#22c55e", art: "lights" },
   "/contact": { kicker: "Contact", title: "Talk to Dan,", accentTitle: "directly.", line: "Partnership, press, investment or consulting.", accent: CRIMSON, art: "letter" },
