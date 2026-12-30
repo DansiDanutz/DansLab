@@ -34,17 +34,17 @@ test("the showcase page outside the app is accessible too", async ({ page }) => 
   expect(await violationsOf(page)).toEqual([]);
 });
 
-test("every chapter of the poker guide is accessible, sources opened", async ({ page }) => {
-  test.slow();
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const { id } of GUIDE_CHAPTERS) {
+// One test per chapter, so they run side by side.
+for (const { id } of GUIDE_CHAPTERS) {
+  test(`poker guide chapter ${id} is accessible, sources opened`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`/GGPokerAdmin#${id}`);
     await expect(page.locator(`#gg-chapter-${id}`)).toBeVisible();
     await page.evaluate(() => document.querySelectorAll("details").forEach((details) => details.setAttribute("open", "")));
-    expect(await tinyParagraphsOf(page), id).toEqual([]);
-    expect(await violationsOf(page), id).toEqual([]);
-  }
-});
+    expect(await tinyParagraphsOf(page)).toEqual([]);
+    expect(await violationsOf(page)).toEqual([]);
+  });
+}
 
 test("the poker guide's own skip link is not hidden behind the header", async ({ page }) => {
   await page.goto("/GGPokerAdmin");

@@ -17,6 +17,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Browser tests (`npm run test:e2e`, also in CI): every page loads without console errors, fits a
   phone and passes the axe accessibility checks, plus the main flows, among them the signed-in
   `/tasks` page against a stand-in for its database
+- Browser tests for every link and file inside the site, the poker guide, the `/audit` login, the
+  trading viewer, and a server that no feed answers. CI also checks the types of the tests
 
 ### Removed
 - The hand-written `ACTIVITY` list and `LIVE_MSGS` on the homepage (see Changed)
@@ -33,6 +35,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
 
 ### Changed
+- `/history` says when its feed cannot be read, instead of showing an empty archive with zero tips,
+  and says when two briefs in a row did not come
+- The starfield fetches Dan's picture only on the homepage, the one page that shows it
 - The homepage terminal and "LIVE" pill now show real merges and releases from GitHub, with a real
   UTC clock and the real agent count
 - The menu collapses to the button below 1360px; with 13 links it used to wrap and stick out
