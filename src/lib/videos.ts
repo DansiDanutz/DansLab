@@ -132,7 +132,7 @@ export const VIDEOS: readonly Video[] = [
     published: "2026-07-29T11:10:22Z",
     length: "5:43",
     summary:
-      "Thirty agents went into a real-world test and three earned a permanent place: Nano, Memo and Dexter, each handed a real job, with Sienna joining as the trader.",
+      "Two rented servers, Nano and Memo, were hacked within two days. The third, Dexter, was locked down first, stayed up and repaired the others. Then each got a real job, with Sienna joining as the trader.",
   },
   {
     id: "ltgWeXOT1ZQ",

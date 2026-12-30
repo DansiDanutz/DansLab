@@ -6,7 +6,7 @@ import { CopySkoolPost } from "@/components/danslab/CopySkoolPost";
 import { EpisodePlayer } from "@/components/danslab/EpisodePlayer";
 import { JsonLd } from "@/components/danslab/JsonLd";
 import { VideoCard } from "@/components/danslab/VideoCard";
-import { COST_AUDIT_FILM_ID, COST_AUDIT_PATH } from "@/lib/cost-audit";
+import { FILM_ARTICLES } from "@/lib/articles";
 import { filmHead, filmPath, findFilm, moreFilms, productsIn } from "@/lib/films";
 import { pageMetadata } from "@/lib/page-metadata";
 import { productHref } from "@/lib/product-pages";
@@ -35,6 +35,7 @@ export default async function FilmPage({ params }: Props) {
   if (!film) notFound();
   const { headline, kicker } = splitTitle(film.title);
   const products = productsIn(film);
+  const article = FILM_ARTICLES[film.id];
 
   return (
     <div className="videos-page film-page">
@@ -51,7 +52,7 @@ export default async function FilmPage({ params }: Props) {
       <EpisodePlayer id={film.id} title={film.title} priority />
       {film.summary ? <p className="film-summary">{film.summary}</p> : null}
       <div className="video-links">
-        {film.id === COST_AUDIT_FILM_ID ? <Link className="video-link" href={COST_AUDIT_PATH}>Read the figures</Link> : null}
+        {article ? <Link className="video-link" href={article.path}>{article.label}</Link> : null}
         <a className="video-link" href={youtubeUrl(film.id)} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
         <a className="video-link" href={SKOOL_URL} target="_blank" rel="noopener noreferrer">Discuss on Skool</a>
         <CopySkoolPost text={skoolPost(film)} />

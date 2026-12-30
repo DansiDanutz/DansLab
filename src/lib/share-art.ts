@@ -184,6 +184,10 @@ const bill: Art = (accent) =>
   box(250, 14, 170, 416, INK, { fill: 0.05, stroke: 0.5, r: 10 }) +
   range(12).map((i) => line(272, 44 + i * 32, 340 + seeded(i + 3) * 34, 44 + i * 32, INK, 0.45, 5) + dot(396, 44 + i * 32, 6, GOLD)).join("");
 
+// One dot for each of the 76 agents; the last eight are lit.
+const kept: Art = (accent) =>
+  range(76).map((i) => dot(50 + (i % 9) * 44, 24 + Math.floor(i / 9) * 48, i < 68 ? 9 : 15, i < 68 ? "rgba(255,255,255,0.22)" : accent)).join("");
+
 // A mark for a product without a drawing of its own: different for every id, always the same for one.
 const mark = (id: string, color: string): string => {
   const seed = [...id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 9973, 7);
@@ -300,7 +304,7 @@ export function productArt(id: string, color: string): string {
   return hasProductArt(id) ? PRODUCT_ART[id](color) : mark(id, color);
 }
 
-export const PAGE_ART = { fleet, tiers, benches, meeting, chip, chapters, town, candles, film, merges, lights, letter, shelf, bill } as const satisfies Record<string, Art>;
+export const PAGE_ART = { fleet, tiers, benches, meeting, chip, chapters, town, candles, film, merges, lights, letter, shelf, bill, kept } as const satisfies Record<string, Art>;
 export type PageArt = keyof typeof PAGE_ART;
 
 export function artDataUri(inner: string): string {
