@@ -2,9 +2,9 @@ import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata({
   path: "/ecosystem",
-  title: "Ecosystem",
+  title: "AI Agent Architecture Map",
   description:
-    "Architecture map of the DansLab fleet — every agent, channel and service in five tiers, with four real workflows (a day in the lab, bug fix, ship feature, learn) traced end-to-end across Telegram, GitHub and Vercel.",
+    "See how DansLab runs its AI agents: every agent, channel and service in five tiers, with four real workflows traced from Telegram to GitHub and Vercel.",
 });
 
 export default function EcosystemLayout({ children }: { children: React.ReactNode }) {

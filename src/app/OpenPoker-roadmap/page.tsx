@@ -4,7 +4,8 @@ import { fetchRoadmap, ROADMAP_SOURCE, type RoadmapPull } from "@/lib/roadmap";
 export const metadata = pageMetadata({
   path: "/OpenPoker-roadmap",
   title: "OpenPoker Roadmap",
-  description: "Daily OpenPoker delivery report: what shipped, what is waiting for review, and what to do today.",
+  description:
+    "The daily OpenPoker delivery report: what shipped, what is waiting for review and what to do next.",
 });
 
 // Rebuilt every five minutes rather than per visit: streaming this page made React fail to

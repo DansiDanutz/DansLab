@@ -7,6 +7,11 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- A preview image for every page and product, drawn at build time and served from `/og/`. Before,
+  every shared link showed the homepage's image
+- Structured data for the lab, its founder, the site and every film
+- `/llms.txt`, a plain-text summary for AI assistants, and `/feed.xml`, an RSS feed with one entry
+  per day of merged pull requests and one per film. All of it is built from the same data as the pages
 - Content-Security-Policy on every response, and no more `X-Powered-By` header
 - Error pages: a crashed page offers "Try again" and a way home instead of a blank screen, and
   the 404 page has its own title and heading
@@ -33,6 +38,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
 
 ### Changed
+- Page titles and descriptions say what the page is about in words people search for, and fit in a
+  search result. JSON under `/api/` is marked `noindex`
 - The homepage terminal and "LIVE" pill now show real merges and releases from GitHub, with a real
   UTC clock and the real agent count
 - The menu collapses to the button below 1360px; with 13 links it used to wrap and stick out

@@ -5,31 +5,13 @@ import { Nav } from "@/components/danslab/Nav";
 import { Footer } from "@/components/danslab/Footer";
 import { SkipLink } from "@/components/danslab/SkipLink";
 import { SpaceBackground } from "@/components/danslab/SpaceBackground";
-import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
+import { JsonLd } from "@/components/danslab/JsonLd";
+import { AGENTS, PRODUCTS } from "@/lib/danslab-data";
 import { SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { siteJsonLd } from "@/lib/structured-data";
 
-const productionSurfaceCount = PRODUCTS.length;
-const flagshipProjectCount = PRODUCTS.filter((product) => product.id !== "youtube").length;
-
-const JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE_NAME,
-  url: SITE_URL,
-  logo: `${SITE_URL}/icon.svg`,
-  description:
-    `A human-led autonomous AI lab: a fleet of ${AGENTS.length} AI agents behind ${productionSurfaceCount} live apps and channels.`,
-  founder: { "@type": "Person", name: "Dan Semenescu", url: "https://github.com/DansiDanutz" },
-  address: { "@type": "PostalAddress", addressLocality: "Cluj-Napoca", addressCountry: "RO" },
-  sameAs: [
-    "https://github.com/DansiDanutz",
-    "https://x.com/dansemenescu",
-    YOUTUBE_CHANNEL_URL,
-    "https://www.youtube.com/@DansLab-WorldCup",
-    "https://www.skool.com/aiforall-2183",
-    "https://dansemenescu.vercel.app",
-  ],
-};
+const DESCRIPTION =
+  `Dan Semenescu's AI lab in Cluj-Napoca: ${AGENTS.length} AI agents and one human behind ${PRODUCTS.length} live products and channels, from crypto checkout to community poker.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,26 +19,11 @@ export const metadata: Metadata = {
     default: SITE_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    `A fleet of ${AGENTS.length} AI agents with ${flagshipProjectCount} flagship projects and live YouTube channels.`,
-  keywords: [
-    "DansLab",
-    "multi-agent AI",
-    "autonomous AI lab",
-    "RepoAudit",
-    "Nervix",
-    "NervixPay",
-    "Fake Real",
-    "Zmarty",
-    "OpenClaw",
-    "Dan Semenescu",
-    "Cluj-Napoca AI",
-  ],
+  description: DESCRIPTION,
   authors: [{ name: "Dan Semenescu", url: "https://github.com/DansiDanutz" }],
   openGraph: {
     title: SITE_TITLE,
-    description:
-      `${AGENTS.length} agents, ${flagshipProjectCount} flagship projects, and live YouTube channels.`,
+    description: DESCRIPTION,
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -65,8 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
-    description:
-      `${AGENTS.length} agents, ${flagshipProjectCount} flagship projects, and live YouTube channels. Built by Dan Semenescu.`,
+    description: DESCRIPTION,
     creator: "@dansemenescu",
   },
   robots: { index: true, follow: true },
@@ -86,10 +52,7 @@ export default function RootLayout({
         <link rel="preload" href="/fonts/jetbrains-mono-558ca1a6aa3cb55e.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
-        />
+        <JsonLd data={siteJsonLd()} />
         <SpaceBackground />
         <div className="dl-app">
           <div className="dl-grid-overlay" />

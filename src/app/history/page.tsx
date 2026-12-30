@@ -7,9 +7,9 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   path: "/history",
-  title: "Trading Tips History",
+  title: "AI Crypto Trading Tips, Graded",
   description:
-    "Live archive of every 12-hour SemeOS Trading Commander tip relayed by Samantha to Dan, graded against 1-hour Binance Futures candles.",
+    "Every 12-hour trading tip from SemeOS, archived and graded against 1-hour Binance Futures candles. See which calls hit and which missed.",
 });
 
 export default async function HistoryPage() {

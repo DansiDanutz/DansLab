@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata({
   path: "/story",
-  title: "The Story",
+  title: "The Story of a Human-Led AI Company",
   description:
-    "A workshop above the old town. One human at the head of every bench. Thirty-plus agents who don't sleep. The story of how a Romanian poker player built an autonomous AI lab — and started filming it.",
+    "How a poker player from Cluj-Napoca who does not write code built an AI lab: one human in charge, a fleet of agents, and a camera on all of it.",
 });
 
 type ChapterMeta = { k: string; v: string };

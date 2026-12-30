@@ -31,16 +31,20 @@ test("every public page has its own canonical URL", async () => {
 
 test("a shared link to any inner page previews that page, not the homepage", async () => {
   const titles = new Set<unknown>();
+  const images = new Set<string>();
   for (const page of inner) {
     const { openGraph, twitter, description } = await metadataFor(page.href);
     assert.ok(openGraph, `${page.href} has no Open Graph data`);
     assert.equal(new URL(String(openGraph.url), SITE_URL).pathname, page.href, `${page.href} og:url`);
     assert.ok(openGraph.title && description, `${page.href} needs a title and a description`);
-    assert.ok(JSON.stringify(openGraph.images ?? []).includes("/opengraph-image"), `${page.href} has no share image`);
+    const image = JSON.stringify(openGraph.images ?? []).match(/\/og\/[a-z0-9-]+\.png/)?.[0];
+    assert.ok(image && image !== "/og/home.png", `${page.href} has no share image of its own: add it to PAGE_CARDS`);
+    images.add(image);
     assert.equal(twitter?.title, openGraph.title, `${page.href} X card title differs from Open Graph`);
     titles.add(openGraph.title);
   }
   assert.equal(titles.size, inner.length, "two pages share a preview title");
+  assert.equal(images.size, inner.length, "two pages share a preview image");
 });
 
 test("page titles do not repeat the site name the layout already appends", async () => {
@@ -48,6 +52,22 @@ test("page titles do not repeat the site name the layout already appends", async
     const { title } = await metadataFor(page.href);
     assert.equal(typeof title, "string", `${page.href} title`);
     assert.doesNotMatch(String(title), /DansLab/, `${page.href} would read "${String(title)} | DansLab"`);
+  }
+});
+
+// Longer ones are cut off in search results.
+test("titles and descriptions fit in a search result", async () => {
+  for (const page of inner) {
+    const { title, description } = await metadataFor(page.href);
+    assert.ok(`${title} | DansLab`.length <= 60, `${page.href} title is too long`);
+    assert.ok(String(description).length <= 160, `${page.href} description is ${String(description).length} characters`);
+  }
+});
+
+test("every public page links the feed", async () => {
+  for (const page of PUBLIC_PAGES) {
+    const { alternates } = await metadataFor(page.href);
+    assert.ok(alternates?.types?.["application/rss+xml"], `${page.href} does not link the feed`);
   }
 });
 

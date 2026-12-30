@@ -1,3 +1,4 @@
+import { FEED_PATH } from "@/lib/site";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 
@@ -220,6 +221,7 @@ export function ShippedView({ log }: { log: ShipLogResult }) {
         <p>
           Every pull request merged across Dan&apos;s public repositories in the last {SHIP_WINDOW_DAYS} days, pulled
           straight from GitHub. Nobody updates this page by hand.
+          Follow along in a feed reader with the <a href={FEED_PATH}>RSS feed</a>.
         </p>
         <ShipSourceNote />
       </header>
