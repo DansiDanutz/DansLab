@@ -10,9 +10,9 @@ import type { Product } from "@/lib/danslab-data";
  * A drawing only moves while it is on screen, and never when the visitor asked for less motion:
  * CSS cannot stop the SVG's own animations, so this does.
  */
-export function ProductCover({ product }: { product: Pick<Product, "id" | "color"> }) {
+export function ProductCover({ id, color }: Pick<Product, "id" | "color">) {
   const ref = useRef<HTMLDivElement>(null);
-  const Art = ProductArt[product.id] ?? ProductCovers[product.id];
+  const Art = ProductArt[id] ?? ProductCovers[id];
 
   useEffect(() => {
     const cover = ref.current;
@@ -38,5 +38,5 @@ export function ProductCover({ product }: { product: Pick<Product, "id" | "color
     };
   }, []);
 
-  return <div className="pp-cover" aria-hidden="true" ref={ref}>{Art && <Art color={product.color} />}</div>;
+  return <div className="pp-cover" aria-hidden="true" ref={ref}>{Art && <Art color={color} />}</div>;
 }

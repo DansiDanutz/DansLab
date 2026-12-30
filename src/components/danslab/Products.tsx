@@ -38,7 +38,7 @@ function FeaturedCard({ product, state }: { product: Product; state: CheckState 
     <div className="home-product" style={productColor(product)}>
       <ProductLink id={product.id}>
         <div className="home-product-art">
-          {shot ? <Image src={shot.src} width={shot.width} height={shot.height} alt="" sizes={CARD_SIZES} /> : <ProductCover product={product} />}
+          {shot ? <Image src={shot.src} width={shot.width} height={shot.height} alt="" sizes={CARD_SIZES} /> : <ProductCover id={product.id} color={product.color} />}
         </div>
         <h3>{product.name}</h3>
       </ProductLink>

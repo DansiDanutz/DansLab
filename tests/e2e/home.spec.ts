@@ -1,4 +1,6 @@
 import { TOPICS } from "../../src/lib/contact";
+import { PRODUCTS } from "../../src/lib/danslab-data";
+import { productWithPage } from "../../src/lib/product-pages";
 import { expect, test, violationsOf } from "./fixtures";
 
 test("the first screen says who Dan is and gives a way to reach Dan", async ({ page }) => {
@@ -49,4 +51,27 @@ test("Products opens from the phone menu and closes it", async ({ page }, info) 
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Products" }).click();
   await expect(page).toHaveURL(/\/products$/);
   await expect(page.locator(".dl-nav-toggle")).toHaveAttribute("aria-expanded", "false");
+});
+
+test("products we do not send visitors to are linked by their page here, not by their own address", async ({ page }) => {
+  const held = PRODUCTS.filter(({ id }) => productWithPage(id)?.page.cta === null);
+  expect(held.length).toBeGreaterThan(0);
+  for (const path of ["/", "/contact"]) {
+    await page.goto(path);
+    for (const { href } of held) await expect(page.locator(`a[href^="${href}"]`)).toHaveCount(0);
+  }
+});
+
+test("the footer keeps Dan's email address on one line on a narrow phone", async ({ page }) => {
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const email = page.locator('.dl-footer a[href^="mailto:"]');
+    const lines = await email.evaluate((link) => {
+      const range = document.createRange();
+      range.selectNodeContents(link);
+      return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+    });
+    expect(lines, `at ${width}px`).toBe(1);
+  }
 });

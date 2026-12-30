@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { productHref, productWithPage } from "@/lib/product-pages";
 import {
   STATE_LABEL,
   formatMs,
@@ -77,7 +78,10 @@ function summaryMeta(report: StatusReport): string {
 
 function StatusCard({ product }: { product: ProductStatus }) {
   const accent = { "--status-accent": product.color } as CSSProperties;
-  const external = !product.onSite;
+  // A product whose page has no button to it is not linked from here either.
+  const internal = productWithPage(product.id)?.page.cta === null;
+  const href = internal ? productHref(product.id) : product.href;
+  const external = !product.onSite && !internal;
   return (
     <li className="status-card" data-state={product.state} style={accent}>
       <div className="status-card-head">
@@ -85,7 +89,7 @@ function StatusCard({ product }: { product: ProductStatus }) {
         <span className="status-card-state">{STATE_LABEL[product.state]}</span>
       </div>
       <h2 className="status-card-name">
-        <a href={product.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           {product.name}
         </a>
       </h2>

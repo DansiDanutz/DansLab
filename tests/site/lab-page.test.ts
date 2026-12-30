@@ -10,17 +10,17 @@ import { LabFloor, LabInstruments, LabLanes } from "../../src/components/lab/Lab
 import type { ActivityItem } from "../../src/lib/hero-feed";
 import { BENCHES, INSTRUMENTS, SHIPS } from "../../src/lib/lab-data";
 
-const merge = (id: number): ActivityItem => ({ id: `pr-${id}`, age: `${id}h`, agent: "github", verb: "merged", target: `DansLab #${id} · change`, icon: "⌥" });
+const merge = (id: number): ActivityItem => ({ id: `pr-${id}`, age: `${id}h`, verb: "merged", target: `DansLab #${id} · change` });
 
 test("the lab's build log lists real merges with their age, newest first", () => {
-  const html = renderToStaticMarkup(createElement(LabHero, { feed: { headlines: [], emptyNote: "", activity: Array.from({ length: 12 }, (_, i) => merge(i + 1)) } }));
+  const html = renderToStaticMarkup(createElement(LabHero, { feed: { emptyNote: "", activity: Array.from({ length: 12 }, (_, i) => merge(i + 1)) } }));
   const shown = [...html.matchAll(/DansLab #(\d+)/g)].map((match) => Number(match[1]));
   assert.deepEqual(shown, [1, 2, 3, 4, 5, 6, 7]);
   assert.match(html, />1h</);
 });
 
 test("the build log says why it is empty instead of inventing lines", () => {
-  const html = renderToStaticMarkup(createElement(LabHero, { feed: { headlines: [], activity: [], emptyNote: "Nothing merged in the last 7 days." } }));
+  const html = renderToStaticMarkup(createElement(LabHero, { feed: { activity: [], emptyNote: "Nothing merged in the last 7 days." } }));
   assert.match(html, /Nothing merged in the last 7 days\./);
   assert.doesNotMatch(html, /lab-hero-card-line"/);
 });

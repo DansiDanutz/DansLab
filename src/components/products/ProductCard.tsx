@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: Product }) {
       style={productColor(product)}
     >
       <div className="pp-card-art">
-        {cover ? <Image src={cover.src} width={cover.width} height={cover.height} alt="" sizes={CARD_SIZES} /> : <ProductCover product={product} />}
+        {cover ? <Image src={cover.src} width={cover.width} height={cover.height} alt="" sizes={CARD_SIZES} /> : <ProductCover id={product.id} color={product.color} />}
       </div>
       <div className="pp-card-body">
         <h3>{product.name}</h3>
