@@ -40,6 +40,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The build checks the types of the site; this adds the tests.
+      - name: Check types in the tests
+        run: npx tsc --noEmit -p tests
+
       - name: Test
         run: npm test
 
@@ -65,6 +69,14 @@ jobs:
 
       - name: Pages and flows in Chrome
         run: npm run test:e2e
+
+      - name: Keep the traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces
+          path: test-results
+          retention-days: 7
 
   audit:
     name: Production dependency audit

@@ -55,7 +55,7 @@ Run lint, build and test before pushing.
 | `src/lib/ggpoker-guide/` | JSON content for `/GGPokerAdmin` (Romanian) |
 | `src/components/danslab/` | Site components; `src/components/{lab,history,tasks,ggpoker-guide}/` belong to those pages |
 | `tests/site/` | Unit and integration tests (`*.test.ts`, `node:test` + `node:assert/strict`) |
-| `tests/e2e/` | Browser tests (`*.spec.ts`, Playwright): every page in `SITE_PAGES` loads without console errors, fits the screen and passes axe, plus the main flows |
+| `tests/e2e/` | Browser tests (`*.spec.ts`, Playwright): every page in `SITE_PAGES` loads without console errors, fits the screen and passes axe, plus the main flows. `outage.spec.ts` runs against a second server that can reach no feed |
 | `scripts/site-freshness.ts` | The weekly freshness check behind `npm run freshness` |
 | `scripts/task.mjs` | CLI that writes to `/tasks`; runs on Dan's Mac with the Supabase CLI sign-in |
 | `supabase/tasks/` | Schema and row-level-security policies for `/tasks` |

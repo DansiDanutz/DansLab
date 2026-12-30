@@ -1,3 +1,4 @@
+import { feedTimeout } from "@/lib/feed-timeout";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { TASKS_BUCKET, TASKS_PUBLIC_KEY, TASKS_URL } from "./config";
 import { parseEvent, parseTask, type Task, type TaskEvent } from "./model";
@@ -9,9 +10,15 @@ const MAX_EVENTS = 500;
 /** Long enough to watch a film, short enough that a copied link soon stops working. */
 const LINK_SECONDS = 3600;
 
+/** A request that never answers ends as an error, which the page shows and tries again. */
+export const fetchInTime: typeof fetch = (input, init) => {
+  const limit = feedTimeout();
+  return fetch(input, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, limit]) : limit });
+};
+
 let client: SupabaseClient | null = null;
 export function tasksClient(): SupabaseClient {
-  client ??= createClient(TASKS_URL, TASKS_PUBLIC_KEY, { auth: { flowType: "pkce", storageKey: "danslab-tasks" } });
+  client ??= createClient(TASKS_URL, TASKS_PUBLIC_KEY, { auth: { flowType: "pkce", storageKey: "danslab-tasks" }, global: { fetch: fetchInTime } });
   return client;
 }
 
