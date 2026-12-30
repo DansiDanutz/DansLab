@@ -2,6 +2,7 @@
 // this list, so a page added here shows up in all three.
 export const SITE_PAGES = [
   { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
   { label: "Ecosystem", href: "/ecosystem" },
   { label: "Lab", href: "/lab" },
   { label: "SemeClaw", href: "/semeclaw" },

@@ -217,3 +217,12 @@ test("the board explains an empty run instead of an empty grid", async () => {
   assert.match(html, /could not run this time/);
   assert.doesNotMatch(html, /status-grid/);
 });
+
+test("the board links a product without an open button to its page here, not to the product", async () => {
+  const { StatusBoard } = await loadComponents();
+  const [first] = buildReport(FIXTURE, CHECKED_AT).products;
+  const report = buildReport([{ ...first, id: "repoaudit", name: "RepoAudit", href: "https://board.test" }], CHECKED_AT);
+  const html = renderToStaticMarkup(createElement(StatusBoard, { report }));
+  assert.match(html, /href="\/products\/repoaudit"/);
+  assert.doesNotMatch(html, /board\.test/);
+});

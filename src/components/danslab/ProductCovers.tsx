@@ -64,7 +64,6 @@ const seeded = (i: number) => {
 };
 
 function NervixPayArt({ color = "#d4a017" }: CoverProps) {
-  const chains = ["POLYGON", "ETHEREUM", "BNB"];
   return (
     <Cover color={color} label="◈ NON-CUSTODIAL · ON-CHAIN">
       <rect x="18" y="16" width="44" height="44" rx="3" fill="#0d0907" stroke={color} strokeOpacity=".6" strokeWidth=".5" />
@@ -82,12 +81,8 @@ function NervixPayArt({ color = "#d4a017" }: CoverProps) {
       <text x="74" y="30" fill="#f5e6c8" fontFamily={MONO} fontSize="13" fontWeight="700">16.00</text>
       <text x="116" y="30" fill={color} fontFamily={MONO} fontSize="6">USDC</text>
       <text x="74" y="39" fill="#22c55e" fontFamily={MONO} fontSize="5">● PAID · CONFIRMED</text>
-      {chains.map((c, i) => (
-        <g key={c} transform={`translate(${74 + (i % 2) * 36} ${46 + Math.floor(i / 2) * 10})`}>
-          <rect width="33" height="7" rx="3.5" fill="none" stroke={color} strokeOpacity=".55" strokeWidth=".4" />
-          <text x="16.5" y="5" textAnchor="middle" fill={color} fontFamily={MONO} fontSize="3.6">{c}</text>
-        </g>
-      ))}
+      <rect x="74" y="46" width="33" height="7" rx="3.5" fill="none" stroke={color} strokeOpacity=".55" strokeWidth=".4" />
+      <text x="90.5" y="51" textAnchor="middle" fill={color} fontFamily={MONO} fontSize="3.6">POLYGON</text>
     </Cover>
   );
 }
@@ -110,14 +105,14 @@ function FakeRealArt({ color = "#22c55e" }: CoverProps) {
 }
 
 function RepoAuditArt({ color = "#22c55e" }: CoverProps) {
-  const kpis = [{ v: "57.4%", l: "AUDITED" }, { v: "32.7%", l: "PROD READY" }, { v: "44.6%", l: "HEALTHY" }];
+  const gates = ["AUDIT", "REVIEW", "DEPLOY"];
   return (
     <Cover color={color} label="▣ FLEET AUDIT CONTROL PLANE">
-      {kpis.map((k, i) => (
-        <g key={k.l} transform={`translate(${16 + i * 44} 14)`}>
+      {gates.map((gate, i) => (
+        <g key={gate} transform={`translate(${16 + i * 44} 14)`}>
           <rect width="40" height="24" rx="2" fill="#0a120d" stroke={color} strokeOpacity=".4" strokeWidth=".4" />
-          <text x="4" y="12" fill={color} fontFamily={MONO} fontSize="8" fontWeight="700">{k.v}</text>
-          <text x="4" y="19" fill="#9ca3af" fontFamily={MONO} fontSize="3.4">{k.l}</text>
+          <text x="4" y="12" fill={color} fontFamily={MONO} fontSize="8" fontWeight="700">✓</text>
+          <text x="4" y="19" fill="#9ca3af" fontFamily={MONO} fontSize="3.4">{gate}</text>
         </g>
       ))}
       {Array.from({ length: 6 }, (_, i) => {
@@ -351,7 +346,7 @@ function NervixWorldArt({ color = "#38bdf8" }: CoverProps) {
     { x: 28, h: 22 }, { x: 50, h: 30 }, { x: 72, h: 18 }, { x: 94, h: 26 }, { x: 116, h: 20 },
   ];
   return (
-    <Cover color={color} label="⌂ 3D TOWN · REAL SHOPS">
+    <Cover color={color} label="⌂ 3D TOWN TO WALK">
       <path d="M0 74 L160 74 L160 100 L0 100 Z" fill="#071018" />
       {Array.from({ length: 9 }, (_, i) => (
         <line key={i} x1={i * 20} y1="74" x2={80 + (i - 4) * 40} y2="100" stroke={color} strokeOpacity=".2" strokeWidth=".4" />
@@ -366,7 +361,7 @@ function NervixWorldArt({ color = "#38bdf8" }: CoverProps) {
         </g>
       ))}
       <Pulse cx={58} cy={30} r={3} color={color} />
-      <text x="80" y="14" textAnchor="middle" fill="#f5e6c8" fontFamily={MONO} fontSize="5">OPEN · PAID WITH NERVIXPAY</text>
+      <text x="80" y="14" textAnchor="middle" fill="#f5e6c8" fontFamily={MONO} fontSize="5">STEP INTO THE SHOPS</text>
     </Cover>
   );
 }
