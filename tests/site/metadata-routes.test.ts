@@ -6,12 +6,17 @@ import { join } from "node:path";
 import sitemap from "../../src/app/sitemap";
 import robots from "../../src/app/robots";
 import manifest from "../../src/app/manifest";
+import { filmPath } from "../../src/lib/films";
 import { SITE_PAGES } from "../../src/lib/site-nav";
+import { VIDEOS } from "../../src/lib/videos";
 
-test("sitemap lists every page except the private tasks page, exactly once", () => {
+test("sitemap lists every film and every page except the private tasks page, exactly once", () => {
   const entries = sitemap();
   const paths = entries.map((e) => new URL(e.url).pathname);
-  const expected = SITE_PAGES.map((page): string => page.href).filter((href) => href !== "/tasks");
+  const expected = [
+    ...SITE_PAGES.map((page): string => page.href).filter((href) => href !== "/tasks"),
+    ...VIDEOS.map((video) => filmPath(video.id)),
+  ];
   assert.deepEqual([...paths].sort(), expected.sort());
   for (const entry of entries) {
     assert.ok(entry.url.startsWith("https://danslab.vercel.app"));

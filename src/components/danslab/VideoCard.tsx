@@ -1,8 +1,13 @@
+import Link from "next/link";
+
 import { CopySkoolPost } from "@/components/danslab/CopySkoolPost";
 import { EpisodePlayer } from "@/components/danslab/EpisodePlayer";
+import { filmPath } from "@/lib/films";
 import { SKOOL_URL, formatDate, skoolPost, youtubeUrl, type Video } from "@/lib/videos";
 
-export function VideoCard({ video, latest = false }: { video: Video; latest?: boolean }) {
+type VideoCardProps = Readonly<{ video: Video; latest?: boolean; heading?: "h2" | "h3" }>;
+
+export function VideoCard({ video, latest = false, heading: Heading = "h2" }: VideoCardProps) {
   return (
     <article className={latest ? "video-card video-card-latest" : "video-card"}>
       <div className="video-frame">
@@ -14,7 +19,7 @@ export function VideoCard({ video, latest = false }: { video: Video; latest?: bo
           <time dateTime={video.published}>{formatDate(video.published)}</time>
           {video.length ? <span> · {video.length}</span> : null}
         </p>
-        <h2>{video.title}</h2>
+        <Heading><Link href={filmPath(video.id)}>{video.title}</Link></Heading>
         {video.summary ? <p className="video-summary">{video.summary}</p> : null}
         <div className="video-links">
           <a className="video-link" href={youtubeUrl(video.id)} target="_blank" rel="noopener noreferrer">

@@ -3,7 +3,10 @@
 // falls back to the home card, and products are drawn from their entry in PRODUCTS.
 import { AGENTS, PRODUCTS } from "./danslab-data";
 import { type PageArt } from "./share-art";
+import { filmPath, productsIn } from "./films";
 import { SITE_TITLE } from "./site";
+import { splitTitle } from "./spotlight";
+import { VIDEOS } from "./videos";
 
 export type ShareCard = Readonly<{
   slug: string; // file name in /og, without .png
@@ -21,6 +24,8 @@ type PageCard = Omit<ShareCard, "slug" | "alt">;
 
 const CRIMSON = "#e74c3c";
 const DARK_RED = "#c0392b";
+// The dark red is too dim for small text.
+const readable = (color: string) => (color === DARK_RED ? CRIMSON : color);
 
 export const PAGE_CARDS: Readonly<Record<string, PageCard>> = {
   "/": { kicker: "Human-led. Agent-built.", title: "An AI lab that ships", accentTitle: "while Dan sleeps.", line: `${AGENTS.length} agents, ${PRODUCTS.length} live products and channels, one human in charge.`, accent: CRIMSON, art: "fleet" },
@@ -53,20 +58,38 @@ const productCards: readonly (readonly [string, ShareCard])[] = PRODUCTS.map((pr
     title: product.name,
     accentTitle: "",
     line: `${product.desc}.`,
-    accent: product.color === DARK_RED ? CRIMSON : product.color, // the dark red is too dim for small text
+    accent: readable(product.color),
     art: "product",
     productId: product.id,
     alt: `${product.name}: ${product.desc}`,
   }];
 });
 
-const CARDS: ReadonlyMap<string, ShareCard> = new Map([...pageCards, ...productCards]);
+const filmCards: readonly (readonly [string, ShareCard])[] = VIDEOS.map((video) => {
+  const { headline, kicker } = splitTitle(video.title);
+  const [product] = productsIn(video); // a film about a product shows that product
+  return [filmPath(video.id), {
+    slug: `film-${video.id}`, // ids are case-sensitive, so this one is not lowercased
+    kicker: `Dan's Lab film${video.length ? `, ${video.length}` : ""}`,
+    title: headline,
+    accentTitle: "",
+    line: kicker ?? "",
+    accent: product ? readable(product.color) : PAGE_CARDS["/videos"].accent,
+    art: product ? "product" : "film",
+    productId: product?.id,
+    alt: video.title,
+  }];
+});
+
+const CARDS: ReadonlyMap<string, ShareCard> = new Map([...pageCards, ...productCards, ...filmCards]);
 const HOME_CARD = CARDS.get("/") as ShareCard;
 
 export const SHARE_CARDS: readonly ShareCard[] = [...CARDS.values()];
 
 export function shareCardFor(path: string): ShareCard {
-  return CARDS.get(path) ?? HOME_CARD;
+  // A film too new for the list uses the card of /videos, and so on up to the home page.
+  const parent = path.slice(0, path.lastIndexOf("/"));
+  return CARDS.get(path) ?? (parent ? shareCardFor(parent) : HOME_CARD);
 }
 
 export function shareCardBySlug(slug: string): ShareCard | undefined {

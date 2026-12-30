@@ -1,5 +1,6 @@
 // The RSS feed at /feed.xml: one entry per finished day of merged pull requests, and one per
 // Dan's Lab film. Pull requests come from the ship log, which only holds public repositories.
+import { filmPath } from "./films";
 import { type ShipItem, type ShipLogResult, dayKey, formatShipDay, groupByDay, repoCounts, shortRepo } from "./shiplog";
 import { FEED_PATH, SITE_NAME, SITE_URL } from "./site";
 import { youtubeUrl, type Video } from "./videos";
@@ -45,7 +46,7 @@ export function filmEntries(videos: readonly Video[]): readonly FeedEntry[] {
   return videos.slice(0, MAX_FILMS).map((video) => ({
     id: youtubeUrl(video.id),
     title: `New film: ${video.title}`,
-    link: youtubeUrl(video.id),
+    link: `${SITE_URL}${filmPath(video.id)}`,
     date: video.published,
     html: `<p>${escapeXml(video.summary || video.title)}</p>`,
   }));

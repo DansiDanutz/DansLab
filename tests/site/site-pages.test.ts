@@ -18,7 +18,7 @@ function footerPageLinks(): { href: string; label: string }[] {
 test("every page in the app directory is in the site page list", () => {
   const appDir = new URL("../../src/app/", import.meta.url);
   const routes = readdirSync(appDir, { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith("page.tsx"))
+    .filter((file) => file.endsWith("page.tsx") && !file.includes("[")) // pages made from data are not in the menu
     .map((file) => "/" + file.replace(/\/?page\.tsx$/, ""));
   assert.deepEqual(SITE_PAGES.map((page) => page.href).sort(), [...routes].sort());
   assert.equal(new Set(SITE_PAGES.map((page) => page.label)).size, SITE_PAGES.length, "two pages share a label");

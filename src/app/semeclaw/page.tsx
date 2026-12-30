@@ -3,9 +3,9 @@ import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata({
   path: "/semeclaw",
-  title: "SemeClaw: Open-Source Multi-Agent Meetings",
+  title: "SemeClaw: AI Agents Talking to Each Other",
   description:
-    "SemeClaw turns a task into a meeting of AI agents. Join it, interrupt it and steer it, until the orchestrator writes a decision back to the source.",
+    "Open source. SemeClaw turns a task into a meeting of AI agents. Join it, interrupt it and steer it, until the orchestrator writes a decision back to the source.",
 });
 
 // ────────────────────────────────────────────

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { PRODUCTS } from "../../src/lib/danslab-data";
-import { isoDuration, jsonLdText, productJsonLd, siteJsonLd, videosJsonLd } from "../../src/lib/structured-data";
+import { filmJsonLd, isoDuration, jsonLdText, productJsonLd, siteJsonLd, videosJsonLd } from "../../src/lib/structured-data";
 import { VIDEOS } from "../../src/lib/videos";
 
 type Node = Record<string, unknown>;
@@ -40,11 +40,12 @@ test("lengths become ISO 8601 durations, and anything else is left out", () => {
   assert.equal(isoDuration(undefined), undefined);
 });
 
-test("every film has what a video result needs", () => {
-  const data = videosJsonLd([...VIDEOS, { id: "abc123DEF45", title: "Fresh upload", published: "2026-12-29T10:00:00Z", summary: "" }]);
-  const entries = data.itemListElement as { item: Node }[];
-  assert.equal(entries.length, VIDEOS.length + 1);
-  for (const { item } of entries) {
-    for (const key of ["name", "description", "thumbnailUrl", "uploadDate", "embedUrl"]) assert.ok(item[key], `${item.name} lacks ${key}`);
-  }
+test("every film has what a video result needs, and the list points to its page", () => {
+  const films = [...VIDEOS, { id: "abc123DEF45", title: "Fresh upload", published: "2026-12-29T10:00:00Z", summary: "" }];
+  const listed = videosJsonLd(films).itemListElement as Node[];
+  films.forEach((film, index) => {
+    const [video] = graph(filmJsonLd(film, `/videos/${film.id}`));
+    for (const key of ["name", "description", "thumbnailUrl", "uploadDate", "embedUrl"]) assert.ok(video[key], `${film.title} lacks ${key}`);
+    assert.equal(listed[index].url, video.url);
+  });
 });

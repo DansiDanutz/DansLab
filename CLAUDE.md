@@ -39,6 +39,7 @@ Run lint, build and test before pushing.
 | `src/lib/lab-data.ts` | Benches, board, recipe and facts shown on `/lab` |
 | `src/lib/site.ts`, `page-metadata.ts` | Site URL and name; `pageMetadata()` builds each page's title, canonical URL and link preview |
 | `src/lib/share-cards.ts`, `share-art.ts`, `share-image.tsx` | The link preview image of every page and product, served from `/og/<name>.png` |
+| `src/lib/films.ts`, `public-paths.ts` | The film pages at `/videos/<YouTube id>`, and every address the sitemap lists |
 | `src/lib/structured-data.ts`, `llms-text.ts`, `ship-feed.ts` | schema.org data, the `/llms.txt` summary and the RSS feed at `/feed.xml` |
 | `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it |
 | `src/lib/videos.ts` | Hand-written YouTube episode list (newest first) and Skool links |
@@ -67,7 +68,8 @@ Imports use the `@/` alias for `src/`.
   same-site links, no placeholders, no duplicates, and flagship products keep their canonical URLs.
 - **Page metadata:** export `metadata = pageMetadata({ path, title, description })`. Leave the site
   name out of the title, because the layout appends it. Titles stay within 60 characters with the
-  site name, descriptions within 160. The sitemap follows `SITE_PAGES` by itself.
+  site name, descriptions within 160. The sitemap follows `SITE_PAGES` and
+  `VIDEOS` by itself; another kind of page made from data is added in `public-paths.ts`.
 - **Link previews:** `pageMetadata()` picks the image by path. A new page needs an entry in
   `PAGE_CARDS`, a new product a drawing in `PRODUCT_ART`. Structured data, `/llms.txt` and the feed
   only repeat what public pages show: no ratings, prices, server names or private pages.

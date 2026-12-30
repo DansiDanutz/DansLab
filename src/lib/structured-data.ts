@@ -1,6 +1,7 @@
 // schema.org data. It only repeats what the pages already show: no ratings, prices or dates
 // that a visitor could not check on the page.
 import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL, type Product } from "./danslab-data";
+import { filmPath } from "./films";
 import { shareImage } from "./share-cards";
 import { SITE_NAME, SITE_TITLE, SITE_URL } from "./site";
 import { embedUrl, thumbnailUrl } from "./spotlight";
@@ -95,25 +96,34 @@ export function isoDuration(length: string | undefined): string | undefined {
   return `PT${hours ? `${hours}H` : ""}${minutes}M${seconds}S`;
 }
 
+/** The list at /videos: it only points to each film's own page, which describes the film. */
 export function videosJsonLd(videos: readonly Video[]): JsonLdObject {
   return {
     "@context": CONTEXT,
     "@type": "ItemList",
-    name: "Dan's Lab videos",
-    itemListElement: videos.map((video, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
+    name: "Dan's Lab films",
+    itemListElement: videos.map((video, index) => ({ "@type": "ListItem", position: index + 1, name: video.title, url: absolute(filmPath(video.id)) })),
+  };
+}
+
+export function filmJsonLd(video: Video, path: string): JsonLdObject {
+  return {
+    "@context": CONTEXT,
+    "@graph": [
+      {
         "@type": "VideoObject",
+        "@id": `${absolute(path)}#film`,
         name: video.title,
         description: video.summary || video.title,
         thumbnailUrl: thumbnailUrl(video.id, "hqdefault"),
         uploadDate: video.published,
         duration: isoDuration(video.length),
-        url: youtubeUrl(video.id),
+        url: absolute(path),
         embedUrl: embedUrl(video.id),
+        sameAs: youtubeUrl(video.id),
         publisher: { "@id": ORGANIZATION_ID },
       },
-    })),
+      breadcrumbNode([{ name: SITE_NAME, path: "/" }, { name: "Videos", path: "/videos" }, { name: video.title, path }]),
+    ],
   };
 }

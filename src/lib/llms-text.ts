@@ -1,10 +1,11 @@
 // The plain-text summary at /llms.txt (format: https://llmstxt.org), for AI assistants that look
 // for one. It is built from the same public data as the pages, so it cannot say more than they do.
 import { AGENTS, PRODUCTS } from "./danslab-data";
+import { filmPath } from "./films";
 import { PAGE_CARDS } from "./share-cards";
 import { FEED_PATH, SITE_NAME, SITE_URL } from "./site";
 import { PUBLIC_PAGES } from "./site-nav";
-import { VIDEOS, youtubeUrl } from "./videos";
+import { VIDEOS } from "./videos";
 
 const absolute = (href: string) => new URL(href, SITE_URL).href;
 const entry = (name: string, href: string, note?: string) => `- [${name}](${absolute(href)})${note ? `: ${note}` : ""}`;
@@ -15,7 +16,7 @@ export function llmsText(): string {
     return entry(label, href, card && `${card.title} ${card.accentTitle} ${card.line}`);
   });
   const products = PRODUCTS.map(({ name, href, desc, kpi }) => entry(name, href, `${desc}. ${kpi}.`));
-  const films = VIDEOS.map((video) => entry(video.title, youtubeUrl(video.id), video.summary));
+  const films = VIDEOS.map((video) => entry(video.title, filmPath(video.id), video.summary));
   return [
     `# ${SITE_NAME}`,
     "",

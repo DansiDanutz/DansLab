@@ -44,6 +44,7 @@ function drawing(card: ShareCard): string {
 function titleSize({ title, accentTitle }: ShareCard): number {
   const longest = Math.max(title.length, accentTitle.length);
   if (!accentTitle && longest <= 13) return longest <= 12 ? 104 : 94;
+  if (longest > 40) return 54;
   return longest <= 18 ? 80 : 66;
 }
 
@@ -66,7 +67,7 @@ export async function renderShareImage(card: ShareCard): Promise<ImageResponse> 
               <span>{title}</span>
               {accentTitle ? <span style={{ color: accent, fontStyle: "italic" }}>{accentTitle}</span> : null}
             </div>
-            <div style={{ display: "flex", marginTop: 26, fontSize: 29, lineHeight: 1.4, color: "#c4c4cc", maxWidth: 600 }}>{line}</div>
+            {line ? <div style={{ display: "flex", marginTop: 26, fontSize: 29, lineHeight: 1.4, color: "#c4c4cc", maxWidth: 600 }}>{line}</div> : null}
           </div>
           <div style={{ display: "flex", alignItems: "baseline", fontSize: 30 }}>
             <span>Dans</span>
