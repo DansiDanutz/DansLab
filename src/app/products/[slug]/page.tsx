@@ -76,7 +76,7 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
         </div>
         <div className="pp-hero-visual">
-          {heroShot ? <ShotFigure shot={heroShot} sizes={HERO_SIZES} priority /> : <ProductCover product={product} />}
+          {heroShot ? <ShotFigure shot={heroShot} sizes={HERO_SIZES} priority /> : <ProductCover id={product.id} color={product.color} />}
         </div>
       </header>
 
