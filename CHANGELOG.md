@@ -37,6 +37,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 - `/history` says when its feed cannot be read, instead of showing an empty archive with zero tips,
   and says when two briefs in a row did not come
+- `/tasks` and the trading viewer give up on a request that never answers and say so, instead of
+  loading for ever
 - The starfield fetches Dan's picture only on the homepage, the one page that shows it
 - The homepage terminal and "LIVE" pill now show real merges and releases from GitHub, with a real
   UTC clock and the real agent count

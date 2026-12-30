@@ -96,3 +96,13 @@ test("an account that is not let in sees no tasks", async ({ page }) => {
   await expect(page.getByRole("alert").filter({ hasText: "reader@example.com" })).toContainText("nu are acces aici");
   await expect(page.locator(".tk-card")).toHaveCount(0);
 });
+
+test("a database that never answers ends in a notice, not in endless loading", async ({ page }) => {
+  await openSignedIn(page, "/tasks");
+  await expect(page.getByRole("link", { name: "Film de probă" })).toBeVisible();
+
+  // The next request hangs: nobody ever answers it.
+  await page.route(`${TASKS_URL}/**`, () => {});
+  await page.reload();
+  await expect(page.getByText("Nu pot citi taskurile acum.")).toBeVisible({ timeout: 20_000 });
+});
