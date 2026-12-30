@@ -18,6 +18,7 @@ import {
 import {
   filterBriefsWithMatchingSetups,
   filterTradingTips,
+  isHistoryStale,
   mergeRefreshedHistory,
   type DirectionFilter,
   type OutcomeFilter,
@@ -29,6 +30,8 @@ import { BriefCard, TipCard, type BriefingLang } from "./cards";
 import { ShowMore, usePaged } from "./ShowMore";
 
 const AUTO_REFRESH_MS = 60_000;
+/** The server may try two sources, 8 seconds each. */
+const REFRESH_TIMEOUT_MS = 20_000;
 
 export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoadResult }) {
   const [data, setData] = useState<TradingHistoryLoadResult>(initial);
@@ -43,13 +46,14 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
   const refresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      const res = await fetch("/api/trading-tips", { cache: "no-store" });
-      if (res.ok) {
-        const next = (await res.json()) as TradingHistoryLoadResult;
-        setData((prev) => mergeRefreshedHistory(prev, next));
-      }
-    } catch {
-      // Keep last known good snapshot on transient network hiccup
+      const res = await fetch("/api/trading-tips", { cache: "no-store", signal: AbortSignal.timeout(REFRESH_TIMEOUT_MS) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const next = (await res.json()) as TradingHistoryLoadResult;
+      setData((prev) => mergeRefreshedHistory(prev, next));
+    } catch (error) {
+      // Keep the last good snapshot, and say that it could not be refreshed.
+      const reason = error instanceof Error ? error.message : "Refresh failed";
+      setData((prev) => ({ ...prev, error: reason }));
     } finally {
       setRefreshing(false);
     }
@@ -94,6 +98,9 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
 
   const summary = payload.summary;
   const scorecard = payload.scorecard;
+  // Nothing could be read, which is not the same as an archive with nothing in it.
+  const isUnavailable = data.error !== null && data.feedSource === "empty-fallback";
+  const isStale = isHistoryStale(data);
 
   return (
     <section className="th-page">
@@ -140,23 +147,30 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
           <Radio size={13} aria-hidden /> Source: <strong>{payload.source}</strong>
         </span>
         <span>
-          <Clock size={13} aria-hidden /> Last published: <strong>{formatUtcTime(payload.updatedAt, { withYear: true, fallback: "Not synced yet" })}</strong>
+          <Clock size={13} aria-hidden /> Last published: <strong>{formatUtcTime(payload.updatedAt, { withYear: true, fallback: isUnavailable ? "Unknown" : "Not synced yet" })}</strong>
         </span>
         <span>
           Cadence: <strong>Every {payload.scheduleHours}h</strong>
         </span>
-        <span>
-          Feed: <code>{data.feedSource}</code>
-        </span>
+        {isUnavailable ? null : (
+          <span>
+            Feed: <code>{data.feedSource}</code>
+          </span>
+        )}
         {data.error ? (
           <span className="th-status-warn">
-            <AlertTriangle size={13} aria-hidden /> {data.error}
+            <AlertTriangle size={13} aria-hidden />{" "}
+            {isUnavailable ? "The feed does not answer right now" : "Could not refresh. Showing the last copy that loaded"}
+          </span>
+        ) : isStale ? (
+          <span className="th-status-warn">
+            <AlertTriangle size={13} aria-hidden /> No new brief for longer than usual. These tips may be out of date
           </span>
         ) : null}
       </div>
 
       {/* KPI Strip */}
-      <div className="th-kpi-grid">
+      {isUnavailable ? null : <div className="th-kpi-grid">
         <div className="th-kpi-card">
           <div className="th-kpi-label">
             <Layers size={14} aria-hidden /> Total Tips Logged
@@ -221,7 +235,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
             Venice.ai Direct · Abliteration.ai · Local Mac Studio
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Model Leaderboard */}
       {scorecard && scorecard.byProvider.length > 0 ? (
@@ -293,7 +307,7 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
       ) : null}
 
       {/* Controls & Filters */}
-      <section className="th-controls" aria-label="Filter trading tips history">
+      {isUnavailable ? null : <section className="th-controls" aria-label="Filter trading tips history">
         <div className="th-control-group" role="group" aria-label="History view mode">
           <button
             type="button"
@@ -371,10 +385,19 @@ export function TradingTipsHistoryView({ initial }: { initial: TradingHistoryLoa
             </select>
           </label>
         </div>
-      </section>
+      </section>}
 
       {/* Main Content */}
-      {payload.briefs.length === 0 ? (
+      {isUnavailable ? (
+        <section className="th-empty">
+          <AlertTriangle size={28} aria-hidden />
+          <h2>The archive cannot be read right now</h2>
+          <p>
+            The server that holds the tips does not answer. This page tries again every minute while it
+            is open, or press Refresh Feed.
+          </p>
+        </section>
+      ) : payload.briefs.length === 0 ? (
         <section className="th-empty">
           <ShieldCheck size={28} aria-hidden />
           <h2>Waiting for the first SemeOS Trading Commander brief</h2>

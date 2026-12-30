@@ -277,6 +277,7 @@ export async function fetchTradingTipsHistory(
     errors.push(err instanceof Error ? err.message : "Raw GitHub fetch failed");
   }
 
+  if (errors.length) console.error(`Trading tips feed unavailable: ${errors.join(" · ")}`);
   return {
     payload: emptyTradingHistoryPayload(),
     feedSource: "empty-fallback",
@@ -354,6 +355,16 @@ export function formatOutcomeBadge(outcome: TradingTipOutcome | null | undefined
 
 export function formatRegimeLabel(regime: MarketRegime): string {
   return regime.replace(/_/g, " ");
+}
+
+const HOUR_MS = 3_600_000;
+/** One brief may be missed (the Mac restarts, a model fails); two in a row is worth telling the visitor. */
+const LATE_AFTER_BRIEFS = 2;
+
+/** Compared with the time of the read, not the visitor's clock, so server and browser agree. */
+export function isHistoryStale({ payload, fetchedAt }: TradingHistoryLoadResult): boolean {
+  if (payload.updatedAt === null) return false;
+  return Date.parse(fetchedAt) - Date.parse(payload.updatedAt) > LATE_AFTER_BRIEFS * payload.scheduleHours * HOUR_MS;
 }
 
 /** Preserve previously loaded history if a background/manual refresh hits a transient upstream error. */

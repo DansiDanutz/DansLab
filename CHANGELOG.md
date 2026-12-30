@@ -17,6 +17,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Browser tests (`npm run test:e2e`, also in CI): every page loads without console errors, fits a
   phone and passes the axe accessibility checks, plus the main flows, among them the signed-in
   `/tasks` page against a stand-in for its database
+- Browser tests for every link and file inside the site, the poker guide, the `/audit` login, the
+  trading viewer, and a server that no feed answers. CI also checks the types of the tests
 
 ### Removed
 - The hand-written `ACTIVITY` list and `LIVE_MSGS` on the homepage (see Changed)
@@ -76,6 +78,10 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `npm run lint` now runs `eslint .` instead of the deprecated `next lint`
 - Renamed the npm package `youtube-pipeline` → `danslab` and rewrote its description
 - README and tsconfig no longer mention the removed folders
+- `/history` says when its feed cannot be read, instead of showing an empty archive with zero tips,
+  and says when two briefs in a row did not come
+- `/tasks` and the trading viewer give up on a request that never answers and say so, instead of
+  loading for ever
 
 ### Fixed
 - `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
