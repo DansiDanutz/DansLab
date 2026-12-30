@@ -35,11 +35,6 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Broken `npm run seed` script (pointed at a `lib/seed.ts` that no longer exists)
 
 ### Changed
-- `/history` says when its feed cannot be read, instead of showing an empty archive with zero tips,
-  and says when two briefs in a row did not come
-- `/tasks` and the trading viewer give up on a request that never answers and say so, instead of
-  loading for ever
-- The starfield fetches Dan's picture only on the homepage, the one page that shows it
 - The homepage terminal and "LIVE" pill now show real merges and releases from GitHub, with a real
   UTC clock and the real agent count
 - The menu collapses to the button below 1360px; with 13 links it used to wrap and stick out
@@ -83,6 +78,10 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `npm run lint` now runs `eslint .` instead of the deprecated `next lint`
 - Renamed the npm package `youtube-pipeline` → `danslab` and rewrote its description
 - README and tsconfig no longer mention the removed folders
+- `/history` says when its feed cannot be read, instead of showing an empty archive with zero tips,
+  and says when two briefs in a row did not come
+- `/tasks` and the trading viewer give up on a request that never answers and say so, instead of
+  loading for ever
 
 ### Fixed
 - `/history` logged a React hydration error for every visitor outside UTC; times now say UTC

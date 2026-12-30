@@ -33,12 +33,9 @@ export function SpaceBackground() {
     const AV_FLY = 1.6, AV_MORPH = 0.8, AV_HOLD = 4.2, AV_FADE = 0.9;
     const AV_SIZE = 120;       // avatar diameter px
     const avatarImg = new Image();
+    avatarImg.src = "/avatars/dan-240.jpg"; // twice AV_SIZE, for sharp screens
     let avatarReady = false;
     avatarImg.onload = () => { avatarReady = true; };
-    // Fetched only on the page that shows it, when its turn comes.
-    const requestAvatar = () => {
-      if (!avatarImg.src) avatarImg.src = "/avatars/dan-240.jpg"; // twice AV_SIZE, for sharp screens
-    };
     let avClock = AV_PERIOD - AV_FIRST_DELAY;
     const av = { active: false, t: 0, sx: 0, sy: 0, tx: 0, ty: 0, star: -1 };
     // morph burst particles: swirl out from the star, settle on the ring
@@ -191,9 +188,7 @@ export function SpaceBackground() {
       // avatar star sequence
       avClock += dt;
       // Landing spots are planned around the home hero terminal; elsewhere the avatar would cover page content.
-      const isAvatarDue = !av.active && avClock >= AV_PERIOD && window.scrollY < H * 0.8 && document.querySelector(".dl-terminal") !== null;
-      if (isAvatarDue) requestAvatar();
-      if (isAvatarDue && avatarReady) {
+      if (!av.active && avatarReady && avClock >= AV_PERIOD && window.scrollY < H * 0.8 && document.querySelector(".dl-terminal")) {
         avClock = 0;
         // borrow a star from the left/center so the flight reads
         let pick = -1;

@@ -51,14 +51,3 @@ test("every image, script, style and font a page asks for is there", async ({ pa
   for (const { href } of SITE_PAGES) await page.goto(href, { waitUntil: "load" });
   expect(missing).toEqual([]);
 });
-
-test("the founder's picture in the starfield is fetched only on the home page", async ({ page }) => {
-  const asked: string[] = [];
-  page.on("request", (request) => { if (request.url().endsWith("/avatars/dan-240.jpg")) asked.push(request.url()); });
-  await page.goto("/story", { waitUntil: "networkidle" });
-  expect(asked).toEqual([]);
-  // The star turns into the picture about five seconds after the page opens.
-  const picture = page.waitForRequest(/dan-240\.jpg$/, { timeout: 20_000 });
-  await page.goto("/");
-  await picture;
-});
