@@ -46,6 +46,7 @@ Run lint, build and test before pushing.
 | `src/lib/films.ts`, `public-paths.ts` | The film pages at `/videos/<YouTube id>`, and every address the sitemap lists |
 | `src/lib/structured-data.ts`, `llms-text.ts`, `ship-feed.ts` | schema.org data, the `/llms.txt` summary and the RSS feed at `/feed.xml` |
 | `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it. `menu: "main"` puts a page in the header itself, the rest open under More |
+| `src/lib/cost-audit.ts` | Figures of the article at `/ai-agent-costs`, as stated in the film of 30 July 2026. They stay as they were that month |
 | `src/lib/videos.ts` | Hand-written YouTube episode list (newest first) and Skool links |
 | `src/lib/shiplog.ts`, `status.ts`, `spotlight.ts`, `youtube-*.ts` | Live data for `/shipped`, `/status` and the episode spotlight |
 | `src/lib/roadmap.ts` | Checks and reads the OpenPoker roadmap feed for `/OpenPoker-roadmap` |
