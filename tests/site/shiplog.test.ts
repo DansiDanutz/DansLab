@@ -183,29 +183,12 @@ test("a GitHub error or network failure becomes the unavailable state, never a t
   }
 });
 
-test("the home section renders the count, strip, top 5 latest and a link to /shipped", async () => {
-  const { ShipPulseView } = await loadComponents();
-  const html = renderToStaticMarkup(createElement(ShipPulseView, { log: LOG }));
-  assert.match(html, /SHIPPED \/\/ THIS WEEK/);
-  assert.match(html, /class="ship-headline-num">4</);
-  assert.equal((html.match(/class="ship-strip-day/g) ?? []).length, 7);
-  assert.match(html, /href="\/shipped"/);
-  assert.match(html, /See everything shipped/);
-  assert.match(html, /href="https:\/\/github.com\/DansiDanutz\/Nervix-Game\/pull\/10"/);
-  assert.doesNotMatch(html, /SecretVault/);
-  assert.match(html, /public repos only/);
-});
-
-test("the home section and page render a friendly state when the feed is unavailable", async () => {
-  const { ShipPulseView, ShippedView } = await loadComponents();
+test("the page renders a friendly state when the feed is unavailable", async () => {
+  const { ShippedView } = await loadComponents();
   const log = { status: "unavailable", reason: "GitHub 403" } as const;
-  const pulse = renderToStaticMarkup(createElement(ShipPulseView, { log }));
   const page = renderToStaticMarkup(createElement(ShippedView, { log }));
-  for (const html of [pulse, page]) {
-    assert.match(html, /feed is unavailable/);
-    assert.doesNotMatch(html, /GitHub 403/, "internal reason is not shown to visitors");
-  }
-  assert.match(pulse, /href="\/shipped"/);
+  assert.match(page, /feed is unavailable/);
+  assert.doesNotMatch(page, /GitHub 403/, "internal reason is not shown to visitors");
 });
 
 test("the /shipped page renders the leaderboard and a feed grouped by day with time elements", async () => {
@@ -219,5 +202,7 @@ test("the /shipped page renders the leaderboard and a feed grouped by day with t
     ["2026-12-08", "2026-12-07", "2026-12-02"],
   );
   assert.match(html, /<time datetime="2026-12-08T09:00:00Z">09:00 UTC<\/time>/i);
-  assert.doesNotMatch(html, /private work/);
+  assert.doesNotMatch(html, /private work|SecretVault/);
+  assert.match(html, /class="ship-headline-num">4</);
+  assert.equal((html.match(/class="ship-strip-day/g) ?? []).length, 7);
 });

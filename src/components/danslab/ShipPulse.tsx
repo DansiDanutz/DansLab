@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
 
 import { SectionLabel } from "@/components/danslab/atoms";
 import {
@@ -18,7 +17,6 @@ import {
 } from "@/lib/shiplog";
 import "@/styles/shipped.css";
 
-const PULSE_LATEST_COUNT = 5;
 const SOURCE_NOTE = "Updated hourly from GitHub · public repos only";
 const GITHUB_PROFILE_URL = `https://github.com/${SHIP_OWNER}`;
 
@@ -71,13 +69,12 @@ export function ShipStrip({ days }: { days: readonly ShipDay[] }) {
   );
 }
 
-function ShipItemRow({ item, showDate = false }: { item: ShipItem; showDate?: boolean }) {
+function ShipItemRow({ item }: { item: ShipItem }) {
   return (
     <li className="ship-item">
       <span className="ship-item-meta">
         <span className="ship-item-repo">{shortRepo(item.repo)}</span>
         <time dateTime={item.mergedAt}>
-          {showDate ? `${formatShipDay(item.mergedAt.slice(0, 10))} · ` : ""}
           {timeOfDay(item.mergedAt)} UTC
         </time>
       </span>
@@ -85,17 +82,6 @@ function ShipItemRow({ item, showDate = false }: { item: ShipItem; showDate?: bo
         {item.title} <span className="ship-item-num">#{item.number}</span>
       </a>
     </li>
-  );
-}
-
-export function ShipLatest({ items, limit = PULSE_LATEST_COUNT }: { items: readonly ShipItem[]; limit?: number }) {
-  if (items.length === 0) return <p className="ship-empty">Nothing merged this week yet.</p>;
-  return (
-    <ul className="ship-list">
-      {items.slice(0, limit).map((item) => (
-        <ShipItemRow key={item.url} item={item} showDate />
-      ))}
-    </ul>
   );
 }
 
@@ -168,41 +154,6 @@ export function ShipUnavailable() {
 
 function ShipSourceNote() {
   return <p className="ship-note">{SOURCE_NOTE}</p>;
-}
-
-// ────────────────────────────────────────────
-// Home page section
-// ────────────────────────────────────────────
-
-export function ShipPulseView({ log }: { log: ShipLogResult }) {
-  return (
-    <section className="ship-pulse" aria-labelledby="ship-pulse-title">
-      <SectionLabel n={5} title="SHIPPED // THIS WEEK" />
-      <h2 id="ship-pulse-title" className="ship-title">
-        The lab <em>ships</em>, every day.
-      </h2>
-      {log.status === "ok" ? (
-        <div className="ship-pulse-grid">
-          <div className="ship-pulse-stats">
-            <ShipHeadline log={log} />
-            <ShipStrip days={log.days} />
-          </div>
-          <div className="ship-pulse-latest">
-            <h3 className="ship-subhead">Latest merges</h3>
-            <ShipLatest items={log.items} />
-          </div>
-        </div>
-      ) : (
-        <ShipUnavailable />
-      )}
-      <div className="ship-pulse-foot">
-        <ShipSourceNote />
-        <Link className="ship-more" href="/shipped">
-          See everything shipped →
-        </Link>
-      </div>
-    </section>
-  );
 }
 
 // ────────────────────────────────────────────

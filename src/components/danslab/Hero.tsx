@@ -1,99 +1,43 @@
-"use client";
-
+import Image from "next/image";
+import Link from "next/link";
 import { AGENTS, PRODUCTS } from "@/lib/danslab-data";
-import type { HeroFeed } from "@/lib/hero-feed";
-import { LivePill, SectionLabel, TickerRow, useTicker, useUtcClock } from "./atoms";
+import type { NightShift } from "@/lib/night-shift";
+import { SHIP_OWNER } from "@/lib/shiplog";
+import { SectionLabel } from "./atoms";
+import { ClujClock } from "./ClujClock";
+import { NightShiftChart } from "./NightShiftChart";
 
-const VISIBLE_ROWS = 6;
-
-export function Hero({ feed, onEnterLab, onViewEcosystem }: {
-  feed: HeroFeed;
-  onEnterLab?: () => void;
-  onViewEcosystem?: () => void;
-}) {
+export function Hero({ shift }: { shift: NightShift | null }) {
   return (
-    <section className="dl-hero">
-      <SectionLabel n={1} title="DANSLAB // MANIFEST" />
-
-      <div className="dl-hero-grid">
-        <div className="dl-hero-left">
-          <LivePill messages={feed.headlines} />
-
+    <section className="home-hero">
+      <SectionLabel n={1} title="DANSLAB // CLUJ-NAPOCA" />
+      <div className="home-hero-top">
+        <div>
           <h1 className="dl-hero-title">
-            A human-led<br />
-            <span className="dl-title-accent">autonomous AI lab</span><br />
-            running while Dan sleeps.
+            One founder. {AGENTS.length} AI agents.<br /> A software lab that works the <span className="dl-title-accent">night shift</span>.
           </h1>
-
-          <p className="dl-hero-lede">
-            <span className="dl-drop">D</span>ansLab is a fleet of <em>{AGENTS.length} agents</em> orchestrated across
-            two DigitalOcean droplets and a Mac Studio. They build, ship, research, trade,
-            and escalate to Dan over Telegram — around the clock, across {PRODUCTS.length} flagship surfaces,
-            including Nervix.ai, NervixPay, Fake / Real, Zmarty and the live WorldCup Central channel,
-            on one budget.
+          <p className="home-lede">
+            Dan Semenescu sets the direction. The agents write, test and ship the code: payments, fact-checking,
+            market tools and games. {PRODUCTS.length} products and channels so far.
           </p>
-
-          <div className="dl-hero-actions">
-            <button type="button" className="dl-btn-primary" onClick={onEnterLab}>
-              Enter the Lab
-              <span className="dl-btn-arrow">→</span>
-            </button>
-            <button type="button" className="dl-btn-ghost" onClick={onViewEcosystem}>
-              View ecosystem
-            </button>
-            <a className="dl-btn-link" href="https://github.com/DansiDanutz/DansLab" target="_blank" rel="noreferrer noopener">
-              <span className="dl-link-dot" /> github.com/DansiDanutz
-            </a>
-          </div>
-
-          <div className="dl-hero-metabar">
-            <span>POWERED BY <b>HERMES</b></span>
-            <span className="dl-dot-sep">·</span>
-            <span>FRANKFURT / CLUJ</span>
-            <span className="dl-dot-sep">·</span>
-            <span>GPT · CLAUDE · GROK</span>
+          <div className="home-actions">
+            <a className="dl-btn-primary" href="#dl-products">See the products</a>
+            <Link className="dl-btn-ghost" href="/contact">Talk to Dan</Link>
           </div>
         </div>
-
-        <HeroTerminal feed={feed} />
+        <Link className="home-dan" href="/story">
+          <Image src="/avatars/dan.jpg" alt="Illustrated portrait of Dan Semenescu" width={1024} height={1024} sizes="(max-width: 720px) 64px, 280px" priority />
+          <span className="home-dan-name">Dan Semenescu</span>
+          <span className="home-dan-role">Founder, and the only human here</span>
+          <ClujClock />
+        </Link>
       </div>
+      {shift ? <NightShiftChart data={shift} /> : (
+        <p className="shift-empty">
+          The GitHub feed is not answering right now, so there is no chart to show.{" "}
+          <a href={`https://github.com/${SHIP_OWNER}`} target="_blank" rel="noopener noreferrer">See the work on GitHub</a>
+        </p>
+      )}
     </section>
-  );
-}
-
-function HeroTerminal({ feed }: { feed: HeroFeed }) {
-  const { activity, emptyNote } = feed;
-  const t = useTicker(1800);
-  const clock = useUtcClock();
-  const rows = Math.min(VISIBLE_ROWS, activity.length);
-  const visible = Array.from({ length: rows }, (_, i) => activity[(t + i) % activity.length]);
-
-  return (
-    <div className="dl-terminal">
-      <div className="dl-terminal-head">
-        <div className="dl-terminal-lights">
-          <span style={{ background: "#c0392b" }} />
-          <span style={{ background: "#d4a017" }} />
-          <span style={{ background: "#22c55e" }} />
-        </div>
-        <div className="dl-terminal-title">dan@danslab ~ % tail -f fleet.log</div>
-        <div className="dl-terminal-meta">{`UTC ${clock ?? "--:--:--"}`}</div>
-      </div>
-      <div className="dl-terminal-body">
-        <div className="dl-terminal-box">
-          <span className="dl-terminal-box-title">DANS / LAB</span>
-          <p>two droplets · one mac · one boss</p>
-          <p>{`${AGENTS.length} agents · no sleep`}</p>
-        </div>
-        {visible.map((item) => (
-          <TickerRow key={`${t}-${item.id}`} item={item} agents={AGENTS} />
-        ))}
-        {rows === 0 ? <p className="dl-ticker-empty">{emptyNote}</p> : null}
-        <div className="dl-terminal-prompt">
-          <span className="dl-prompt-glyph">dexter@fleet ▸</span>
-          <span className="dl-caret" />
-        </div>
-      </div>
-    </div>
   );
 }

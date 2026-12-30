@@ -4,7 +4,6 @@ import {
   STATE_LABEL,
   formatMs,
   formatUtcTime,
-  getStatusReport,
   summaryLine,
   type CheckState,
   type ProductStatus,
@@ -64,11 +63,6 @@ export function StatusStripView({ report }: { report: StatusReport }) {
       <span className="status-strip-cta">Status →</span>
     </a>
   );
-}
-
-/** Home page band. Server component; never throws (getStatusReport handles failures). */
-export async function StatusStrip() {
-  return <StatusStripView report={await getStatusReport()} />;
 }
 
 // ─── /status board ────────────────────────────────────────────
