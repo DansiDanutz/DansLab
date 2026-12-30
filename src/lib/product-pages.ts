@@ -236,7 +236,8 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     ],
     limits: [
       "AI analysis can be wrong. “Real” refers to the claim that was checked, not to the whole website.",
-      "Links go to Google Gemini for reading and claims go to Tavily for search, so do not submit private pages.",
+      "Checking a link publishes the link and its result in a shared list, so do not submit private pages.",
+      "Outside services read the page, analyse its text and look for sources, among them Firecrawl, Google Gemini, Tavily and TypeSafe.",
     ],
     cta: "Check a link",
     links: [{ label: "Made with JEV", href: "https://www.fake-real.live/made-with-jev.html" }],
