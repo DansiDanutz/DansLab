@@ -110,6 +110,7 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   loading for ever
 
 ### Fixed
+- `/contact` keeps what a visitor types before the page has finished loading. It was replaced by the outline
 - The summary of the film "I Tested 30 AI Agents" describes what the film shows: three servers, not a test of
   thirty agents
 - The page of a newly uploaded film no longer turns into a 404 while YouTube's feed is down

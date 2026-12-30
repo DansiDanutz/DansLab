@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import {
   CONTACT_EMAIL,
   TOPICS,
@@ -15,22 +15,54 @@ import {
   type Topic,
 } from "@/lib/contact";
 
-export function ContactFormFromUrl() {
+type OnTopic = (asked: string | null, arriving: boolean) => void;
+
+// Only the browser knows the topic in the address. This part waits for it alone, so that the form
+// itself is never swapped for another one while somebody is typing in it.
+function TopicFromUrl({ onTopic }: Readonly<{ onTopic: OnTopic }>) {
   const asked = useSearchParams().get("topic");
-  // A new topic in the address starts the form over.
-  return <ContactForm key={asked} initialTopic={topicFrom(asked)} />;
+  const arrived = useRef(false);
+  useEffect(() => {
+    onTopic(asked, !arrived.current);
+    arrived.current = true;
+  }, [asked, onTopic]);
+  return null;
 }
+
+const messageOnThePage = (): string | null =>
+  typeof document === "undefined" ? null : (document.querySelector<HTMLTextAreaElement>("#c-message")?.value ?? null);
 
 type CopyState = "idle" | "copied" | "failed";
 
-export function ContactForm({ initialTopic = TOPICS[0] }: { initialTopic?: Topic }) {
-  const [topic, setTopic] = useState<Topic>(initialTopic);
+export function ContactForm() {
+  const [topic, setTopic] = useState<Topic>(TOPICS[0]);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   // The message follows the topic's template until the visitor edits it. After that their words stay.
   const [draft, setDraft] = useState<string | null>(null);
   const [copy, setCopy] = useState<CopyState>("idle");
+  const nameRef = useRef<HTMLInputElement>(null);
+  const companyRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // What the visitor typed before the scripts loaded is in the fields, but not in the state yet.
+  // React puts the outline back into the message when it takes over, so that one is read before.
+  const [early] = useState(messageOnThePage);
+  useEffect(() => {
+    setName(nameRef.current?.value ?? "");
+    setCompany(companyRef.current?.value ?? "");
+    if (early !== null && early !== TOPICS[0].template) setDraft(early);
+  }, [early]);
+
+  const onTopic = useCallback<OnTopic>((asked, arriving) => {
+    setTopic(topicFrom(asked));
+    if (arriving) return;
+    // A new topic in the address starts the form over.
+    setName("");
+    setCompany("");
+    setDraft(null);
+    setCopy("idle");
+  }, []);
 
   const text = draft ?? topic.template;
   const message = composeMessage({ topic, name, company, message: text });
@@ -47,6 +79,7 @@ export function ContactForm({ initialTopic = TOPICS[0] }: { initialTopic?: Topic
 
   return (
     <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+      <Suspense fallback={null}><TopicFromUrl onTopic={onTopic} /></Suspense>
       <div className="contact-field">
         <span className="contact-label" id="c-topic">What is this about?</span>
         <div className="contact-topics" role="group" aria-labelledby="c-topic">
@@ -67,11 +100,11 @@ export function ContactForm({ initialTopic = TOPICS[0] }: { initialTopic?: Topic
       <div className="contact-input-row">
         <div className="contact-field">
           <label className="contact-label" htmlFor="c-name">Your name</label>
-          <input id="c-name" className="contact-input" value={name} onChange={(e) => { setName(e.target.value); setCopy("idle"); }} autoComplete="name" />
+          <input id="c-name" ref={nameRef} className="contact-input" value={name} onChange={(e) => { setName(e.target.value); setCopy("idle"); }} autoComplete="name" />
         </div>
         <div className="contact-field">
           <label className="contact-label" htmlFor="c-company">Company or outlet <span>(optional)</span></label>
-          <input id="c-company" className="contact-input" value={company} onChange={(e) => { setCompany(e.target.value); setCopy("idle"); }} autoComplete="organization" />
+          <input id="c-company" ref={companyRef} className="contact-input" value={company} onChange={(e) => { setCompany(e.target.value); setCopy("idle"); }} autoComplete="organization" />
         </div>
       </div>
 

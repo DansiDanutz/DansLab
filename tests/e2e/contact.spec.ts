@@ -33,6 +33,19 @@ test("changing the topic keeps a message the visitor already wrote", async ({ pa
   await expect(message).toHaveValue(/Outlet:/);
 });
 
+test("what is typed before the scripts load is kept", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/_next/static/chunks/**", async (route) => { await held; await route.continue(); });
+  await page.goto("/contact?topic=press", { waitUntil: "commit" });
+  await page.getByLabel("Your name").fill("Ana Pop");
+  await page.getByLabel("Message", { exact: true }).fill(NOTE);
+  release();
+  await expect(page.getByRole("button", { name: "Press", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("Your name")).toHaveValue("Ana Pop");
+  await expect(page.getByLabel("Message", { exact: true })).toHaveValue(NOTE);
+});
+
 test("the message can be copied when no email app opens", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/contact");
