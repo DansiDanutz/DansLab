@@ -58,10 +58,6 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   used to be 13 links in one row that needed 1360px
 - `/contact` keeps a message the visitor wrote when they change the topic, and its links use the line
   breaks mail apps expect
-- `/history` says when its feed cannot be read, instead of showing an empty archive with zero tips,
-  and says when two briefs in a row did not come
-- `/tasks` and the trading viewer give up on a request that never answers and say so, instead of
-  loading for ever
 - Muted greys are lighter and footer links taller, so every page passes the axe WCAG 2.2 AA checks
 - No paragraph is smaller than 12px. The footer, the contact note and the poker guide went down to 9px
 - Nothing is cut off on a 320px screen: `/lab` lost the edge of its agent cards there. The poker guide's
