@@ -1,95 +1,56 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import dynamic from "next/dynamic";
+import { useState } from "react";
 import { AGENTS, type Agent } from "@/lib/danslab-data";
-import { Monogram, SectionLabel, cssVar } from "./atoms";
+import { Monogram, cssVar } from "./atoms";
 
-type FilterId = "all" | "main" | "support";
+// Only needed after a press, and it brings the whole ecosystem map's data with it.
+const Drawer = dynamic(() => import("./Drawer").then((module) => module.Drawer), { ssr: false });
 
-const AGENT_FILTERS: { id: FilterId; label: string }[] = [
-  { id: "all", label: "All agents" },
-  { id: "main", label: "Main" },
-  { id: "support", label: "Support" },
-];
+const MAIN_AGENTS = AGENTS.filter((agent) => agent.type === "main");
+const SUPPORT_AGENTS = AGENTS.filter((agent) => agent.type !== "main");
 
-export function AgentGrid({ onOpen }: { onOpen: (a: Agent) => void }) {
-  const [filter, setFilter] = useState<FilterId>("all");
-
-  const list = useMemo(() => {
-    if (filter === "all") return AGENTS;
-    return AGENTS.filter((a) => a.type === filter);
-  }, [filter]);
-
-  const counts: Record<FilterId, number> = useMemo(() => ({
-    all: AGENTS.length,
-    main: AGENTS.filter((a) => a.type === "main").length,
-    support: AGENTS.filter((a) => a.type === "support").length,
-  }), []);
-
+export function AgentGrid() {
+  const [openAgent, setOpenAgent] = useState<Agent | null>(null);
   return (
-    <section className="dl-agents" id="dl-agents">
-      <SectionLabel n={3} title={`THE CREW // ${AGENTS.length} AGENTS`} />
-
-      <div className="dl-agents-head">
-        <h2 className="dl-h2">
-          Every agent owns a domain.<br />
-          <span className="dl-h2-dim">They DM each other like colleagues.</span>
-        </h2>
-        <div className="dl-filter-bar">
-          {AGENT_FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              className={`dl-filter ${filter === f.id ? "is-active" : ""}`}
-              aria-pressed={filter === f.id}
-              onClick={() => setFilter(f.id)}
-            >
-              {f.label}
-              <span className="dl-filter-count">{counts[f.id]}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="dl-grid dl-style-bench">
-        {list.map((a, i) => (
-          <AgentCard key={a.id} a={a} i={i} onOpen={onOpen} />
+    <div id="dl-agents">
+      <div className="crew-main">
+        {MAIN_AGENTS.map((agent) => (
+          <AgentButton key={agent.id} agent={agent} size={56} onOpen={setOpenAgent} withDescription />
         ))}
       </div>
-    </section>
+      <h3 className="crew-title">{SUPPORT_AGENTS.length} support agents on the Mac Studio</h3>
+      <div className="crew-support">
+        {SUPPORT_AGENTS.map((agent) => (
+          <AgentButton key={agent.id} agent={agent} size={36} onOpen={setOpenAgent} />
+        ))}
+      </div>
+      {openAgent ? <Drawer agent={openAgent} onClose={() => setOpenAgent(null)} /> : null}
+    </div>
   );
 }
 
-function AgentCard({ a, i, onOpen }: { a: Agent; i: number; onOpen: (a: Agent) => void }) {
-  const idx = String(i + 1).padStart(2, "0");
-  const isMain = a.type === "main";
+function AgentButton({ agent, size, onOpen, withDescription = false }: {
+  agent: Agent;
+  size: number;
+  onOpen: (agent: Agent) => void;
+  withDescription?: boolean;
+}) {
   return (
     <button
       type="button"
-      className="dl-card dl-card-bench"
-      style={cssVar({ "--card-accent": a.color })}
+      className="crew-card"
+      style={cssVar({ "--card-accent": agent.color })}
       aria-haspopup="dialog"
-      onClick={() => onOpen(a)}
+      onClick={() => onOpen(agent)}
     >
-      <div className="dl-card-bench-stripe" style={{ background: a.color }} />
-      <div className="dl-card-bench-top">
-        <Monogram agent={a} size={44} />
-        <div className="dl-card-bench-meta">
-          <span className="dl-card-idx">AGT · {idx}</span>
-        </div>
-      </div>
-      <div className="dl-card-bench-body">
-        <div className="dl-card-name">{a.name}</div>
-        <div className="dl-card-role">{a.role}</div>
-      </div>
-      <div className="dl-card-bench-foot">
-        {a.project ? <span>↗ {a.project}</span> : <span className="dl-card-internal">internal</span>}
-        {isMain && a.droplet && (
-          <span className="dl-card-drop">
-            {a.droplet.includes(".") ? a.droplet.split(".").slice(0, 2).join(".") + "…" : a.droplet}
-          </span>
-        )}
-      </div>
+      <Monogram agent={agent} size={size} />
+      <span className="crew-text">
+        <span className="crew-name">{agent.name}</span>
+        <span className="crew-role">{agent.role}</span>
+        {withDescription ? <span className="crew-desc">{agent.desc}</span> : null}
+      </span>
     </button>
   );
 }

@@ -1,0 +1,74 @@
+/* ============================================================
+   /contact: a note that opens in the visitor's own mail or WhatsApp
+   ============================================================ */
+.contact-page { max-width: none; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 64px; align-items: start; }
+
+.contact-form { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.contact-field { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.contact-label { font-size: 15px; font-weight: 500; color: var(--ink); }
+.contact-label span { font-weight: 400; color: var(--ink-mute); }
+.contact-input-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+
+.contact-input, .contact-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--ink-faint);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px; /* smaller text makes iPhones zoom into the field */
+}
+.contact-textarea { line-height: 1.55; resize: vertical; min-height: 200px; }
+.contact-input:focus, .contact-textarea:focus { outline: 2px solid var(--dl-accent-hot); outline-offset: 1px; border-color: transparent; }
+
+.contact-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact-intent {
+  min-height: 44px; padding: 8px 18px;
+  background: transparent;
+  border: 1px solid var(--dl-accent-line-2);
+  border-radius: 999px;
+  color: var(--ink-dim);
+  font-size: 15px;
+  transition: color .15s, border-color .15s;
+}
+.contact-intent:hover { color: var(--ink); border-color: var(--dl-accent-hot); }
+.contact-intent.is-active { color: #fff; background: var(--dl-accent); border-color: var(--dl-accent); font-weight: 600; }
+
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-send {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 1 1 220px; min-height: 52px; padding: 12px 20px;
+  border: 1px solid transparent; border-radius: 999px;
+  font-weight: 600; font-size: 16px; text-decoration: none;
+  transition: background .18s, color .18s;
+}
+.contact-send-email { background: var(--dl-accent); color: #fff; box-shadow: 0 0 24px var(--dl-accent-glow); }
+.contact-send-email:hover { background: var(--dl-accent-hover); }
+.contact-send-whatsapp { border-color: #22c55e; color: #4ade80; }
+.contact-send-whatsapp:hover { background: rgba(34, 197, 94, 0.14); }
+
+.contact-hint { margin: 0; font-size: 14px; color: var(--gold-hot); }
+.contact-fallback, .contact-disclaimer { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-dim); overflow-wrap: anywhere; }
+.contact-disclaimer { color: var(--ink-mute); }
+.contact-fallback a, .contact-fallback button, .contact-reset {
+  padding: 0; border: 0; background: none; font: inherit;
+  color: var(--ink); text-decoration: underline; text-decoration-color: var(--dl-accent-hot); text-underline-offset: 4px;
+}
+.contact-reset { min-height: 24px; font-size: 14px; text-align: left; }
+.contact-copied { margin: 0; font-size: 14px; color: var(--gold-hot); overflow-wrap: anywhere; }
+.contact-copied:empty { display: none; }
+
+.contact-side { display: flex; flex-direction: column; gap: 32px; font-size: 15px; color: var(--ink-dim); }
+.contact-side section { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.contact-side h2 { margin: 0 0 4px; font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--ink); }
+.contact-side a { padding: 4px 0; color: var(--ink-dim); text-decoration: none; overflow-wrap: anywhere; }
+.contact-side a:hover { color: var(--dl-accent-hot); }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+}
+@media (max-width: 560px) {
+  .contact-input-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}

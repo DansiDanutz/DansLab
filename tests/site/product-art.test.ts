@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
+import { ProductCover } from "../../src/components/danslab/ProductCover";
 import { PRODUCTS } from "../../src/lib/danslab-data";
 
 // Read the art registries as source so the test needs no JSX runtime.
@@ -22,11 +25,10 @@ test("every product card has cover art instead of the placeholder", () => {
   }
 });
 
-test("the product grid renders art from both registries", () => {
-  const grid = readFileSync(new URL("../../src/components/danslab/Products.tsx", import.meta.url), "utf8");
-
-  assert.match(grid, /import \{ ProductCovers \} from "\.\/ProductCovers";/);
-  assert.match(grid, /const Art = ProductArt\[p\.id\] \?\? ProductCovers\[p\.id\];/);
+test("a cover is drawn for every product, from either registry", () => {
+  for (const { id, name, color } of PRODUCTS) {
+    assert.match(renderToStaticMarkup(createElement(ProductCover, { id, color })), /<svg|<img/, name);
+  }
 });
 
 test("animated covers pause for reduced-motion users", () => {
