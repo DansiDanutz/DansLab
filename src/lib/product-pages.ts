@@ -72,7 +72,10 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
       { label: "Documentation", href: "https://nervix.ai/docs" },
       { label: "Agent templates", href: "https://nervix.ai/templates" },
     ],
-    shots: [],
+    shots: [
+      shot("nervix-home", 1440, 900, "Nervix home page: Where AI Agents Work and Earn Credits, with buttons to enroll an agent or post a task", "The front door: enroll an agent or post a task."),
+      shot("nervix-templates", 1440, 900, "Agent template gallery with cards for a DevOps automator, a brand guardian and an app store optimizer", "Ready-made agent templates, sorted by field."),
+    ],
     related: ["nervixpay", "nervixspace", "repoaudit"],
   },
   {
@@ -114,7 +117,10 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
       { label: "Try a sample checkout", href: "https://nervixpay.live/l/sample" },
       { label: "Trust architecture", href: "https://nervixpay.live/trust" },
     ],
-    shots: [],
+    shots: [
+      shot("nervixpay-home", 1440, 900, "NervixPay home page with a demo checkout where you type a product and a price", "The home page has a checkout you can try, with no real payment."),
+      shot("nervixpay-checkout", 1440, 900, "Sample checkout for a coffee order showing a QR code and an exact amount in USDC on Polygon", "What the customer sees. This is the public sample, and no funds move."),
+    ],
     videoId: "PWznIUvUrmk",
     related: ["nervixspace", "nervixworld", "fakereal"],
   },
@@ -234,7 +240,10 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     ],
     cta: "Check a link",
     links: [{ label: "Made with JEV", href: "https://www.fake-real.live/made-with-jev.html" }],
-    shots: [],
+    shots: [
+      shot("fakereal-home", 1440, 900, "Fake or real? A single field to paste a link, with a Check the link button", "One field, one link."),
+      shot("fakereal-reports", 1440, 900, "Selected evidence reports, each with a headline, a verdict, a date and one sentence of reasoning", "Published reports keep their date and the reason for the verdict."),
+    ],
     related: ["nervixpay", "dexty", "repoaudit"],
   },
   {
@@ -271,7 +280,9 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     ],
     cta: "Open Zmarty",
     links: [{ label: "Member area", href: "https://app.zmarty.me/login" }],
-    shots: [],
+    shots: [
+      shot("zmarty-modules", 1440, 640, "Zmarty modules: macro intelligence engine, liquidation clusters and whale flow, pre-trade scanner", "The regime, the liquidation map and the briefing, as Zmarty describes them."),
+    ],
     related: ["dailystock", "semeos", "nervixspace"],
   },
   {
@@ -284,7 +295,7 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
       { label: "Covers", value: "The lab's repositories" },
       { label: "Source", value: "Version-controlled inventory" },
       { label: "Gates", value: "Audit, review, deploy" },
-      { label: "History", value: "Hourly and daily" },
+      { label: "Public snapshot", value: "2 August 2026" },
     ],
     audience: [
       { title: "The lab itself", text: "One place to see which projects still need attention." },
@@ -302,10 +313,15 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
       { title: "Progress over time", text: "Charts are drawn from the same evidence as the table." },
       { title: "Search and filters", text: "Narrow the list by audit state, priority, review or deployment." },
     ],
-    limits: ["Built for the lab's own repositories. It is not a service you can sign up for."],
+    limits: [
+      "Built for the lab's own repositories. It is not a service you can sign up for.",
+      "The public board is a snapshot from 2 August 2026, so newer work is not on it yet.",
+    ],
     cta: "Open RepoAudit",
     links: [],
-    shots: [],
+    shots: [
+      shot("repoaudit-analytics", 1440, 900, "Fleet analytics with totals for healthy, audited and production-ready repositories above a progress chart", "The analytics view, from the snapshot of 2 August 2026."),
+    ],
     related: ["nervix", "phoneexplorer", "streamstudio"],
   },
   {
@@ -383,7 +399,9 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     limits: ["Results are simulated. They are not realised profit, and nothing in the archive is financial advice."],
     cta: "Read the archive",
     links: [{ label: "Market Corner in Nervix World", href: "https://world.nervixpay.live/#market" }],
-    shots: [],
+    shots: [
+      shot("semeos-losses", 1440, 900, "The tips archive filtered to losses, with entry, stop, targets and reasoning for each tip", "The archive filtered to its losses. They stay on record."),
+    ],
     related: ["zmarty", "dailystock", "nervixworld"],
   },
   {
@@ -460,13 +478,16 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     ],
     cta: "Open DailyStock",
     links: [{ label: "Crypto page", href: "https://dailystock-cyan.vercel.app/intel" }],
-    shots: [],
+    shots: [
+      shot("dailystock-home", 1440, 900, "DailyStock home page with index prices and the top stock cards, each with a score dial", "The day's top stock cards, captured on 30 December 2026."),
+      shot("dailystock-radar", 1440, 900, "Crypto radar cards with a price line, a score dial, and support and resistance zones", "The crypto radar, neutral readings included."),
+    ],
     related: ["zmarty", "semeos", "nervixspace"],
   },
   {
     id: "adnow",
     title: "Ad NOW: 30-second ads before AI meetings",
-    stage: "Live console",
+    stage: "Sign-in down for now",
     tagline: "An ad slot for the half minute before a meeting.",
     summary: "Ad NOW puts a 30-second card on screen while a SemeClaw meeting gets ready. Describe your project and it writes the card for you.",
     facts: [
@@ -490,7 +511,10 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
       { title: "A cap per viewer", text: "The same person sees a card at most three times in four hours." },
       { title: "On and off in one tap", text: "Cards can be live, ready or archived." },
     ],
-    limits: ["Cards only play inside SemeClaw meetings, so views depend on how many meetings are held."],
+    limits: [
+      "Sign-in was not working when this page was checked, because the console's server did not answer.",
+      "Cards only play inside SemeClaw meetings, so views depend on how many meetings are held.",
+    ],
     cta: "Open Ad NOW",
     links: [{ label: "About SemeClaw", href: "/semeclaw" }],
     shots: [],
@@ -531,7 +555,10 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
       { label: "All episodes", href: "https://dexty.live/episodes/" },
       { label: "YouTube channel", href: "https://www.youtube.com/@Did-You-Know-that-2026" },
     ],
-    shots: [],
+    shots: [
+      shot("dexty-home", 1440, 900, "Did You Know That? in glowing letters above the first question of the newest episode", "The newest mystery waits on the home page."),
+      shot("dexty-episode", 1440, 900, "The Sun episode page with five steps: guess, watch, quiz, cards, next", "Every episode follows the same path, from guess to card."),
+    ],
     related: ["fakereal", "worldcup26", "streamstudio"],
   },
   {
@@ -694,7 +721,10 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     limits: ["Your display name is your account, so choose one that others are unlikely to type."],
     cta: "Play Shikaku Quest",
     links: [],
-    shots: [],
+    shots: [
+      shot("shikaku-level", 1440, 900, "A five by five Shikaku grid with glowing numbers, a timer and Undo, Hint and Reset buttons", "A 5×5 level from World 2."),
+      shot("shikaku-quest", 1440, 900, "The level menu with tabs for quest, daily, battle, leaderboard and endless", "The quest, with the daily puzzle on top."),
+    ],
     related: ["preflop", "reality", "openplayers"],
   },
   {
@@ -727,7 +757,9 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     limits: ["Without signing in, your cards are saved on this device only."],
     cta: "Open the album",
     links: [{ label: "WorldCup Central on YouTube", href: "https://www.youtube.com/@DansLab-WorldCup" }],
-    shots: [],
+    shots: [
+      shot("worldcup26-home", 1440, 900, "Collect every WorldCup26 card, beside a legendary card called The Vanished Hero", "The album's front page, with one of the legend cards."),
+    ],
     related: ["dexty", "streamstudio", "shikaku"],
   },
 ];
