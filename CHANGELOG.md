@@ -26,6 +26,7 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   showed the homepage's title, and two titles read "DansLab | DansLab"
 - `favicon.ico`, Apple touch icon and web manifest (both URLs returned 404)
 - "Skip to content" link for keyboard users
+- Drawn product covers stop moving off screen and when the visitor asks for less motion
 - Browser tests (`npm run test:e2e`, also in CI): every page loads without console errors, fits a
   phone and passes the axe accessibility checks, plus the main flows, among them the signed-in
   `/tasks` page against a stand-in for its database
