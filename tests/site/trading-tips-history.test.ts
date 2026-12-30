@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -12,6 +12,7 @@ import {
   filterTradingTips,
   formatOutcomeBadge,
   formatTipPrice,
+  isHistoryStale,
   mergeRefreshedHistory,
   parseTradingHistoryPayload,
   type SetupOutcomeStatus,
@@ -125,4 +126,27 @@ test("filterBriefsWithMatchingSetups narrows nested brief setups and mergeRefres
   assert.equal(merged.payload.briefs.length, 1);
   assert.equal(merged.error, "GitHub API HTTP 503");
   assert.equal(merged.fetchedAt, "2026-11-30T19:05:00.000Z");
+});
+
+test("a feed that nobody can read is shown as unavailable, never as an empty archive with zero tips", async () => {
+  const log = mock.method(console, "error", () => {});
+  const down = await fetchTradingTipsHistory(async () => { throw new TypeError("fetch failed"); });
+  assert.equal(log.mock.callCount(), 1, "the reason is logged on the server");
+  log.mock.restore();
+  const html = renderToStaticMarkup(createElement(TradingTipsHistoryView, { initial: down }));
+  assert.match(html, /The archive cannot be read right now/);
+  assert.doesNotMatch(html, /Total Tips Logged|Waiting for the first|fetch failed/);
+});
+
+test("an archive that is really empty still waits for its first brief", () => {
+  const initial = { payload: emptyTradingHistoryPayload(), feedSource: "empty-fallback" as const, fetchedAt: "2026-11-30T19:00:00.000Z", error: null };
+  assert.match(renderToStaticMarkup(createElement(TradingTipsHistoryView, { initial })), /Waiting for the first/);
+});
+
+test("the page says so when two briefs in a row did not come", () => {
+  const loadedAt = (fetchedAt: string) => ({ payload: samplePayload, feedSource: "github-api" as const, fetchedAt, error: null });
+  assert.equal(isHistoryStale(loadedAt("2026-12-01T18:00:00.000Z")), false);
+  const late = loadedAt("2026-12-01T20:00:00.000Z");
+  assert.equal(isHistoryStale(late), true);
+  assert.match(renderToStaticMarkup(createElement(TradingTipsHistoryView, { initial: late })), /may be out of date/);
 });
