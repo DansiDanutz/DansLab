@@ -22,6 +22,7 @@ npm test          # node:test suite in tests/site, run through tsx
 npm run test:e2e  # Playwright in the installed Chrome; run `npm run build` first
 npx tsc --noEmit -p .   # type check
 npm run freshness # live check of danslab.vercel.app (network; exits 1 if anything is stale)
+npm run live-check # is the live site, a feed or a product down? (network; the hourly workflow runs it)
 ```
 
 CI (`.github/workflows/ci.yml`) runs three required checks on every PR to `main`:
@@ -58,6 +59,7 @@ Run lint, build and test before pushing.
 | `tests/site/` | Unit and integration tests (`*.test.ts`, `node:test` + `node:assert/strict`) |
 | `tests/e2e/` | Browser tests (`*.spec.ts`, Playwright): every page in `SITE_PAGES` loads without console errors, fits the screen and passes axe, plus the main flows. `outage.spec.ts` runs against a second server that can reach no feed |
 | `scripts/site-freshness.ts` | The weekly freshness check behind `npm run freshness` |
+| `scripts/live-check/` | The hourly outage check (`.github/workflows/live-check.yml`). It keeps one public issue, so its texts never quote a server's answer |
 | `scripts/task.mjs` | CLI that writes to `/tasks`; runs on Dan's Mac with the Supabase CLI sign-in |
 | `supabase/tasks/` | Schema and row-level-security policies for `/tasks` |
 | `packages/openclaw-logger/` | Separate fleet logger package, kept on purpose; not part of the site build |
