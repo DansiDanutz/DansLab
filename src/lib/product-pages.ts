@@ -126,9 +126,9 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
   },
   {
     id: "nervixworld",
-    title: "Nervix World: a 3D city with real shops",
+    title: "Nervix World: a 3D city with shops to walk into",
     stage: "Playable demo",
-    tagline: "A city you walk through, with real shops in it.",
+    tagline: "A city you walk through, with shops you can step into.",
     summary: "Nervix World is a 3D city in the browser. Walk the square, step into a merchant's house, talk to its AI host and browse what it sells.",
     facts: [
       { label: "Price", value: "Free to explore" },
@@ -137,8 +137,8 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
       { label: "Heroes", value: "4 to choose from" },
     ],
     audience: [
-      { title: "Explorers", text: "Sign in with a one-time email code, pick a hero and play the Lost Seals quest for free." },
-      { title: "Merchants", text: "With a monthly membership and a verified business, claim a plot and build a house to sell from." },
+      { title: "Explorers", text: "Sign in with your email and the one-time code shown on screen, pick a hero and play the Lost Seals quest for free." },
+      { title: "Merchants", text: "Built for businesses that want a house to sell from: a monthly membership, a verified business and a plot. Not open in the demo yet." },
       { title: "Developers", text: "The game, its server and the editable Blender files are all in the public repository." },
     ],
     steps: [
@@ -154,6 +154,8 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     ],
     limits: [
       "The public demo runs with payments and paid providers switched off, according to its repository.",
+      "Merchants cannot join, claim a plot or open a shop in the demo.",
+      "In the demo, hosts answer from the merchant's own notes and catalogue, without an outside AI model.",
       "One district is open. A second one is on the list.",
     ],
     cta: "Enter Nervix World",
@@ -579,7 +581,7 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     steps: [
       { title: "Start with your city", text: "Your citizen lives on the clock of the place they call home." },
       { title: "Look after yourself", text: "Water, food, energy, hygiene and fun all run down. Neglect them and you fall ill." },
-      { title: "Work", text: "Shifts pay game money and experience, and better jobs need study." },
+      { title: "Work", text: "Shifts pay game money and experience. Better jobs unlock as you level up, and study gets you there faster." },
       { title: "Build", text: "Buy a food cart or an airline and place it anywhere on the map." },
     ],
     features: [
