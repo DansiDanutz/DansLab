@@ -70,7 +70,7 @@ export default async function ProductDetailPage({ params }: Props) {
           <h1><span className="pp-name">{product.name}</span> {page.tagline}</h1>
           <p className="pp-lede">{page.summary}</p>
           <div className="pp-actions">
-            <OutLink className="dl-btn-primary" link={{ label: page.cta, href: product.href }} />
+            {page.cta && <OutLink className="dl-btn-primary" link={{ label: page.cta, href: product.href }} />}
             <span className="pp-stage">{page.stage}</span>
             <LiveState status={status} />
           </div>
