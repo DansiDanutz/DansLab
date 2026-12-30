@@ -346,7 +346,7 @@ function NervixWorldArt({ color = "#38bdf8" }: CoverProps) {
     { x: 28, h: 22 }, { x: 50, h: 30 }, { x: 72, h: 18 }, { x: 94, h: 26 }, { x: 116, h: 20 },
   ];
   return (
-    <Cover color={color} label="⌂ 3D TOWN · REAL SHOPS">
+    <Cover color={color} label="⌂ 3D TOWN TO WALK">
       <path d="M0 74 L160 74 L160 100 L0 100 Z" fill="#071018" />
       {Array.from({ length: 9 }, (_, i) => (
         <line key={i} x1={i * 20} y1="74" x2={80 + (i - 4) * 40} y2="100" stroke={color} strokeOpacity=".2" strokeWidth=".4" />
@@ -361,7 +361,7 @@ function NervixWorldArt({ color = "#38bdf8" }: CoverProps) {
         </g>
       ))}
       <Pulse cx={58} cy={30} r={3} color={color} />
-      <text x="80" y="14" textAnchor="middle" fill="#f5e6c8" fontFamily={MONO} fontSize="5">OPEN · PAID WITH NERVIXPAY</text>
+      <text x="80" y="14" textAnchor="middle" fill="#f5e6c8" fontFamily={MONO} fontSize="5">STEP INTO THE SHOPS</text>
     </Cover>
   );
 }
