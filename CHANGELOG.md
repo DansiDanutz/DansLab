@@ -32,6 +32,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `/tasks` page against a stand-in for its database
 - Browser tests for every link and file inside the site, the poker guide, the `/audit` login, the
   trading viewer, and a server that no feed answers. CI also checks the types of the tests
+- An hourly check of the live pages, feeds, products and sign-ins. What stays down after three tries goes
+  into one GitHub issue, which closes itself when everything answers again
 
 ### Removed
 - The homepage terminal, stat boxes, agent filter and weekly bar chart, replaced by the chart above,

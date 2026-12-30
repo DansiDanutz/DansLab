@@ -1,0 +1,48 @@
+name: Live check
+
+# Every hour: do the public pages, the feeds and the products answer? What fails at every try goes
+# into one issue, assigned to the owner. See scripts/live-check/main.ts.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  # A change to the check itself: show what it finds, without touching the issue.
+  pull_request:
+    paths: ["scripts/live-check/**", ".github/workflows/live-check.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-check-${{ github.ref }}
+
+jobs:
+  live:
+    name: Site, feeds and products
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Check, and keep the issue up to date
+        if: github.event_name != 'pull_request'
+        run: npm run live-check -- --issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Check, without the issue
+        if: github.event_name == 'pull_request'
+        run: npm run live-check || echo "::notice::The check found problems on the live site. They do not come from this pull request."
