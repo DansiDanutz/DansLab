@@ -3,6 +3,7 @@
 import { AGENTS, PRODUCTS } from "./danslab-data";
 import { filmPath } from "./films";
 import { productHref, productWithPage } from "./product-pages";
+import { liveHref } from "./public-paths";
 import { PAGE_CARDS } from "./share-cards";
 import { FEED_PATH, SITE_NAME, SITE_URL } from "./site";
 import { PUBLIC_PAGES } from "./site-nav";
@@ -16,9 +17,12 @@ export function llmsText(): string {
     const card = PAGE_CARDS[href];
     return entry(label, href, card && `${card.title} ${card.accentTitle} ${card.line}`);
   });
-  const products = PRODUCTS.map(({ id, name, href, desc }) => {
+  const products = PRODUCTS.map((product) => {
+    const { id, name, href, desc } = product;
     const page = productWithPage(id)?.page;
-    return page ? entry(name, productHref(id), `${page.summary} Live at ${absolute(href)}`) : entry(name, href, `${desc}.`);
+    if (!page) return entry(name, href, `${desc}.`);
+    const live = liveHref(product);
+    return entry(name, productHref(id), live ? `${page.summary} Live at ${absolute(live)}` : page.summary);
   });
   const films = VIDEOS.map((video) => entry(video.title, filmPath(video.id), video.summary));
   return [

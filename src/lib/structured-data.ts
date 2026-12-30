@@ -3,6 +3,7 @@
 import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL, type Product } from "./danslab-data";
 import { filmPath } from "./films";
 import type { ProductShot } from "./product-pages";
+import { liveHref } from "./public-paths";
 import { shareImage } from "./share-cards";
 import { SITE_NAME, SITE_TITLE, SITE_URL } from "./site";
 import { embedUrl, thumbnailUrl } from "./spotlight";
@@ -79,7 +80,7 @@ export function productJsonLd(product: Product, path: string, description: strin
         "@id": `${absolute(path)}#product`,
         name: product.name,
         description,
-        url: absolute(product.href),
+        url: absolute(liveHref(product) ?? path),
         mainEntityOfPage: absolute(path),
         image: absolute(shareImage(path).url),
         creator: { "@id": ORGANIZATION_ID },
