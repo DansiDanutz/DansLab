@@ -3,76 +3,96 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { SITE_PAGES } from "@/lib/site-nav";
+import { MAIN_MENU, MORE_MENU, type SitePage } from "@/lib/site-nav";
 
+// "menu" is the whole panel on narrow screens, "more" the short list on wide ones.
+type Panel = "menu" | "more";
 
 export function Nav() {
   const pathname = usePathname();
-  // Phones hide the inline links; the toggle opens them as a dropdown panel.
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<Panel | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const close = () => setOpen(null);
 
   // Close the menu on the next page. Adjusting state while rendering, rather
   // than in an effect, avoids a second render with the menu still open.
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);
-    setOpen(false);
+    setOpen(null);
   }
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setOpen(false);
-      toggleRef.current?.focus();
+      setOpen(null);
+      (open === "menu" ? toggleRef : moreRef).current?.focus();
+    };
+    const onPress = (e: PointerEvent) => {
+      if (e.target instanceof Node && !navRef.current?.contains(e.target)) setOpen(null);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPress);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPress);
+    };
   }, [open]);
 
+  const isActive = (page: SitePage) => pathname === page.href || pathname?.startsWith(`${page.href}/`);
+  const pageLink = (page: SitePage) => (
+    <Link
+      key={page.href}
+      href={page.href}
+      className={`dl-nav-link ${isActive(page) ? "is-active" : ""}`}
+      aria-current={isActive(page) ? "page" : undefined}
+      onClick={close}
+    >
+      {page.label}
+    </Link>
+  );
+
   return (
-    <nav className="dl-nav" aria-label="Main">
+    <nav ref={navRef} className="dl-nav" aria-label="Main">
       <div className="dl-nav-inner">
-        <Link href="/" className="dl-logo">
-          <span className="dl-logo-mark">D</span>
-          Dans<span style={{ color: "var(--dl-accent-hot)" }}>Lab</span>
-          <span className="dl-logo-sub">{"// v2026.12"}</span>
+        <Link href="/" className="dl-logo" onClick={close}>
+          <span className="dl-logo-mark" aria-hidden="true">D</span>
+          <span>Dans<span className="dl-logo-lab">Lab</span></span>
         </Link>
-        <div id="dl-nav-links" className={`dl-nav-links ${open ? "is-open" : ""}`}>
-          {SITE_PAGES.map((l) => {
-            const active = pathname === l.href || (l.href !== "/" && pathname?.startsWith(l.href));
-            return (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`dl-nav-link ${active ? "is-active" : ""}`}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </Link>
-            );
-          })}
+        <div id="dl-nav-links" className={`dl-nav-links ${open === "menu" ? "is-open" : ""}`}>
+          {MAIN_MENU.map(pageLink)}
+          <div className="dl-nav-more">
+            <button
+              ref={moreRef}
+              type="button"
+              className={`dl-nav-link dl-nav-more-toggle ${MORE_MENU.some(isActive) ? "is-active" : ""}`}
+              aria-expanded={open === "more"}
+              aria-controls="dl-nav-more"
+              onClick={() => setOpen((panel) => (panel === "more" ? null : "more"))}
+            >
+              More
+            </button>
+            <div id="dl-nav-more" className={`dl-nav-more-list ${open === "more" ? "is-open" : ""}`}>
+              {MORE_MENU.map(pageLink)}
+            </div>
+          </div>
         </div>
         <div className="dl-nav-actions">
-          <Link
-            className="dl-nav-cta"
-            href="/#dl-products"
-            onClick={() => setOpen(false)}
-          >
-            <span style={{ width: 6, height: 6, borderRadius: 999, background: "#fff", boxShadow: "0 0 8px #fff" }} />
-            View Projects
+          <Link className="dl-nav-cta" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={close}>
+            Talk to Dan
           </Link>
           <button
             ref={toggleRef}
             type="button"
             className="dl-nav-toggle"
-            aria-expanded={open}
+            aria-expanded={open === "menu"}
             aria-controls="dl-nav-links"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            aria-label={open === "menu" ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((panel) => (panel === "menu" ? null : "menu"))}
           >
-            <span className={`dl-nav-burger ${open ? "is-open" : ""}`} aria-hidden />
+            <span className={`dl-nav-burger ${open === "menu" ? "is-open" : ""}`} aria-hidden />
           </button>
         </div>
       </div>

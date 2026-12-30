@@ -1,92 +1,7 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
+import type { CSSProperties } from "react";
 import type { Agent } from "@/lib/danslab-data";
-import type { ActivityItem } from "@/lib/hero-feed";
 import { AVATAR_PATHS } from "@/lib/danslab-data";
-
-// ────────────────────────────────────────────
-// Hooks
-// ────────────────────────────────────────────
-export function useTicker(intervalMs = 1000) {
-  const [t, setT] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setT((x) => x + 1), intervalMs);
-    return () => clearInterval(id);
-  }, [intervalMs]);
-  return t;
-}
-
-const SECOND_MS = 1000;
-
-function subscribeToSeconds(onTick: () => void): () => void {
-  const id = setInterval(onTick, SECOND_MS);
-  return () => clearInterval(id);
-}
-
-/** The current UTC time as HH:MM:SS, or null while rendering on the server. */
-export function useUtcClock(): string | null {
-  return useSyncExternalStore(
-    subscribeToSeconds,
-    () => new Date().toISOString().slice(11, 19),
-    () => null,
-  );
-}
-
-/**
- * Counts up to the target when the element scrolls into view. It shows the target itself on the
- * server and when it is already on screen at load, so a visible number never drops to 0.
- */
-export function useCountUp<T extends Element>(target: number, durationMs = 1400): readonly [number, RefObject<T>] {
-  const ref = useRef<T>(null);
-  const [value, setValue] = useState(target);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    let wasOffScreen = false;
-    const run = (startedAt: number) => {
-      const step = (now: number) => {
-        const progress = Math.min(1, Math.max(0, now - startedAt) / durationMs);
-        setValue(target * (1 - (1 - progress) ** 3));
-        if (progress < 1) frame = requestAnimationFrame(step);
-      };
-      step(startedAt);
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) {
-        wasOffScreen = true;
-        return;
-      }
-      observer.disconnect();
-      if (wasOffScreen) run(performance.now());
-    });
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [target, durationMs]);
-  return [value, ref];
-}
-
-// ────────────────────────────────────────────
-// Live status badge pill (hero)
-// ────────────────────────────────────────────
-export function LivePill({ messages }: { messages: readonly string[] }) {
-  const t = useTicker(2200);
-  const msg = messages[t % messages.length];
-  return (
-    <div className="dl-live-pill">
-      <span className="dl-live-dot" aria-hidden />
-      <span className="dl-live-label">LIVE</span>
-      <span className="dl-live-sep">/</span>
-      <span className="dl-live-msg" key={msg}>{msg}</span>
-    </div>
-  );
-}
 
 // ────────────────────────────────────────────
 // Section label ("§ 01 · HERO")
@@ -134,22 +49,6 @@ export function Monogram({ agent, size = 40 }: { agent: Agent; size?: number }) 
       }}
     >
       {agent.initials}
-    </div>
-  );
-}
-
-// ────────────────────────────────────────────
-// Ticker line (small monospace row)
-// ────────────────────────────────────────────
-export function TickerRow({ item, agents }: { item: ActivityItem; agents: Agent[] }) {
-  const a = agents.find((x) => x.id === item.agent) ?? { name: item.agent, color: "#999" };
-  return (
-    <div className="dl-ticker-row">
-      <span className="dl-ticker-time">{item.age}</span>
-      <span className="dl-ticker-icon" style={{ color: a.color }}>{item.icon}</span>
-      <span className="dl-ticker-agent" style={{ color: a.color }}>{a.name}</span>
-      <span className="dl-ticker-verb">{item.verb}</span>
-      <span className="dl-ticker-target">{item.target}</span>
     </div>
   );
 }

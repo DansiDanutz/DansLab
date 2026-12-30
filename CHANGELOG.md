@@ -13,6 +13,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Structured data for the lab, its founder, the site and every film
 - `/llms.txt`, a plain-text summary for AI assistants, and `/feed.xml`, an RSS feed with one entry
   per day of merged pull requests and one per film. All of it is built from the same data as the pages
+- Homepage chart of the week's merged pull requests on the clock in Cluj, with the night marked
+- `/contact` topics can be linked (`/contact?topic=press`), and the message can be opened in Gmail or
+  copied when no email app opens
 - `/products` and a page for each product (`/products/<id>`): what it is, who it is for, how it
   works, screenshots, limits, links and the result of the last status check. The two YouTube
   channels have no page; their cards lead straight to the videos
@@ -28,6 +31,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `/tasks` page against a stand-in for its database
 
 ### Removed
+- The homepage terminal, stat boxes, agent filter and weekly bar chart, replaced by the chart above,
+  a short proof strip and a crew section. The full ship log stays on `/shipped`
+- The email and WhatsApp fields on `/contact`: the visitor's own app already sends the reply address
 - The hand-written `ACTIVITY` list and `LIVE_MSGS` on the homepage (see Changed)
 - The hand-written "online", "busy" and "thinking" states of the agents on the homepage and
   `/ecosystem`. Nothing measured them. An agent's drawer now says "main agent" or "support agent"
@@ -44,9 +50,12 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 - Page titles and descriptions say what the page is about in words people search for, and fit in a
   search result. JSON under `/api/` is marked `noindex`
-- The homepage terminal and "LIVE" pill now show real merges and releases from GitHub, with a real
-  UTC clock and the real agent count
-- The menu collapses to the button below 1360px; with 13 links it used to wrap and stick out
+- The homepage opens with who Dan is, what the lab does and a way to get in touch. Six products have
+  cover art with their live check, the other fourteen are a grouped list
+- The menu shows five links, a More list and a "Talk to Dan" button, and collapses below 900px. It
+  used to be 13 links in one row that needed 1360px
+- `/contact` keeps a message the visitor wrote when they change the topic, and its links use the line
+  breaks mail apps expect
 - Muted greys are lighter and footer links taller, so every page passes the axe WCAG 2.2 AA checks
 - No paragraph is smaller than 12px. The footer, the contact note and the poker guide went down to 9px
 - Nothing is cut off on a 320px screen: `/lab` lost the edge of its agent cards there. The poker guide's
@@ -67,10 +76,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   same invented "last 30m" activity and two buttons that did nothing. The panel is now a real dialog:
   it has a name, keeps the keyboard focus inside and gives it back
 - The comment toolbar works on Vercel previews; production still blocks it
-- Every page downloads about 110 KB less: the background animation used a full-size portrait for a
-  120px circle. Phones also get a smaller poster for the newest episode
+- Every page downloads about 140 KB less: the background animation no longer loads a portrait. Phones
+  also get a smaller poster for the newest episode
 - Browsers keep the font files instead of asking for them again on every visit
-- The rotating homepage log stands still for visitors who ask for reduced motion
 - `/videos` shows a poster per episode and loads the YouTube player only when a visitor presses play
 - `/history` opens with the newest 12 tips and a "Show more" button; printing still prints them all
 - Titles and descriptions of dynamic pages are in `<head>` instead of being streamed into `<body>`

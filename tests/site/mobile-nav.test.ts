@@ -1,37 +1,28 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
-// tsconfig keeps JSX as-is, so the nav is checked as source rather than rendered.
-const nav = readFileSync(new URL("../../src/components/danslab/Nav.tsx", import.meta.url), "utf8");
-const css = readFileSync(new URL("../../src/app/globals.css", import.meta.url), "utf8");
+import { Nav } from "../../src/components/danslab/Nav";
+import { MAIN_MENU, MORE_MENU, SITE_PAGES } from "../../src/lib/site-nav";
 
-// Below this width the 14 links do not fit on one line, so the button takes over.
-const COMPACT_NAV_QUERY = "@media (max-width: 1360px)";
-const compactNavBlock = css.slice(css.indexOf(COMPACT_NAV_QUERY), css.indexOf("@media (max-width: 1100px)"));
+// How the panels open and close is checked in a browser: tests/e2e/home.spec.ts.
+const html = renderToStaticMarkup(createElement(Nav));
 
-test("screens too narrow for the full menu get a button that exposes every page link", () => {
-  assert.ok(css.includes(COMPACT_NAV_QUERY), "the compact menu breakpoint moved");
-  assert.match(nav, /className="dl-nav-toggle"/, "no menu button in the nav");
-  assert.match(nav, /aria-expanded=\{open\}/, "menu button does not report its state");
-  assert.match(nav, /aria-controls="dl-nav-links"/, "menu button is not tied to the links");
-  assert.match(nav, /id="dl-nav-links"/);
-  assert.match(compactNavBlock, /\.dl-nav-toggle\s*\{[^}]*display:\s*inline-flex/, "menu button stays hidden on narrow screens");
-  assert.match(compactNavBlock, /\.dl-nav-links\.is-open\s*\{[^}]*display:\s*flex/, "open menu never shows the links");
+test("the header links every page once, with Home as the logo and Contact as the button", () => {
+  const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href]) => href);
+  for (const { href } of SITE_PAGES) assert.equal(links.filter((link) => link === href).length, 1, href);
+  assert.match(html, /class="dl-nav-cta"[^>]*href="\/contact"[^>]*>Talk to Dan</);
 });
 
-test("the phone menu closes after navigating or pressing Escape", () => {
-  assert.match(nav, /if \(menuPath !== pathname\) \{\s*setMenuPath\(pathname\);\s*setOpen\(false\);/, "menu stays open on the next page");
-  assert.match(nav, /e\.key !== "Escape"/, "Escape does not close the menu");
-  assert.match(nav, /toggleRef\.current\?\.focus\(\)/, "Escape drops keyboard focus instead of returning it to the button");
+test("the header itself stays short", () => {
+  assert.ok(MAIN_MENU.length >= 3 && MAIN_MENU.length <= 6, `${MAIN_MENU.length} pages do not fit on one line`);
+  assert.equal(MAIN_MENU.length + MORE_MENU.length, SITE_PAGES.length - 2);
 });
 
-test("View Projects closes the menu even though only the hash changes", () => {
-  const cta = nav.slice(nav.indexOf('href="/#dl-products"'), nav.indexOf("View Projects"));
-  assert.match(cta, /onClick=\{\(\) => setOpen\(false\)\}/, "menu stays open over the projects section");
-});
-
-test("the menu renders the shared page list", () => {
-  assert.match(nav, /from "@\/lib\/site-nav"/);
-  assert.match(nav, /SITE_PAGES\.map\(/);
+test("both menu buttons name the panel they control and start closed", () => {
+  for (const id of ["dl-nav-links", "dl-nav-more"]) {
+    assert.match(html, new RegExp(`<button[^>]*aria-expanded="false"[^>]*aria-controls="${id}"`), id);
+    assert.match(html, new RegExp(`id="${id}"`), id);
+  }
 });

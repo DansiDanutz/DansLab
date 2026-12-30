@@ -55,7 +55,7 @@ test("no agent is shown doing paper trading, which the lab retired in October 20
 
 test("no agent is shown as online, busy or thinking, because nothing on the site measures that", () => {
   const claim = />(online|busy|trading|thinking|idle|off)</i;
-  const grid = renderToStaticMarkup(createElement(AgentGrid, { onOpen: () => {} }));
+  const grid = renderToStaticMarkup(createElement(AgentGrid));
   assert.doesNotMatch(grid, /dl-pulse/, "a pulsing dot reads as live");
   for (const a of AGENTS) assert.doesNotMatch(render(a), claim, a.name);
   for (const { id, name } of ALL_AGENTS) {

@@ -1,5 +1,5 @@
 /* ============================================================
-   Ship log — /shipped page and the home page "SHIPPED" section
+   Ship log: the /shipped page
    ============================================================ */
 
 .ship-sr {
@@ -132,34 +132,11 @@
   background: var(--dl-accent-softer);
 }
 .ship-unavailable p { margin: 0 0 10px; color: var(--ink-dim); font-size: 14px; line-height: 1.5; }
-.ship-unavailable a, .ship-more {
+.ship-unavailable a {
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
   color: var(--dl-accent-hot); text-decoration: none;
 }
-.ship-unavailable a:hover, .ship-more:hover,
-.ship-unavailable a:focus-visible, .ship-more:focus-visible { text-decoration: underline; }
-
-/* ─── Home section ────────────────────────────────────────── */
-.ship-pulse { padding: 72px 0; border-top: 1px solid var(--dl-accent-line); }
-.ship-pulse-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; }
-.ship-pulse-stats, .ship-pulse-latest {
-  padding: 24px;
-  background: var(--bg-2);
-  border: 1px solid var(--dl-accent-line);
-  border-radius: var(--r);
-  min-width: 0;
-}
-.ship-pulse-foot {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-  margin-top: 20px;
-}
-.ship-pulse-foot .ship-note { margin: 0; }
-.ship-more {
-  padding: 8px 14px;
-  border: 1px solid var(--dl-accent-line-2);
-  border-radius: 999px;
-}
-.ship-more:hover, .ship-more:focus-visible { border-color: var(--dl-accent-hot); text-decoration: none; }
+.ship-unavailable a:hover, .ship-unavailable a:focus-visible { text-decoration: underline; }
 
 /* ─── /shipped page ───────────────────────────────────────── */
 .ship-page { padding: 32px 0 96px; }
@@ -177,15 +154,14 @@
 
 /* ─── Responsive ──────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .ship-pulse-grid, .ship-page-top { grid-template-columns: minmax(0, 1fr); }
+  .ship-page-top { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  .ship-panel, .ship-pulse-stats, .ship-pulse-latest { padding: 18px 16px; }
+  .ship-panel { padding: 18px 16px; }
   .ship-strip { gap: 4px; height: 128px; }
   .ship-strip-label { font-size: 9.5px; letter-spacing: 0.02em; }
   .ship-board-row { grid-template-columns: minmax(0, 1fr) auto; }
   .ship-board-track { grid-column: 1 / -1; grid-row: 2; }
-  .ship-pulse { padding: 56px 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ship-strip-bar { transition: height .4s ease-out; }

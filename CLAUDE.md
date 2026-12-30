@@ -35,14 +35,17 @@ Run lint, build and test before pushing.
 |------|------|
 | `src/app/` | One folder per route (`page.tsx`), plus `layout.tsx`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `api/trading-tips/route.ts` |
 | `src/lib/danslab-data.ts` | Agents, products, stats: most of the homepage content |
-| `src/lib/hero-feed.ts` | Turns the GitHub ship log into the homepage terminal rows and "LIVE" pill |
+| `src/lib/night-shift.ts` | Places the ship log's merges on Cluj time for the homepage chart |
+| `src/lib/home-products.ts` | Which products the homepage features; the rest are listed in the groups of `/products` |
+| `src/lib/contact.ts` | Dan's contact details, the `/contact` topics and the email, Gmail and WhatsApp links |
+| `src/lib/hero-feed.ts` | Turns the GitHub ship log into the build log rows on `/lab` |
 | `src/lib/product-pages.ts` | Content of `/products` and `/products/<id>`, keyed by product id; screenshots are in `public/products/` |
 | `src/lib/lab-data.ts` | Benches, board, recipe and facts shown on `/lab` |
 | `src/lib/site.ts`, `page-metadata.ts` | Site URL and name; `pageMetadata()` builds each page's title, canonical URL and link preview |
 | `src/lib/share-cards.ts`, `share-art.ts`, `share-image.tsx` | The link preview image of every page and product, served from `/og/<name>.png` |
 | `src/lib/films.ts`, `public-paths.ts` | The film pages at `/videos/<YouTube id>`, and every address the sitemap lists |
 | `src/lib/structured-data.ts`, `llms-text.ts`, `ship-feed.ts` | schema.org data, the `/llms.txt` summary and the RSS feed at `/feed.xml` |
-| `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it |
+| `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it. `menu: "main"` puts a page in the header itself, the rest open under More |
 | `src/lib/videos.ts` | Hand-written YouTube episode list (newest first) and Skool links |
 | `src/lib/shiplog.ts`, `status.ts`, `spotlight.ts`, `youtube-*.ts` | Live data for `/shipped`, `/status` and the episode spotlight |
 | `src/lib/roadmap.ts` | Checks and reads the OpenPoker roadmap feed for `/OpenPoker-roadmap` |
