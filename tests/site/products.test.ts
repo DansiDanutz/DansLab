@@ -34,7 +34,7 @@ test("the products index shows every product once", () => {
 
 test("every page answers what it is, who it is for, how it works and where it stops", () => {
   for (const page of PRODUCT_PAGES) {
-    assert.ok(page.stage && page.tagline && page.cta, `${page.id} intro`);
+    assert.ok(page.stage && page.tagline && page.cta !== "", `${page.id} intro`);
     assert.ok(page.summary.length <= MAX_META_DESCRIPTION, `${page.id} summary is ${page.summary.length} characters, too long for a search result`);
     assert.ok(page.title.length <= MAX_TITLE, `${page.id} title is ${page.title.length} characters`);
     assert.equal(page.facts.length, 4, `${page.id} facts fill one row`);

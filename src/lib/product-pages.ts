@@ -23,7 +23,7 @@ export type ProductPage = Readonly<{
   steps: readonly Titled[];
   features: readonly Titled[];
   limits: readonly string[]; // what it does not do, or is not yet
-  cta: string; // the button that opens the product
+  cta: string | null; // the button that opens the product; null when the page should not send visitors there
   links: readonly ProductLink[];
   shots: readonly ProductShot[];
   videoId?: string; // an episode in videos.ts about this product
@@ -288,18 +288,17 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
   {
     id: "repoaudit",
     title: "RepoAudit: the lab's repository audit board",
-    stage: "Live, internal tool",
+    stage: "Internal tool",
     tagline: "What was really checked, repository by repository.",
     summary: "RepoAudit is the lab's audit board. It tracks each repository through review, audit and deployment, and only calls one healthy when the evidence is there.",
     facts: [
       { label: "Covers", value: "The lab's repositories" },
       { label: "Source", value: "Version-controlled inventory" },
       { label: "Gates", value: "Audit, review, deploy" },
-      { label: "Public snapshot", value: "2 August 2026" },
+      { label: "Latest snapshot", value: "2 August 2026" },
     ],
     audience: [
       { title: "The lab itself", text: "One place to see which projects still need attention." },
-      { title: "Anyone judging the lab", text: "A public view of how the work is checked, with the gaps showing." },
       { title: "Teams with many repositories", text: "A working example of keeping “switched on” apart from “verified”." },
     ],
     steps: [
@@ -315,13 +314,11 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     ],
     limits: [
       "Built for the lab's own repositories. It is not a service you can sign up for.",
-      "The public board is a snapshot from 2 August 2026, so newer work is not on it yet.",
+      "The latest snapshot is from 2 August 2026, so newer work is not on it yet.",
     ],
-    cta: "Open RepoAudit",
+    cta: null,
     links: [],
-    shots: [
-      shot("repoaudit-analytics", 1440, 900, "Fleet analytics with totals for healthy, audited and production-ready repositories above a progress chart", "The analytics view, from the snapshot of 2 August 2026."),
-    ],
+    shots: [],
     related: ["nervix", "phoneexplorer", "streamstudio"],
   },
   {
