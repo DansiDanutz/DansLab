@@ -25,6 +25,8 @@ and in the [AiForAll community](https://www.skool.com/aiforall-2183) on Skool.
 | Route | What it shows |
 |---|---|
 | `/` | Home: hero, fleet stats, agents and products |
+| `/products` | Every product, grouped by what it is for |
+| `/products/<id>` | One product: what it is, who it is for, how it works, screenshots, limits and links |
 | `/ecosystem` | Interactive map of every agent, channel and service, with playable workflows |
 | `/lab` | The lab |
 | `/semeclaw` | SemeClaw, the open-source AI war room |
@@ -39,7 +41,7 @@ and in the [AiForAll community](https://www.skool.com/aiforall-2183) on Skool.
 | `/contact` | Structured contact by email or WhatsApp; nothing is stored on the site |
 
 Menu order comes from `src/lib/site-nav.ts`; agents, products and stats come from
-`src/lib/danslab-data.ts`.
+`src/lib/danslab-data.ts`; the product pages come from `src/lib/product-pages.ts`.
 
 ---
 

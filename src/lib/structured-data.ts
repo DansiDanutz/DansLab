@@ -2,6 +2,7 @@
 // that a visitor could not check on the page.
 import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL, type Product } from "./danslab-data";
 import { filmPath } from "./films";
+import type { ProductShot } from "./product-pages";
 import { shareImage } from "./share-cards";
 import { SITE_NAME, SITE_TITLE, SITE_URL } from "./site";
 import { embedUrl, thumbnailUrl } from "./spotlight";
@@ -68,7 +69,7 @@ const CHANNEL_IDS: ReadonlySet<string> = new Set(["dexty", "youtube", "danslabvi
 const GAME_IDS: ReadonlySet<string> = new Set(["nervixworld", "reality", "preflop", "openplayers", "shikaku"]);
 
 /** For a product's own page at `path`. */
-export function productJsonLd(product: Product, path: string, description: string = product.desc): JsonLdObject {
+export function productJsonLd(product: Product, path: string, description: string = product.desc, shots: readonly ProductShot[] = []): JsonLdObject {
   const channel = CHANNEL_IDS.has(product.id);
   return {
     "@context": CONTEXT,
@@ -82,6 +83,7 @@ export function productJsonLd(product: Product, path: string, description: strin
         mainEntityOfPage: absolute(path),
         image: absolute(shareImage(path).url),
         creator: { "@id": ORGANIZATION_ID },
+        ...(shots.length > 0 && !channel ? { screenshot: shots.map((shot) => absolute(shot.src)) } : {}),
         ...(GAME_IDS.has(product.id) ? { applicationCategory: "GameApplication" } : {}),
       },
       breadcrumbNode([{ name: SITE_NAME, path: "/" }, { name: "Products", path: "/products" }, { name: product.name, path }]),

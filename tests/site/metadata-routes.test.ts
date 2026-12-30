@@ -7,14 +7,16 @@ import sitemap from "../../src/app/sitemap";
 import robots from "../../src/app/robots";
 import manifest from "../../src/app/manifest";
 import { filmPath } from "../../src/lib/films";
+import { PRODUCT_PAGES } from "../../src/lib/product-pages";
 import { SITE_PAGES } from "../../src/lib/site-nav";
 import { VIDEOS } from "../../src/lib/videos";
 
-test("sitemap lists every film and every page except the private tasks page, exactly once", () => {
+test("sitemap lists every product, film and page except the private tasks page, exactly once", () => {
   const entries = sitemap();
   const paths = entries.map((e) => new URL(e.url).pathname);
   const expected = [
     ...SITE_PAGES.map((page): string => page.href).filter((href) => href !== "/tasks"),
+    ...PRODUCT_PAGES.map(({ id }) => `/products/${id}`),
     ...VIDEOS.map((video) => filmPath(video.id)),
   ];
   assert.deepEqual([...paths].sort(), expected.sort());

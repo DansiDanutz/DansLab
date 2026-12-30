@@ -2,6 +2,7 @@
 // for one. It is built from the same public data as the pages, so it cannot say more than they do.
 import { AGENTS, PRODUCTS } from "./danslab-data";
 import { filmPath } from "./films";
+import { productHref, productWithPage } from "./product-pages";
 import { PAGE_CARDS } from "./share-cards";
 import { FEED_PATH, SITE_NAME, SITE_URL } from "./site";
 import { PUBLIC_PAGES } from "./site-nav";
@@ -15,7 +16,10 @@ export function llmsText(): string {
     const card = PAGE_CARDS[href];
     return entry(label, href, card && `${card.title} ${card.accentTitle} ${card.line}`);
   });
-  const products = PRODUCTS.map(({ name, href, desc, kpi }) => entry(name, href, `${desc}. ${kpi}.`));
+  const products = PRODUCTS.map(({ id, name, href, desc }) => {
+    const page = productWithPage(id)?.page;
+    return page ? entry(name, productHref(id), `${page.summary} Live at ${absolute(href)}`) : entry(name, href, `${desc}.`);
+  });
   const films = VIDEOS.map((video) => entry(video.title, filmPath(video.id), video.summary));
   return [
     `# ${SITE_NAME}`,

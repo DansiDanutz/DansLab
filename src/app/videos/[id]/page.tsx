@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/danslab/JsonLd";
 import { VideoCard } from "@/components/danslab/VideoCard";
 import { filmHead, filmPath, findFilm, moreFilms, productsIn } from "@/lib/films";
 import { pageMetadata } from "@/lib/page-metadata";
+import { productHref } from "@/lib/product-pages";
 import { splitTitle } from "@/lib/spotlight";
 import { filmJsonLd } from "@/lib/structured-data";
 import { SKOOL_URL, VIDEOS, formatDate, skoolPost, youtubeUrl } from "@/lib/videos";
@@ -59,7 +60,7 @@ export default async function FilmPage({ params }: Props) {
           <ul className="film-products">
             {products.map((product) => (
               <li key={product.id}>
-                <a href={product.href}>{product.name}</a>
+                <a href={productHref(product.id)}>{product.name}</a>
                 <span>{product.desc}</span>
               </li>
             ))}

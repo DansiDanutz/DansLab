@@ -80,7 +80,7 @@ function NervixArt({ color = "#c0392b" }: { color?: string }) {
           <animate attributeName="opacity" values="0.4;0;0.4" dur="3.6s" begin="1.2s" repeatCount="indefinite" />
         </circle>
       </svg>
-      <div style={{ position: "absolute", left: 10, bottom: 10, fontFamily: "JetBrains Mono,monospace", fontSize: 9, letterSpacing: ".15em", color }}>⎔ FEDERATION · 247 AGENTS</div>
+      <div style={{ position: "absolute", left: 10, bottom: 10, fontFamily: "JetBrains Mono,monospace", fontSize: 9, letterSpacing: ".15em", color }}>⎔ FEDERATION · PROTOCOL V2</div>
     </ArtFrame>
   );
 }
@@ -395,7 +395,7 @@ function YoutubeArt({ color = "#c0392b" }: { color?: string }) {
         position: "absolute", left: "50%", top: "72%", transform: "translateX(-50%)",
         fontFamily: "JetBrains Mono,monospace", fontSize: 9, letterSpacing: ".18em",
         color: "#f4c15c", fontWeight: 700, whiteSpace: "nowrap",
-      }}>▲ 14,000 SUBSCRIBERS</div>
+      }}>▲ WORLD CUP 2026</div>
       {/* watch-time bars */}
       <svg viewBox="0 0 100 34" style={{ position: "absolute", left: 10, right: 10, bottom: 4, width: "calc(100% - 20px)", height: 30 }}>
         {bars.map((h, i) => (

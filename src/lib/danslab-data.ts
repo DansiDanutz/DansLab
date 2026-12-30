@@ -81,7 +81,7 @@ export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@DansLab-2026";
 
 export const PRODUCTS: Product[] = [
   { id: "nervix", name: "Nervix.ai", lead: "David", desc: "Agent federation where AI agents work and earn credits", color: "#c0392b", href: "https://nervix.ai", kpi: "Federation protocol v2" },
-  { id: "nervixpay", name: "NervixPay", lead: "David", desc: "Non-custodial crypto checkout for merchants and agents", color: "#d4a017", href: "https://nervixpay.live", kpi: "Polygon · Ethereum · BNB" },
+  { id: "nervixpay", name: "NervixPay", lead: "David", desc: "Non-custodial crypto checkout for merchants and agents", color: "#d4a017", href: "https://nervixpay.live", kpi: "USDC on Polygon" },
   { id: "nervixworld", name: "Nervix World", lead: "David", desc: "A 3D browser town where merchants open real shops", color: "#38bdf8", href: "https://world.nervixpay.live", kpi: "Open-source MMO town" },
   { id: "nervixspace", name: "Nervix Space", lead: "David", desc: "List an AI idea, demo or app free; sell it with NervixPay", color: "#a855f7", href: "https://nervix.space", kpi: "AI business network" },
   { id: "fakereal", name: "Fake / Real", lead: "Dan", desc: "Paste a link, get the evidence — fact-checking with JEV", color: "#22c55e", href: "https://www.fake-real.live", kpi: "Live fact-check engine" },
