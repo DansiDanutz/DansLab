@@ -7,6 +7,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- `/products` and a page for each product (`/products/<id>`): what it is, who it is for, how it
+  works, screenshots, limits, links and the result of the last status check. The two YouTube
+  channels have no page; their cards lead straight to the videos
 - Content-Security-Policy on every response, and no more `X-Powered-By` header
 - Error pages: a crashed page offers "Try again" and a way home instead of a blank screen, and
   the 404 page has its own title and heading

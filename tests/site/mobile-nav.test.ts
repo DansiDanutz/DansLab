@@ -6,7 +6,7 @@ import { test } from "node:test";
 const nav = readFileSync(new URL("../../src/components/danslab/Nav.tsx", import.meta.url), "utf8");
 const css = readFileSync(new URL("../../src/app/globals.css", import.meta.url), "utf8");
 
-// Below this width the 13 links do not fit on one line, so the button takes over.
+// Below this width the 14 links do not fit on one line, so the button takes over.
 const COMPACT_NAV_QUERY = "@media (max-width: 1360px)";
 const compactNavBlock = css.slice(css.indexOf(COMPACT_NAV_QUERY), css.indexOf("@media (max-width: 1100px)"));
 

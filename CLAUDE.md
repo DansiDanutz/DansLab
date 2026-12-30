@@ -36,6 +36,7 @@ Run lint, build and test before pushing.
 | `src/app/` | One folder per route (`page.tsx`), plus `layout.tsx`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `api/trading-tips/route.ts` |
 | `src/lib/danslab-data.ts` | Agents, products, stats: most of the homepage content |
 | `src/lib/hero-feed.ts` | Turns the GitHub ship log into the homepage terminal rows and "LIVE" pill |
+| `src/lib/product-pages.ts` | Content of `/products` and `/products/<id>`, keyed by product id; screenshots are in `public/products/` |
 | `src/lib/lab-data.ts` | Benches, board, recipe and facts shown on `/lab` |
 | `src/lib/site.ts`, `page-metadata.ts` | Site URL and name; `pageMetadata()` builds each page's title, canonical URL and link preview |
 | `src/lib/site-nav.ts` | `SITE_PAGES`, the page list in menu order; header and footer both read it |
@@ -63,6 +64,9 @@ Imports use the `@/` alias for `src/`.
   list, or the list has a page that does not exist. Labels must be unique.
 - **Products:** every product card needs cover art (`ProductArt`/`ProductCovers`), HTTPS or
   same-site links, no placeholders, no duplicates, and flagship products keep their canonical URLs.
+- **Product pages:** every product except the two YouTube channels has an entry in `PRODUCT_PAGES`
+  and a place in `PRODUCT_GROUPS`. Facts come from the product's own site or public repository; update
+  `FACTS_CHECKED_ON` when you check them again. No win rates, user counts or testimonials.
 - **Page metadata:** export `metadata = pageMetadata({ path, title, description })`. Leave the site
   name out of the title, because the layout appends it. The sitemap follows `SITE_PAGES` by itself.
 - **Security policy:** the Content-Security-Policy lives in `next.config.mjs`. A new external image,

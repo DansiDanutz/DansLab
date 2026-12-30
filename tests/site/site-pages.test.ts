@@ -19,13 +19,15 @@ test("every page in the app directory is in the site page list", () => {
   const appDir = new URL("../../src/app/", import.meta.url);
   const routes = readdirSync(appDir, { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith("page.tsx"))
-    .map((file) => "/" + file.replace(/\/?page\.tsx$/, ""));
+    .map((file) => "/" + file.replace(/\/?page\.tsx$/, ""))
+    .filter((route) => !route.includes("[")); // /products/<id>: products.test.ts covers those
   assert.deepEqual(SITE_PAGES.map((page) => page.href).sort(), [...routes].sort());
   assert.equal(new Set(SITE_PAGES.map((page) => page.label)).size, SITE_PAGES.length, "two pages share a label");
 });
 
 test("the rendered footer links every page except Home, Contact included", () => {
   assert.deepEqual(footerPageLinks(), [
+    { href: "/products", label: "Products" },
     { href: "/ecosystem", label: "Ecosystem" },
     { href: "/lab", label: "Lab" },
     { href: "/semeclaw", label: "SemeClaw" },
