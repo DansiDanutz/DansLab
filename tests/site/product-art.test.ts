@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { ProductCover } from "../../src/components/danslab/ProductCover";
+import { ProductCover } from "../../src/components/products/ProductCover";
 import { PRODUCTS } from "../../src/lib/danslab-data";
 
 // Read the art registries as source so the test needs no JSX runtime.
@@ -26,8 +26,8 @@ test("every product card has cover art instead of the placeholder", () => {
 });
 
 test("a cover is drawn for every product, from either registry", () => {
-  for (const { id, name, color } of PRODUCTS) {
-    assert.match(renderToStaticMarkup(createElement(ProductCover, { id, color })), /<svg|<img/, name);
+  for (const product of PRODUCTS) {
+    assert.match(renderToStaticMarkup(createElement(ProductCover, { product })), /<svg|<img/, product.name);
   }
 });
 

@@ -7,13 +7,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Products } from "../../src/components/danslab/Products";
 import { ProofStrip } from "../../src/components/danslab/ProofStrip";
 import { PRODUCTS, STATS } from "../../src/lib/danslab-data";
-import { FEATURED_PRODUCTS, PRODUCT_GROUPS } from "../../src/lib/home-products";
+import { FEATURED_PRODUCTS, MORE_PRODUCTS } from "../../src/lib/home-products";
 import { buildReport } from "../../src/lib/status";
 
-test("the home page shows every product exactly once, each filed in a real group", () => {
-  const shown = [...FEATURED_PRODUCTS, ...PRODUCT_GROUPS.flatMap((group) => group.products)].map((product) => product.id);
+test("the home page shows every product exactly once", () => {
+  const shown = [...FEATURED_PRODUCTS, ...MORE_PRODUCTS.flatMap((group) => group.products)].map((product) => product.id);
   assert.deepEqual([...shown].sort(), PRODUCTS.map((product) => product.id).sort());
-  assert.ok(PRODUCT_GROUPS.every((group) => group.title !== "New"), "file the new product in src/lib/home-products.ts");
 });
 
 test("a card says a product is up only when the live check said so", () => {

@@ -62,7 +62,6 @@ export function Nav() {
           <span>Dans<span className="dl-logo-lab">Lab</span></span>
         </Link>
         <div id="dl-nav-links" className={`dl-nav-links ${open === "menu" ? "is-open" : ""}`}>
-          <Link className="dl-nav-link" href="/#dl-products" onClick={close}>Products</Link>
           {MAIN_MENU.map(pageLink)}
           <div className="dl-nav-more">
             <button

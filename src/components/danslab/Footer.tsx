@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AGENTS, PRODUCTS, YOUTUBE_CHANNEL_URL } from "@/lib/danslab-data";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
+import { productHref } from "@/lib/product-pages";
 import { SITE_PAGES } from "@/lib/site-nav";
 
 const COMMIT_SHA = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7);
@@ -26,13 +27,16 @@ export function Footer() {
           <div>
             <h2>PRODUCTS</h2>
             <ul className="dl-footer-products">
-              {PRODUCTS.map((product) => (
-                <li key={product.id}>
-                  <a href={product.href} {...(product.href.startsWith("http") ? { target: "_blank", rel: "noreferrer noopener" } : {})}>
-                    {product.name}
-                  </a>
-                </li>
-              ))}
+              {PRODUCTS.map(({ id, name }) => {
+                const href = productHref(id);
+                return (
+                  <li key={id}>
+                    {href.startsWith("/") ? <Link href={href} prefetch={false}>{name}</Link> : (
+                      <a href={href} target="_blank" rel="noreferrer noopener">{name}</a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
           <div>

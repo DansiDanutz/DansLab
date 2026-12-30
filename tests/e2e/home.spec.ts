@@ -42,11 +42,11 @@ test("the More menu opens, closes with Escape or a press outside, and navigates"
   await expect(more).toHaveAttribute("aria-expanded", "false");
 });
 
-test("Products closes the phone menu although only the hash changes", async ({ page }, info) => {
+test("Products opens from the phone menu and closes it", async ({ page }, info) => {
   test.skip(info.project.name !== "phone", "wide screens have no panel to close");
   await page.goto("/");
   await page.locator(".dl-nav-toggle").click();
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Products" }).click();
+  await expect(page).toHaveURL(/\/products$/);
   await expect(page.locator(".dl-nav-toggle")).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("heading", { name: "What the lab has built" })).toBeInViewport();
 });

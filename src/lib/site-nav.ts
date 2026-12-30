@@ -9,6 +9,7 @@ export type SitePage = Readonly<{
 
 export const SITE_PAGES: readonly SitePage[] = [
   { label: "Home", href: "/" },
+  { label: "Products", href: "/products", menu: "main" },
   { label: "Ecosystem", href: "/ecosystem" },
   { label: "Lab", href: "/lab", menu: "main" },
   { label: "SemeClaw", href: "/semeclaw" },
