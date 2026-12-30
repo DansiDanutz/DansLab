@@ -101,6 +101,10 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `npm run lint` now runs `eslint .` instead of the deprecated `next lint`
 - Renamed the npm package `youtube-pipeline` → `danslab` and rewrote its description
 - README and tsconfig no longer mention the removed folders
+- `/history` says when its feed cannot be read, instead of showing an empty archive with zero tips,
+  and says when two briefs in a row did not come
+- `/tasks` and the trading viewer give up on a request that never answers and say so, instead of
+  loading for ever
 
 ### Fixed
 - `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
