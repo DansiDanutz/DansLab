@@ -29,7 +29,7 @@ export default function ProductsPage() {
           <ul className="pp-cards">
             {group.ids.map((id) => {
               const product = productById(id);
-              return product && <li key={id}><ProductCard product={product} /></li>;
+              return product && <li key={id}><ProductCard product={product} priority={id === PRODUCT_GROUPS[0].ids[0]} /></li>;
             })}
           </ul>
         </section>
