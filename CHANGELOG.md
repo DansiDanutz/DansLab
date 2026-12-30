@@ -10,6 +10,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A preview image for every page and product, drawn at build time and served from `/og/`. Before,
   every shared link showed the homepage's image
 - A page for every film at `/videos/<id>`, with its player, summary and the products it names
+- `/ai-agent-costs`: the July 2026 cost audit as an article, with the full bill, the eight salaries it is
+  compared with and what the comparison leaves out
 - Structured data for the lab, its founder, the site and every film
 - `/llms.txt`, a plain-text summary for AI assistants, and `/feed.xml`, an RSS feed with one entry
   per day of merged pull requests and one per film. All of it is built from the same data as the pages

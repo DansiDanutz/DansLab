@@ -109,6 +109,27 @@ export function videosJsonLd(videos: readonly Video[]): JsonLdObject {
   };
 }
 
+/** A written article that grew out of one of the films. */
+export function articleJsonLd({ path, headline, description, filmId }: Readonly<{ path: string; headline: string; description: string; filmId: string }>): JsonLdObject {
+  return {
+    "@context": CONTEXT,
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${absolute(path)}#article`,
+        headline,
+        description,
+        image: absolute(shareImage(path).url),
+        mainEntityOfPage: absolute(path),
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": ORGANIZATION_ID },
+        isBasedOn: { "@id": `${absolute(filmPath(filmId))}#film` },
+      },
+      breadcrumbNode([{ name: SITE_NAME, path: "/" }, { name: headline, path }]),
+    ],
+  };
+}
+
 export function filmJsonLd(video: Video, path: string): JsonLdObject {
   return {
     "@context": CONTEXT,

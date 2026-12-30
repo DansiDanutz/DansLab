@@ -1,0 +1,28 @@
+/* Written articles: one column of text, with tables of figures. */
+.article { max-width: 760px; margin: 0 auto; padding: 32px 0 96px; }
+.article h1 { margin: 18px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.article h2 { margin: 0 0 14px; font-family: var(--serif); font-weight: 500; font-size: clamp(25px, 3.4vw, 32px); line-height: 1.2; color: var(--ink); text-wrap: balance; }
+.article section { margin-top: 64px; }
+.article p { margin: 0 0 18px; font-size: 17px; line-height: 1.65; color: var(--ink-dim); text-wrap: pretty; }
+.article .article-lede { margin: 24px 0 18px; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.55; color: var(--ink); }
+.article .article-note { font-size: 14px; line-height: 1.6; color: var(--ink-mute); }
+.article a { color: var(--dl-accent-hot); text-decoration: underline; text-underline-offset: 3px; }
+
+.article table { width: 100%; margin: 26px 0; border-collapse: collapse; font-size: 16px; line-height: 1.4; color: var(--ink); }
+.article caption { padding-bottom: 10px; text-align: left; font-size: 14px; color: var(--ink-mute); }
+.article th, .article td { padding: 11px 0 11px 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: right; vertical-align: top; font-weight: 400; font-variant-numeric: tabular-nums; }
+.article th:first-child, .article td:first-child { padding-left: 0; text-align: left; }
+.article thead th { border-top: 0; font-size: 14px; color: var(--ink-mute); vertical-align: bottom; }
+.article thead td { border-top: 0; }
+.article th span { display: block; margin-top: 2px; font-size: 14px; color: var(--ink-mute); }
+.article .article-group > * { padding-top: 20px; font-weight: 600; }
+.article tfoot > tr > * { border-top: 2px solid var(--dl-accent-hot); font-size: 19px; font-weight: 600; }
+
+.article-list { display: grid; gap: 22px; margin: 0; }
+.article-list dt { font-size: 17px; font-weight: 600; color: var(--ink); }
+.article-list dd { margin: 4px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink-dim); }
+
+@media (max-width: 480px) {
+  .article table { font-size: 15px; }
+  .article th, .article td { padding-left: 10px; }
+}

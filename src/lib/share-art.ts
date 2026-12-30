@@ -177,6 +177,13 @@ const shelf: Art = (_accent, colors) =>
     return box(x, y, 96, 76, color, { fill: 0.2 }) + dot(x + 24, y + 26, 10, color) + line(x + 16, y + 54, x + 76, y + 54, INK, 0.45, 4);
   }).join("");
 
+// A short bill next to a long one. Not to scale: the real ones are about 1 to 97.
+const bill: Art = (accent) =>
+  box(40, 300, 150, 130, accent, { fill: 0.2, stroke: 1, r: 10 }) +
+  range(3).map((i) => line(60, 330 + i * 32, 140 - i * 12, 330 + i * 32, INK, 0.7, 5) + dot(166, 330 + i * 32, 6, accent)).join("") +
+  box(250, 14, 170, 416, INK, { fill: 0.05, stroke: 0.5, r: 10 }) +
+  range(12).map((i) => line(272, 44 + i * 32, 340 + seeded(i + 3) * 34, 44 + i * 32, INK, 0.45, 5) + dot(396, 44 + i * 32, 6, GOLD)).join("");
+
 // A mark for a product without a drawing of its own: different for every id, always the same for one.
 const mark = (id: string, color: string): string => {
   const seed = [...id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 9973, 7);
@@ -293,7 +300,7 @@ export function productArt(id: string, color: string): string {
   return hasProductArt(id) ? PRODUCT_ART[id](color) : mark(id, color);
 }
 
-export const PAGE_ART = { fleet, tiers, benches, meeting, chip, chapters, town, candles, film, merges, lights, letter, shelf } as const satisfies Record<string, Art>;
+export const PAGE_ART = { fleet, tiers, benches, meeting, chip, chapters, town, candles, film, merges, lights, letter, shelf, bill } as const satisfies Record<string, Art>;
 export type PageArt = keyof typeof PAGE_ART;
 
 export function artDataUri(inner: string): string {
