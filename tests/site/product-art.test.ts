@@ -27,7 +27,7 @@ test("every product card has cover art instead of the placeholder", () => {
 
 test("a cover is drawn for every product, from either registry", () => {
   for (const product of PRODUCTS) {
-    assert.match(renderToStaticMarkup(createElement(ProductCover, { product })), /<svg|<img/, product.name);
+    assert.match(renderToStaticMarkup(createElement(ProductCover, { id: product.id, color: product.color })), /<svg|<img/, product.name);
   }
 });
 
