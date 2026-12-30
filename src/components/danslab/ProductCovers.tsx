@@ -346,7 +346,7 @@ function NervixWorldArt({ color = "#38bdf8" }: CoverProps) {
     { x: 28, h: 22 }, { x: 50, h: 30 }, { x: 72, h: 18 }, { x: 94, h: 26 }, { x: 116, h: 20 },
   ];
   return (
-    <Cover color={color} label="⌂ 3D TOWN · REAL SHOPS">
+    <Cover color={color} label="⌂ 3D TOWN · WALK-IN SHOPS">
       <path d="M0 74 L160 74 L160 100 L0 100 Z" fill="#071018" />
       {Array.from({ length: 9 }, (_, i) => (
         <line key={i} x1={i * 20} y1="74" x2={80 + (i - 4) * 40} y2="100" stroke={color} strokeOpacity=".2" strokeWidth=".4" />
