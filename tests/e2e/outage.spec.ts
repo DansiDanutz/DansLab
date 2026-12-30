@@ -32,3 +32,9 @@ test("without a login configured, the audit page stays closed", async ({ request
   expect(response.status()).toBe(503);
   expect(await response.text()).not.toContain("<table");
 });
+
+test("a film too new for our own list is reported as unavailable, not as missing", async ({ request }) => {
+  const unavailable = await request.get("/videos/newUpload01");
+  expect(unavailable.status()).toBe(500);
+  expect((await request.get("/videos/no-such-film")).status()).toBe(404);
+});

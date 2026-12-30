@@ -29,7 +29,7 @@ const readable = (color: string) => (color === DARK_RED ? CRIMSON : color);
 
 export const PAGE_CARDS: Readonly<Record<string, PageCard>> = {
   "/": { kicker: "Human-led. Agent-built.", title: "An AI lab that ships", accentTitle: "while Dan sleeps.", line: `${AGENTS.length} agents, ${PRODUCTS.length} live products and channels, one human in charge.`, accent: CRIMSON, art: "fleet" },
-  "/products": { kicker: "Products", title: "Everything the lab", accentTitle: "has put online.", line: `${PRODUCTS.length} apps, games, tools and channels, each with a live link.`, accent: CRIMSON, art: "shelf" },
+  "/products": { kicker: "Products", title: "Everything the lab", accentTitle: "has put online.", line: `${PRODUCTS.length} apps, games, tools and channels.`, accent: CRIMSON, art: "shelf" },
   "/ecosystem": { kicker: "Architecture map", title: "How the agents", accentTitle: "work together.", line: "Five tiers and four real workflows, traced end to end.", accent: "#38bdf8", art: "tiers" },
   "/lab": { kicker: "The workshop", title: "Seven benches.", accentTitle: "Nine steps to live.", line: "How an idea becomes running code, and who works on it.", accent: "#f97316", art: "benches" },
   "/semeclaw": { kicker: "SemeClaw, open source", title: "Join the meeting", accentTitle: "your agents are having.", line: "Every task becomes a discussion you can interrupt and steer.", accent: CRIMSON, art: "meeting" },

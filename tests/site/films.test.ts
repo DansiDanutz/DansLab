@@ -12,7 +12,13 @@ test("a film is found in the list without asking YouTube, and a newer one in the
   const unread = async () => { throw new Error("the feed was read"); };
   assert.equal((await findFilm(VIDEOS[3].id, unread))?.title, VIDEOS[3].title);
   assert.equal((await findFilm(FRESH.id, async () => [FRESH]))?.title, "Fresh upload");
-  assert.equal(await findFilm("nothing", async () => []), undefined);
+  assert.equal(await findFilm("notUploaded", async () => [FRESH]), undefined);
+  assert.equal(await findFilm("nothing", unread), undefined, "not a YouTube id, so there is nothing to ask");
+});
+
+test("a film is not reported missing while YouTube's feed is down", async () => {
+  await assert.rejects(findFilm(FRESH.id, async () => []), /unavailable/);
+  assert.equal((await findFilm(VIDEOS[0].id, async () => []))?.id, VIDEOS[0].id);
 });
 
 test("every film's title and description fit in a search result", () => {

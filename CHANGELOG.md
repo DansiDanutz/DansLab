@@ -104,6 +104,9 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   loading for ever
 
 ### Fixed
+- The page of a newly uploaded film no longer turns into a 404 while YouTube's feed is down
+- `/story` and `/lab` say that NervixPay takes USDC on Polygon, as its own site does. They still
+  listed networks it does not offer now
 - `/history` logged a React hydration error for every visitor outside UTC; times now say UTC
 - `/OpenPoker-roadmap` failed to hydrate on about one in eight first loads after a server start; it
   is now rebuilt every five minutes instead of on each visit

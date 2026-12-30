@@ -11,10 +11,19 @@ const MORE_FILMS = 3;
 
 export const filmPath = (id: string) => `/videos/${encodeURIComponent(id)}`;
 
-/** A film from the hand-written list, or a newer upload that only the channel feed knows. */
+const YOUTUBE_ID = /^[\w-]{11}$/;
+
+/**
+ * A film from the hand-written list, or a newer upload that only the channel feed knows.
+ * Throws when the feed is empty, which means YouTube did not answer: the film may well exist, so
+ * Next keeps the last good page, and a first visit gets "Try again" instead of a stored 404.
+ */
 export async function findFilm(id: string, readFeed: () => Promise<readonly Video[]> = fetchChannelVideos): Promise<Video | undefined> {
   const known = VIDEOS.find((video) => video.id === id);
-  return known ?? mergeVideos(VIDEOS, await readFeed()).find((video) => video.id === id);
+  if (known || !YOUTUBE_ID.test(id)) return known;
+  const uploads = await readFeed();
+  if (uploads.length === 0) throw new Error(`YouTube's feed is unavailable, so film ${id} cannot be looked up`);
+  return mergeVideos(VIDEOS, uploads).find((video) => video.id === id);
 }
 
 function cut(text: string, max: number): string {
