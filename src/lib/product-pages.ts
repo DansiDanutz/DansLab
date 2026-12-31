@@ -114,12 +114,10 @@ export const PRODUCT_PAGES: readonly ProductPage[] = [
     cta: "Open NervixPay",
     links: [
       { label: "Documentation", href: "https://nervixpay.live/docs" },
-      { label: "Try a sample checkout", href: "https://nervixpay.live/l/sample" },
       { label: "Trust architecture", href: "https://nervixpay.live/trust" },
     ],
     shots: [
       shot("nervixpay-home", 1440, 900, "NervixPay home page with a demo checkout where you type a product and a price", "The home page has a checkout you can try, with no real payment."),
-      shot("nervixpay-checkout", 1440, 900, "Sample checkout for a coffee order showing a QR code and an exact amount in USDC on Polygon", "What the customer sees. This is the public sample, and no funds move."),
     ],
     videoId: "PWznIUvUrmk",
     related: ["nervixspace", "nervixworld", "fakereal"],
