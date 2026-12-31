@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { PRODUCTS, YOUTUBE_CHANNEL_URL } from "../../src/lib/danslab-data";
+import { SHIPS } from "../../src/lib/lab-data";
+import { PRODUCT_PAGES } from "../../src/lib/product-pages";
 
 // Curated flagship set: only polished, live surfaces, one card per product.
 const FLAGSHIP_PROJECT_IDS = [
@@ -93,4 +95,15 @@ test("flagship products use their canonical public destinations", () => {
 
 test("the lab's own YouTube channel is the Dan's Lab series channel, not the football one", () => {
   assert.equal(YOUTUBE_CHANNEL_URL, "https://www.youtube.com/@DansLab-2026");
+});
+
+// Opening a NervixPay payment link can create an order. /status and the hourly live check request
+// every product address, so none of them, nor any other product link, may lead to a checkout.
+test("no product link opens a checkout", () => {
+  const links = [
+    ...PRODUCTS.map(({ href }) => href),
+    ...SHIPS.map(({ url }) => url),
+    ...PRODUCT_PAGES.flatMap((page) => page.links.map(({ href }) => href)),
+  ];
+  assert.deepEqual(links.filter((href) => /\/(?:l|pay|checkout|embed)(?:[/?#]|$)/i.test(href)), []);
 });

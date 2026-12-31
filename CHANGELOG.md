@@ -110,6 +110,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   loading for ever
 
 ### Fixed
+- `/products/nervixpay` no longer links to NervixPay's sample checkout or shows a picture of it. The sample
+  displays a wallet address, and a visitor could have sent money there by mistake
 - `/contact` keeps what a visitor types before the page has finished loading. It was replaced by the outline
 - The summary of the film "I Tested 30 AI Agents" describes what the film shows: three servers, not a test of
   thirty agents
